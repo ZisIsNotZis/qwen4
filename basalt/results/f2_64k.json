@@ -1,0 +1,208 @@
+{
+ "label": "f2_64k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 400",
+ "vram": "15474 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 41.16,
+   "failed": 0,
+   "agg_tps": 12.44,
+   "prefill_agg": 12444.9,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 Thread-Unsafe and Cross-Instance State Leak\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama",
+     "wall": 41.099,
+     "ttft": 5.111,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12528.0,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 35842.7
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `output_reorder()` function, which performs redundant per-element swaps in nested loops. The `std::swap` calls on individual elements can be replaced with a single `memcpy`-based row swap, and more importantly, the `embd_layer_inp",
+     "wall": 41.159,
+     "ttft": 4.606,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 13902.1,
+     "gen_n": 64,
+     "decode_tps": 2.1,
+     "gen_ms": 31119.5
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.\n\nThe data flow between these components can be explained step by step:\n\n## 1. **Batch Preparation \u2192 Slot Allocation**\n\nThe entry point is `init_batch()`, which",
+     "wall": 41.159,
+     "ttft": 4.609,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13890.8,
+     "gen_n": 64,
+     "decode_tps": 3.0,
+     "gen_ms": 21402.5
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean computation\n\nIn the span-based path of `llm_graph_input_mean::set_input`:\n\n```cpp",
+     "wall": 41.157,
+     "ttft": 4.65,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13770.1,
+     "gen_n": 64,
+     "decode_tps": 3.9,
+     "gen_ms": 16609.7
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 41.124,
+     "ttft": 4.676,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 13691.9,
+     "gen_n": 64,
+     "decode_tps": 5.5,
+     "gen_ms": 11731.1
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe key area of concern is in `llama_memory_hybrid_idx::init_batch`. Let me trace through the logic:\n\n1. The method creates ubatches by splitting tokens\n2. It prepares",
+     "wall": 41.155,
+     "ttft": 4.894,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13082.4,
+     "gen_n": 64,
+     "decode_tps": 9.5,
+     "gen_ms": 6743.1
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: `mem_idx_stale_pos` dereferences null `mem_idx` when `seq_id < 0`\n\nIn `llama-memory-hybrid-idx.cpp`:\n\n```cpp\n",
+     "wall": 41.155,
+     "ttft": 5.178,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12364.7,
+     "gen_n": 64,
+     "decode_tps": 42.5,
+     "gen_ms": 1507.1
+    },
+    {
+     "text": "Looking at this code, the biggest memory waste is in `llm_tokenizer_plamo2::table_` \u2014 a `std::vector<std::vector<int32_t>>` where each inner vector is a separate heap allocation of 4 `int32_t`s. For large vocabularies this means",
+     "wall": 41.153,
+     "ttft": 4.854,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 13203.6,
+     "gen_n": 64,
+     "decode_tps": 2.4,
+     "gen_ms": 26136.5
+    }
+   ]
+  },
+  {
+   "scenario": "c8_32k",
+   "n": 8,
+   "wall": 22.28,
+   "failed": 0,
+   "agg_tps": 45.97,
+   "prefill_agg": 11503.5,
+   "prompt_tokens": 256261,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Unit Test Reproducing the `build_attn_mha` Stream-Splitting Bug\n\n## The Bug\n\nIn `build_attn_mha`, the stream-splitting `ggml_view_4d` for `q` uses `q->nb[3]` as the stride between streams:\n\n```cpp\nq = ggml_view_4d(ctx0, q, q->ne[0], q->ne[1], q->ne[2]/n_stream, n_stream,\n                 q->nb[1], q->nb[2], q->nb[3], 0);\n```",
+     "wall": 22.271,
+     "ttft": 2.595,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12339.9,
+     "gen_n": 128,
+     "decode_tps": 6.5,
+     "gen_ms": 19653.1
+    },
+    {
+     "text": "# Memory-Reducing Patch\n\nThe biggest memory hog in this file is the **`cache_token_to_piece`** vector \u2014 it eagerly pre-computes and stores the string representation of *every* token in the vocabulary (potentially hundreds of thousands of entries). The code already has a fallback path in `token_to_piece()` that computes the piece on demand from `id_to_token[token].text`, so the cache is purely a speed optimization.\n\n## Patch\n\n```diff\n--- a/src/llama-vocab-impl.cpp\n+++ b/src/llama-vocab-impl.cpp\n@@ -XXXX,XX +",
+     "wall": 22.274,
+     "ttft": 2.386,
+     "prompt_n": 32084,
+     "cache_n": 0,
+     "prefill_tps": 13444.5,
+     "gen_n": 128,
+     "decode_tps": 10.4,
+     "gen_ms": 12263.0
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction comes from the `build_sampling()` function, which pads the logits tensor and creates multiple intermediate tensors per sampler per sequence. The padding adds an extra row, and the `t_sampling_all` vector accumulates references to all intermediate tensors, preventing their cleanup.\n\nHere's a targeted patch that reduces memory by avoiding the logits padding and reusing the original tensor directly:\n\n```diff\n--- a/src/llama-graph.cpp\n+++ b/src/llama-graph.cpp\n@@ -XXX,XX +XXX,XX @@ void llm_graph_context::build_sampling() const {\n",
+     "wall": 22.275,
+     "ttft": 2.342,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 13673.6,
+     "gen_n": 128,
+     "decode_tps": 12.9,
+     "gen_ms": 9913.9
+    },
+    {
+     "text": "Looking at the provided code, I'll identify three concrete bugs with file-level reasoning.\n\n## Bug 1: Missing `break` before `[[fallthrough]]` in `create_memory` (llama-model.cpp)\n\nIn the `LLM_ARCH_DFLASH` case of `llama_model::create_memory`:\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {\n        if (hparams.dsv4_hc_mult > 0 || hparams.n_lora_kv > 0) {\n            // ... creates llama_kv_cache_iswa ...\n            break;  // <-- this breaks out of",
+     "wall": 22.271,
+     "ttft": 2.403,
+     "prompt_n": 32028,
+     "cache_n": 0,
+     "prefill_tps": 13327.8,
+     "gen_n": 128,
+     "decode_tps": 8.7,
+     "gen_ms": 14655.6
+    },
+    {
+     "text": "# Data Flow Through the KV Cache and Graph Components\n\n## High-Level Architecture\n\nThe system manages a **Key-Value (KV) cache** for transformer attention, bridging the gap between incoming token batches and the compute graph that performs attention. The flow moves through several stages:\n\n---\n\n## Step 1: Batch Splitting (`init_batch`)\n\n```\nllama_batch_allocr \u2192 split_simple/split_seq/split_equal \u2192 vector<llama_ubatch>\n```\n\n- A large batch is split into **micro-batches** (`llama_ubatch`) that fit within `n_ubatch` tokens.\n-",
+     "wall": 22.246,
+     "ttft": 2.558,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12521.2,
+     "gen_n": 128,
+     "decode_tps": 7.5,
+     "gen_ms": 17040.4
+    },
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\nAfter carefully reviewing the provided code, I identified the following three bugs:\n\n---\n\n## Bug 1: Incorrect `n_outputs` in `llm_graph_input_out_ids::can_reuse`\n\n**Location:** `llm_graph_input_out_ids::can_reuse`\n\n```cpp\nbool llm_graph_input_out_ids::can_reuse(const llm_graph_params & params) {\n    bool res = true;\n    res &= n_outputs == params.n_outputs;\n    return res;\n}\n```\n\n**Problem:** The `can_reuse` method only checks",
+     "wall": 22.273,
+     "ttft": 2.356,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 13595.8,
+     "gen_n": 128,
+     "decode_tps": 16.9,
+     "gen_ms": 7552.8
+    },
+    {
+     "text": "# Data Flow: Tensor Splitting and Model Loading in llama.cpp\n\nThis code implements the **tensor-parallel splitting** and **model loading** pipeline for llama.cpp. Here's the step-by-step data flow:\n\n---\n\n## 1. Entry Point: `llama_meta_device_get_split_state()`\n\nThis function determines **how a tensor is split across multiple devices** (GPUs/CPUs) for tensor parallelism.\n\n### Step 1a: Determine Split Axis and Segments\n\n```\nget_tensor_config() \u2192 identifies which axis to split on (e.g., rows of a weight matrix)\n                    \u2192",
+     "wall": 22.27,
+     "ttft": 2.375,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 13484.5,
+     "gen_n": 128,
+     "decode_tps": 56.7,
+     "gen_ms": 2258.0
+    },
+    {
+     "text": "Here is a summary of the design of this tokenizer module in 10 bullet points:\n\n*   **Polymorphic Architecture**: The module utilizes a base `llm_tokenizer` interface with derived implementations for various algorithms (SPM, BPE, WPM, UGM, RWKV, PLaMo2), allowing the system to dynamically select the appropriate tokenization strategy based on the model.\n*   **Two-Phase Tokenization**: The design separates tokenization into a **Session** phase (algorithm-specific logic like BPE merging or Viterbi decoding) and a **Vocabulary** phase (handling special tokens",
+     "wall": 22.269,
+     "ttft": 2.882,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 11109.8,
+     "gen_n": 128,
+     "decode_tps": 27.4,
+     "gen_ms": 4665.5
+    }
+   ]
+  }
+ ]
+}

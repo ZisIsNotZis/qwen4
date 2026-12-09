@@ -1,0 +1,81 @@
+{
+ "agg": {
+  "wall_s": 40.03,
+  "agg_tps": 3.2,
+  "per_request": [
+   {
+    "wall": 39.111,
+    "ttft": 38.164,
+    "prompt_n": 32000,
+    "prompt_ms": 38057.737,
+    "prompt_tps": 840.8277139547209,
+    "pred_n": 64,
+    "pred_ms": 985.059,
+    "pred_tps": 63.955560022293085,
+    "chunks": 61,
+    "chars": 165,
+    "head": " {\"name\": \"read_file\", \"arguments\": {\"path\": \"src/llama-context.cpp\", \"start\": 120, \"end\": 260}}   {\"name\": \"read_file\","
+   },
+   {
+    "wall": 0.92,
+    "ttft": 0.097,
+    "prompt_n": 4,
+    "prompt_ms": 65.904,
+    "prompt_tps": 60.69434328720563,
+    "pred_n": 64,
+    "pred_ms": 839.466,
+    "pred_tps": 75.04770890065828,
+    "chunks": 61,
+    "chars": 165,
+    "head": " {\"name\": \"read_file\", \"arguments\": {\"path\": \"src/llama-context.cpp\", \"start\": 120, \"end\": 260}}   {\"name\": \"read_file\","
+   }
+  ],
+  "config": "p1_nocache",
+  "scenario": "resume",
+  "gen": 64,
+  "meta": {
+   "repeat": 2,
+   "idle": 3.0
+  }
+ },
+ "requests": [
+  {
+   "wall": 39.111,
+   "ttft": 38.164,
+   "prompt_n": 32000,
+   "prompt_ms": 38057.737,
+   "prompt_tps": 840.8277139547209,
+   "pred_n": 64,
+   "pred_ms": 985.059,
+   "pred_tps": 63.955560022293085,
+   "chunks": 61,
+   "chars": 165,
+   "head": " {\"name\": \"read_file\", \"arguments\": {\"path\": \"src/llama-context.cpp\", \"start\": 120, \"end\": 260}}   {\"name\": \"read_file\","
+  },
+  {
+   "wall": 0.92,
+   "ttft": 0.097,
+   "prompt_n": 4,
+   "prompt_ms": 65.904,
+   "prompt_tps": 60.69434328720563,
+   "pred_n": 64,
+   "pred_ms": 839.466,
+   "pred_tps": 75.04770890065828,
+   "chunks": 61,
+   "chars": 165,
+   "head": " {\"name\": \"read_file\", \"arguments\": {\"path\": \"src/llama-context.cpp\", \"start\": 120, \"end\": 260}}   {\"name\": \"read_file\","
+  }
+ ],
+ "telemetry": {
+  "gpu_mem_max": 13832.0,
+  "gpu_util_avg": 40.78,
+  "gpu_w_avg": 83.64,
+  "cpu_pct_avg": 4.31,
+  "iowait_avg": 0.02,
+  "mem_avail_min": 22.59,
+  "swap_max": 0.1,
+  "disk_r_mbs_avg": 0.14,
+  "faults_s_avg": 0.3,
+  "kv_usage_max": 0
+ }
+}

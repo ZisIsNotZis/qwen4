@@ -1,0 +1,8 @@
+{
+ "label": "bs_8x32k_nvfp4",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv nvfp4 --max-context 32768 --max-running 8",
+ "vram": "",
+ "rows": [],
+ "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+}

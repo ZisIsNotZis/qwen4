@@ -1,0 +1,77 @@
+{
+ "label": "vr200",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 200",
+ "vram": "15634 MiB",
+ "rows": [
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 1.26,
+   "failed": 0,
+   "agg_tps": 203.46,
+   "prefill_agg": 425.2,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\n## Bug 1: Missing `#include <map>` \u2014 `std::map` used without its header\n\n```cpp\nstd::map<const ggml_tensor *, bool> lookups; // get_rows results of latent tables\n```\n\nThe file includes `<unordered_map>` but **not** `<map>`. `std::map` is a distinct container from `std::unordered_map` and requires its own header. This will fail to compile on any standard-conforming toolchain.\n\n**Fix:** Add `#include <map>` to the include block.\n\n---\n\n## Bug 2: `forward` is built but never used \u2014 dead variable defeats the verification\n\nThe function's stated purpose (per the comment) is to verify that every folded weight gets its Hadamard transform and every latent lookup gets the inverse. The code carefully constructs an augmented `forward` map that includes MoE-cached expert copies:\n\n```cpp\nllama_hadamard_rotations forward = rotations;\nfor (const auto & [w, t] : rotations) {\n    if (const ggml_tensor * cached = moe_cache ? moe_cache->get_experts(w) : nullptr) {\n       ",
+     "wall": 1.258,
+     "ttft": 0.313,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 1709.8,
+     "gen_n": 256,
+     "decode_tps": 278.0,
+     "gen_ms": 920.7
+    }
+   ]
+  },
+  {
+   "scenario": "copy1",
+   "n": 1,
+   "wall": 0.9,
+   "failed": 0,
+   "agg_tps": 332.76,
+   "prefill_agg": 827.5,
+   "prompt_tokens": 746,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Here is the complete file with every `slot_` prefix renamed to `lane_`:\n\n```cpp\ntotal   = std::max<int32_t>(1, result.total);\n    result.per_seq = std::max<int32_t>(1, result.per_seq);\n    return result;\n}\n\n// a checkpoint restore dropped tokens the target had accepted - re-accept them rather than verify again\nstatic std::vector<llama_token> server_accept_replay(\n        common_sampler * smpl,\n        llama_context * ctx,\n        const std::vector<int32_t> & idxs,\n        const llama_tokens & draft) {\n    GGML_ASSERT(idxs.size() == draft.size() + 1);\n\n    std::vector<llama_token> result;\n    result.reserve(idxs.size());\n\n    for (size_t i = 0; i < draft.size(); ++i) {\n        // the token is discarded - the call is what advances the sampler over this position\n        common_sampler_sample(smpl, ctx, idxs[i]);\n        common_sampler_accept(smpl, draft[i], true);\n        result.push_back(draft[i]);\n    }\n\n    const llama_token id = common_sampler_sample(smpl, ctx, idxs[draft.size()]);\n    common_sampler_accept(smpl, id, true);\n    result.push_back(id);\n\n    return result;\n}\n\n",
+     "wall": 0.901,
+     "ttft": 0.256,
+     "prompt_n": 746,
+     "cache_n": 0,
+     "prefill_tps": 2917.5,
+     "gen_n": 300,
+     "decode_tps": 484.5,
+     "gen_ms": 619.2
+    }
+   ]
+  },
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 3.23,
+   "failed": 0,
+   "agg_tps": 39.62,
+   "prefill_agg": 9912.8,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` return value inconsistency on failure\n\nIn `output_reserve`, when allocation fails, the function returns `0`:\n\n```cpp\nbuf_output.reset(ggml_backend_buft_alloc_buffer(buft, new_size));\nif (buf_output == nullptr) {\n    LLAMA_LOG_ERROR(\"%s: failed to allocate output buffer of size %.2f MiB\\n\", __func__, new_size / (1024.0 * 1024.0));\n",
+     "wall": 3.23,
+     "ttft": 2.642,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12122.6,
+     "gen_n": 128,
+     "decode_tps": 243.7,
+     "gen_ms": 525.2
+    }
+   ]
+  }
+ ]
+}

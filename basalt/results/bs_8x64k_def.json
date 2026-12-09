@@ -1,0 +1,108 @@
+{
+ "label": "bs_8x64k_def",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --ple-io direct --prefill 8192 --max-context 65536 --max-running 8",
+ "vram": "15191 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 51.75,
+   "failed": 0,
+   "agg_tps": 9.89,
+   "prefill_agg": 9898.3,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 Thread-Unsafe and Cross-Instance State Leak\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama",
+     "wall": 47.484,
+     "ttft": 5.05,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12679.6,
+     "gen_n": 64,
+     "decode_tps": 4.0,
+     "gen_ms": 16139.9
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction is in `output_reserve`: the `sampling.candidates` buffer is allocated at `n_vocab * n_outputs_max` floats, but in the common case where `n_outputs_max_per_seq == 1` (the default), only `n_outputs_max` entries",
+     "wall": 51.066,
+     "ttft": 5.056,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 12663.2,
+     "gen_n": 64,
+     "decode_tps": 2.1,
+     "gen_ms": 30024.9
+    },
+    {
+     "text": "Looking at the code, I need to find the faulty branch. Let me search for it.\n\nThe issue is in `llama_kv_cache::get_prev_tokens`. When `by_order` is true (multimodal/mixed ubatch), the code computes `k = ord[i] - d` and then",
+     "wall": 51.064,
+     "ttft": 5.556,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 11523.0,
+     "gen_n": 64,
+     "decode_tps": 1.4,
+     "gen_ms": 45229.8
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean weight assignment\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\nfor (size_t s = 0; s < spans",
+     "wall": 51.06,
+     "ttft": 4.877,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13129.1,
+     "gen_n": 64,
+     "decode_tps": 1.6,
+     "gen_ms": 40253.4
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 51.056,
+     "ttft": 4.874,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 13136.8,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 35215.1
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe key issue is in the `llama_memory_hybrid_idx::clear` method. The code is cut off at:\n\n```cpp\nvoid llama_memory_hybrid_idx::clear(bool data) {",
+     "wall": 51.05,
+     "ttft": 4.885,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13107.3,
+     "gen_n": 64,
+     "decode_tps": 2.6,
+     "gen_ms": 24981.5
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` \u2014 Fall-through in `LLM_ARCH_DFLASH` case (`llama-model.cpp`)\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {\n        if (hparams.dsv4_hc_mult > 0 || hparams",
+     "wall": 51.726,
+     "ttft": 5.417,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 11819.6,
+     "gen_n": 64,
+     "decode_tps": 4.3,
+     "gen_ms": 14880.1
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a full `std::vector<std::string> tokens_` that is **never read after `build()` completes** \u2014 it's dead weight. Additionally, the `table_` uses",
+     "wall": 51.042,
+     "ttft": 5.27,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12159.4,
+     "gen_n": 64,
+     "decode_tps": 11.4,
+     "gen_ms": 5611.5
+    }
+   ]
+  }
+ ]
+}

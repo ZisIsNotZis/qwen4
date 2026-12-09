@@ -1,0 +1,54 @@
+{
+ "label": "tune_r5120_v700",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 5120 --vram-reserve-mib 700",
+ "vram": "15190 MiB",
+ "rows": [
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 3.61,
+   "failed": 0,
+   "agg_tps": 35.46,
+   "prefill_agg": 8874.1,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` uses `n_seq_max()` instead of `cparams.n_seq_max` for `n_outputs_max`\n\nIn `output_reserve()`:\n\n```cpp\nconst int64_t n_outputs_max = std::max<int64_t>(n_outputs, n_seq_max());\n```\n\n`n_seq_max()` returns `cparams.n_seq_max`, but the actual number of sequences that can be active is `cparams.kv_unified ? LLAMA_MAX_SEQ : c",
+     "wall": 3.609,
+     "ttft": 2.821,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 11352.2,
+     "gen_n": 128,
+     "decode_tps": 180.6,
+     "gen_ms": 708.9
+    }
+   ]
+  },
+  {
+   "scenario": "copy1",
+   "n": 1,
+   "wall": 0.9,
+   "failed": 0,
+   "agg_tps": 332.53,
+   "prefill_agg": 826.9,
+   "prompt_tokens": 746,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Here is the file with every `slot_` prefix renamed to `lane_`:\n\n```cpp\ntotal   = std::max<int32_t>(1, result.total);\n    result.per_seq = std::max<int32_t>(1, result.per_seq);\n    return result;\n}\n\n// a checkpoint restore dropped tokens the target had accepted - re-accept them rather than verify again\nstatic std::vector<llama_token> server_accept_replay(\n        common_sampler * smpl,\n        llama_context * ctx,\n        const std::vector<int32_t> & idxs,\n        const llama_tokens & draft) {\n    GGML_ASSERT(idxs.size() == draft.size() + 1);\n\n    std::vector<llama_token> result;\n    result.reserve(idxs.size());\n\n    for (size_t i = 0; i < draft.size(); ++i) {\n        // the token is discarded - the call is what advances the sampler over this position\n        common_sampler_sample(smpl, ctx, idxs[i]);\n        common_sampler_accept(smpl, draft[i], true);\n        result.push_back(draft[i]);\n    }\n\n    const llama_token id = common_sampler_sample(smpl, ctx, idxs[draft.size()]);\n    common_sampler_accept(smpl, id, true);\n    result.push_back(id);\n\n    return result;\n}\n\n//",
+     "wall": 0.902,
+     "ttft": 0.255,
+     "prompt_n": 746,
+     "cache_n": 0,
+     "prefill_tps": 2931.2,
+     "gen_n": 300,
+     "decode_tps": 479.4,
+     "gen_ms": 625.8
+    }
+   ]
+  }
+ ]
+}

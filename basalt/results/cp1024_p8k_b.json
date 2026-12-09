@@ -1,0 +1,108 @@
+{
+ "label": "cp1024_p8k_b",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024",
+ "vram": "15196 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 45.73,
+   "failed": 0,
+   "agg_tps": 10.41,
+   "prefill_agg": 11202.3,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `output_reserve` resets `n_outputs` to 0, causing `decode()` to select the wrong graph result buffer\n\n**Location:** `output_reserve()` near the end, and `decode()` call ordering.\n\n**Description:**",
+     "wall": 45.451,
+     "ttft": 5.111,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12527.2,
+     "gen_n": 64,
+     "decode_tps": 2.6,
+     "gen_ms": 24160.2
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction comes from the `output_reserve` function, which allocates sampling buffers (logits, probs, candidates) at `n_vocab * n_outputs_max` size. The `candidates` buffer alone is `n_vocab * n_outputs_max * sizeof(llama_token)`",
+     "wall": 45.343,
+     "ttft": 5.545,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 11547.0,
+     "gen_n": 64,
+     "decode_tps": 1.6,
+     "gen_ms": 39613.8
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.",
+     "wall": 38.509,
+     "ttft": 4.909,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13042.7,
+     "gen_n": 28,
+     "decode_tps": 1.0,
+     "gen_ms": 27704.7
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Incorrect stride for span-based mean weights\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\nfor (size_t s = 0; s < spans.size",
+     "wall": 45.409,
+     "ttft": 5.005,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12792.8,
+     "gen_n": 64,
+     "decode_tps": 4.6,
+     "gen_ms": 13772.4
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each chain allocates intermediate tensors (probs, logits, candidates) that persist in the graph.\n\nHere",
+     "wall": 45.447,
+     "ttft": 5.102,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 12549.7,
+     "gen_n": 64,
+     "decode_tps": 2.2,
+     "gen_ms": 29417.5
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe code is from llama.cpp's model loading and memory management. Let me trace through the key data flow and identify the issue.\n\n## Step-by-Step Data Flow Explanation\n\n### 1. **",
+     "wall": 45.445,
+     "ttft": 4.998,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12810.2,
+     "gen_n": 64,
+     "decode_tps": 3.4,
+     "gen_ms": 19018.0
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` \u2014 fall-through in `create_memory` (llama-model.cpp)\n\nIn the `LLM_ARCH_DFLASH` case of `llama_model::create_memory`, the `if` block ends with `break;` but there is **no",
+     "wall": 45.721,
+     "ttft": 5.441,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 11767.0,
+     "gen_n": 64,
+     "decode_tps": 54.9,
+     "gen_ms": 1166.3
+    },
+    {
+     "text": "Looking at this code, the biggest memory waste is in `llm_tokenizer_plamo2::table_` \u2014 a `std::vector<std::vector<int32_t>>` where each inner vector is a separate heap allocation of 4 `int32_t`s. For large vocabularies this means",
+     "wall": 45.443,
+     "ttft": 5.635,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 11373.3,
+     "gen_n": 64,
+     "decode_tps": 8.0,
+     "gen_ms": 8033.9
+    }
+   ]
+  }
+ ]
+}

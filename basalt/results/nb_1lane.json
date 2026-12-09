@@ -1,0 +1,54 @@
+{
+ "label": "nb_1lane",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 131072 --max-running 1 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096",
+ "vram": "15126 MiB",
+ "rows": [
+  {
+   "scenario": "c1_128k",
+   "n": 1,
+   "wall": 10.83,
+   "failed": 0,
+   "agg_tps": 5.91,
+   "prefill_agg": 11825.5,
+   "prompt_tokens": 128035,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at the code, I'll identify three concrete bugs and then propose a memory-reduction patch.\n\n---\n\n## Three Concrete Bugs\n\n### Bug 1: `state_seq_set_data` reads magic/seq_id twice in the `ON_DEVICE` path\n\nIn `state_seq_set_data`, when `LLAMA",
+     "wall": 10.826,
+     "ttft": 10.179,
+     "prompt_n": 128035,
+     "cache_n": 0,
+     "prefill_tps": 12578.5,
+     "gen_n": 64,
+     "decode_tps": 163.6,
+     "gen_ms": 391.3
+    }
+   ]
+  },
+  {
+   "scenario": "c1_64k",
+   "n": 1,
+   "wall": 5.61,
+   "failed": 0,
+   "agg_tps": 11.41,
+   "prefill_agg": 10698.2,
+   "prompt_tokens": 60023,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Here is a summary of the design of this module in 10 bullet points:\n\n- **Model loading pipeline**: The module implements a multi-stage model loading process \u2014 hyperparameter extraction from GGUF metadata, vocabulary loading, tensor creation with device assignment, buffer allocation (mmap or explicit), and data population \u2014 all",
+     "wall": 5.61,
+     "ttft": 5.157,
+     "prompt_n": 60023,
+     "cache_n": 0,
+     "prefill_tps": 11640.3,
+     "gen_n": 64,
+     "decode_tps": 152.6,
+     "gen_ms": 419.4
+    }
+   ]
+  }
+ ]
+}

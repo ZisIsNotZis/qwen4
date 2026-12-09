@@ -1,0 +1,99 @@
+{
+ "label": "kvc8192",
+ "model": "/home/z/ninfer-all/models/Qwen4-35B-A3B-UD-IQ1_S-ninfer-v3.ninfer",
+ "flags": "--max-context 65536 --max-concurrency 8 --kv-capacity 524288 --kv-dtype rk8v4 --prefill-chunk 4096 --expert-residency disk --host-cache-mib 512 --ngram-io buffered --fast-prefill-kernel --spec mtp --draft-tokens 2 --kv-resident 8192",
+ "vram": "15036 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 132.92,
+   "agg_tps": 3.85,
+   "prefill_agg": 3853.9,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 23.284,
+     "ttft": 22.747,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 2814.787,
+     "gen_n": 64,
+     "decode_tps": 123.532,
+     "gen_ms": 509.988
+    },
+    {
+     "wall": 113.397,
+     "ttft": 104.542,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 612.472,
+     "gen_n": 64,
+     "decode_tps": 98.266,
+     "gen_ms": 641.118
+    },
+    {
+     "wall": 39.63,
+     "ttft": 30.872,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 2073.828,
+     "gen_n": 64,
+     "decode_tps": 115.449,
+     "gen_ms": 545.696
+    },
+    {
+     "wall": 125.597,
+     "ttft": 115.027,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 556.637,
+     "gen_n": 64,
+     "decode_tps": 26.698,
+     "gen_ms": 2359.696
+    },
+    {
+     "wall": 132.753,
+     "ttft": 123.058,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 520.324,
+     "gen_n": 64,
+     "decode_tps": 42.443,
+     "gen_ms": 1484.334
+    },
+    {
+     "wall": 55.934,
+     "ttft": 47.254,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 1354.89,
+     "gen_n": 64,
+     "decode_tps": 134.038,
+     "gen_ms": 470.017
+    },
+    {
+     "wall": 105.733,
+     "ttft": 95.148,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 672.931,
+     "gen_n": 64,
+     "decode_tps": 26.517,
+     "gen_ms": 2375.834
+    },
+    {
+     "wall": 132.914,
+     "ttft": 123.942,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 517.055,
+     "gen_n": 64,
+     "decode_tps": 82.577,
+     "gen_ms": 762.925
+    }
+   ]
+  }
+ ]
+}

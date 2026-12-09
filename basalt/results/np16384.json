@@ -1,0 +1,108 @@
+{
+ "label": "np16384",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 16384 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 400",
+ "vram": "15222 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 41.69,
+   "failed": 0,
+   "agg_tps": 12.28,
+   "prefill_agg": 12289.1,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama_sampler * sampler) {",
+     "wall": 41.681,
+     "ttft": 5.5,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 11640.4,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 35993.4
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction comes from the `output_reserve` function, which allocates sampling buffers (logits, probs, candidates) at `n_vocab * n_outputs_max` size. The `candidates` buffer alone is `n_vocab * n_outputs_max * sizeof(llama_token)`",
+     "wall": 41.681,
+     "ttft": 4.635,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 13813.0,
+     "gen_n": 64,
+     "decode_tps": 2.1,
+     "gen_ms": 31198.8
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.\n\nThe data flow between these components can be explained step by step:\n\n## 1. **Batch Preparation \u2192 Slot Finding**\n\nThe flow begins with `init_batch()`, which",
+     "wall": 41.642,
+     "ttft": 4.649,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13771.9,
+     "gen_n": 64,
+     "decode_tps": 5.4,
+     "gen_ms": 11757.5
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean weight assignment\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\nfor (size_t s = 0; s < spans",
+     "wall": 41.678,
+     "ttft": 4.849,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13204.9,
+     "gen_n": 64,
+     "decode_tps": 2.4,
+     "gen_ms": 26199.5
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each chain allocates intermediate tensors (probs, logits, candidates) that persist in the graph.\n\nHere",
+     "wall": 41.674,
+     "ttft": 4.63,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 13828.5,
+     "gen_n": 64,
+     "decode_tps": 3.0,
+     "gen_ms": 21437.7
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe key issue is in the `llama_memory_hybrid_idx::clear` method. The code is cut off at:\n\n```cpp\nvoid llama_memory_hybrid_idx::clear(bool data) {",
+     "wall": 41.672,
+     "ttft": 4.625,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13842.7,
+     "gen_n": 64,
+     "decode_tps": 3.8,
+     "gen_ms": 16648.2
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: `mem_idx_stale_pos` dereferences `mem_idx` without null check\n\nIn `llama-memory-hybrid-idx.cpp`, the function `mem_idx_stale_pos` un",
+     "wall": 41.669,
+     "ttft": 4.624,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13846.3,
+     "gen_n": 64,
+     "decode_tps": 9.1,
+     "gen_ms": 7046.2
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a full `std::vector<std::string> tokens_` that is **never read** after `build()` completes \u2014 it's dead weight. Additionally, the `table_` uses",
+     "wall": 41.665,
+     "ttft": 4.994,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12831.9,
+     "gen_n": 64,
+     "decode_tps": 32.3,
+     "gen_ms": 1979.3
+    }
+   ]
+  }
+ ]
+}

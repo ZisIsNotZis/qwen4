@@ -1,0 +1,48 @@
+{
+ "agg": {
+  "streams": 1,
+  "streams_ok": 1,
+  "wall_s": 2.67,
+  "agg_tps": 95.88,
+  "sum_pred_tps": 97.02,
+  "tps_mean": 97.02,
+  "tps_min": 97.02,
+  "tps_max": 97.02,
+  "ttft_mean": 0.04,
+  "ttft_max": 0.04,
+  "prefill_tokens": 4,
+  "prefill_tps_agg": 92.5,
+  "gen_tokens": 256,
+  "config": "e11_short",
+  "scenario": "c1_short",
+  "gen": 256,
+  "meta": {}
+ },
+ "requests": [
+  {
+   "wall": 2.674,
+   "ttft": 0.045,
+   "prompt_n": 4,
+   "prompt_ms": 43.257,
+   "prompt_tps": 92.47058279584807,
+   "pred_n": 256,
+   "pred_ms": 2628.426,
+   "pred_tps": 97.01623709398704,
+   "chunks": 256,
+   "chars": 989,
+   "head": "  You are a senior C++ code reviewer. The file is llama-context.cpp from the llama.cpp project. The function llama_verif"
+  }
+ ],
+ "telemetry": {
+  "gpu_mem_max": 15668.0,
+  "gpu_util_avg": 60.19,
+  "gpu_w_avg": 113.19,
+  "cpu_pct_avg": 4.2,
+  "iowait_avg": 0.0,
+  "mem_avail_min": 22.67,
+  "swap_max": 0.05,
+  "disk_r_mbs_avg": 0.0,
+  "faults_s_avg": 1.1,
+  "kv_usage_max": 0
+ }
+}

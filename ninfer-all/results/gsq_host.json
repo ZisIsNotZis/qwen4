@@ -1,0 +1,29 @@
+{
+ "label": "gsq_host",
+ "model": "/home/z/ninfer-all/models/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-ninfer-v3.ninfer",
+ "flags": "--max-context 65536 --max-concurrency 8 --kv-capacity 524288 --kv-dtype rk8v4 --kv-resident 8192 --prefill-chunk 4096 --host-cache-mib 512 --ngram-io direct --fast-prefill-kernel --spec mtp --draft-tokens 2 --expert-residency host",
+ "vram": "14910 MiB",
+ "rows": [
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 9.84,
+   "agg_tps": 13.0,
+   "prefill_agg": 3253.4,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 9.836,
+     "ttft": 8.946,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 3580.102,
+     "gen_n": 128,
+     "decode_tps": 145.062,
+     "gen_ms": 875.49
+    }
+   ]
+  }
+ ]
+}

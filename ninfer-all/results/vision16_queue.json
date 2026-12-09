@@ -1,0 +1,1582 @@
+[
+  {
+    "phase": "distinct",
+    "wall": 9.813062233995879,
+    "requests": [
+      {
+        "image_sha256": "6a0ca1129f0d3135810c47150fc9abbd23721602dbe9d73c3f9abf6cd1057fb6",
+        "elapsed": 8.847429273999296,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a bright pink background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a bright pink/magenta background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-b3af520343f632b8",
+          "id_slot": 3,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "20fdf0cb8a533ed6",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 38,
+            "draft_n_accepted": 32,
+            "predicted_ms": 1996.452901,
+            "predicted_n": 51,
+            "predicted_per_second": 25.044417514160028,
+            "predicted_per_token_ms": 39.92905802,
+            "prompt_ms": 2983.5149159999996,
+            "prompt_n": 611,
+            "prompt_per_second": 204.79200446538007,
+            "prompt_per_token_ms": 4.88300313584288
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "completion_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 662
+          }
+        }
+      },
+      {
+        "image_sha256": "bc6025eb5ec3985d959a1df0111a826e4113bb53cd14fed33dbf6a9b30b2b473",
+        "elapsed": 5.044117846002337,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a solid blue background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a blue background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-a1f2b85bc847ac14",
+          "id_slot": 4,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "fd8b7f8247a95ee0",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 34,
+            "draft_n_accepted": 27,
+            "predicted_ms": 1785.752805,
+            "predicted_n": 44,
+            "predicted_per_second": 24.079480586340168,
+            "predicted_per_token_ms": 41.529135000000004,
+            "prompt_ms": 3193.475421,
+            "prompt_n": 611,
+            "prompt_per_second": 191.32760377052546,
+            "prompt_per_token_ms": 5.2266373502454995
+          },
+          "usage": {
+            "completion_tokens": 44,
+            "completion_tokens_details": {
+              "reasoning_tokens": 33
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 655
+          }
+        }
+      },
+      {
+        "image_sha256": "88dd29fb8569a4fc4e7ea6200c983a87c433f460d64b85d712c63b76e35f74ef",
+        "elapsed": 7.000154355991981,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a bright green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a bright green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-99140494a91b3a23",
+          "id_slot": 5,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "bdc5ebc64c70dc83",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 42,
+            "draft_n_accepted": 28,
+            "predicted_ms": 1992.843569,
+            "predicted_n": 49,
+            "predicted_per_second": 24.08618556251567,
+            "predicted_per_token_ms": 41.51757435416666,
+            "prompt_ms": 2860.100496,
+            "prompt_n": 611,
+            "prompt_per_second": 213.62885704698678,
+            "prompt_per_token_ms": 4.681015541734861
+          },
+          "usage": {
+            "completion_tokens": 49,
+            "completion_tokens_details": {
+              "reasoning_tokens": 38
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 660
+          }
+        }
+      },
+      {
+        "image_sha256": "881c4c9b55e4e2f6d4d323a9f1b7d48fd08f274114bb1ef5e0dc3756cf27a58a",
+        "elapsed": 3.8677668849995825,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a teal background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a teal/dark cyan background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-0ff6fcb8b6b0f4cb",
+          "id_slot": 3,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "730735ec736f0856",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 34,
+            "draft_n_accepted": 28,
+            "predicted_ms": 1796.467464,
+            "predicted_n": 46,
+            "predicted_per_second": 25.04915947645573,
+            "predicted_per_token_ms": 39.9214992,
+            "prompt_ms": 2019.4795100000001,
+            "prompt_n": 611,
+            "prompt_per_second": 302.55320590006875,
+            "prompt_per_token_ms": 3.305203780687398
+          },
+          "usage": {
+            "completion_tokens": 46,
+            "completion_tokens_details": {
+              "reasoning_tokens": 36
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 657
+          }
+        }
+      },
+      {
+        "image_sha256": "195b4077390b2be89e5806fb5703fbf679b299a6eaa9e82ce15d898a20a00f94",
+        "elapsed": 2.134573641989846,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a teal background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: background is a teal/turquoise color, rectangle is white. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-21d70305dae3dff2",
+          "id_slot": 5,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "78ea82fe5e900e80",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 36,
+            "draft_n_accepted": 31,
+            "predicted_ms": 1649.55526,
+            "predicted_n": 50,
+            "predicted_per_second": 29.704976358294292,
+            "predicted_per_token_ms": 33.664393061224494,
+            "prompt_ms": 473.052324,
+            "prompt_n": 611,
+            "prompt_per_second": 1291.6118767445269,
+            "prompt_per_token_ms": 0.7742263895253683
+          },
+          "usage": {
+            "completion_tokens": 50,
+            "completion_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 661
+          }
+        }
+      },
+      {
+        "image_sha256": "5eff1f22c3237adb6b342f32a723e154be5e8ea462ce655b96232baabfa3fee7",
+        "elapsed": 7.466889619987342,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a brown background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a brown/olive background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-315fdd6b8abf40bd",
+          "id_slot": 0,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "eabaeb91b8da4f71",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 34,
+            "draft_n_accepted": 27,
+            "predicted_ms": 1869.8355490000001,
+            "predicted_n": 45,
+            "predicted_per_second": 23.531481163427166,
+            "predicted_per_token_ms": 42.49626247727273,
+            "prompt_ms": 2785.031284,
+            "prompt_n": 611,
+            "prompt_per_second": 219.38712269057584,
+            "prompt_per_token_ms": 4.558152674304419
+          },
+          "usage": {
+            "completion_tokens": 45,
+            "completion_tokens_details": {
+              "reasoning_tokens": 35
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 656
+          }
+        }
+      },
+      {
+        "image_sha256": "9c3091f655798c93487c7762cf3c8d234c69e920081f0edd123bb8522a76a37a",
+        "elapsed": 9.477566743007628,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-72e66791d85eec2a",
+          "id_slot": 7,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "205dff38d8be2d27",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 27,
+            "predicted_ms": 1984.978421,
+            "predicted_n": 47,
+            "predicted_per_second": 23.174055452364033,
+            "predicted_per_token_ms": 43.15170480434783,
+            "prompt_ms": 2965.6744700000004,
+            "prompt_n": 611,
+            "prompt_per_second": 206.02396054614852,
+            "prompt_per_token_ms": 4.8538043698854345
+          },
+          "usage": {
+            "completion_tokens": 47,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 658
+          }
+        }
+      },
+      {
+        "image_sha256": "f9f878a8e69cede49264a8da1dc532a13868bc3c08e30fc47a8f09d33243890a",
+        "elapsed": 9.792271743004676,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a purple background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a purple background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-d7c9c77f1be00211",
+          "id_slot": 2,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "d498dcf709350853",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 38,
+            "draft_n_accepted": 28,
+            "predicted_ms": 482.494129,
+            "predicted_n": 47,
+            "predicted_per_second": 95.33794762505805,
+            "predicted_per_token_ms": 10.489002804347825,
+            "prompt_ms": 2375.311352,
+            "prompt_n": 611,
+            "prompt_per_second": 257.22943625286894,
+            "prompt_per_token_ms": 3.8875799541734866
+          },
+          "usage": {
+            "completion_tokens": 47,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 658
+          }
+        }
+      },
+      {
+        "image_sha256": "e06f02714103f0a2de748f50db42df0a6d20c381a6042ef1e8e481cf7ae0827e",
+        "elapsed": 6.938786735001486,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a mustard-yellow background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a mustard/olive-yellow (dark goldenrod) background. I need to keep it to one short sentence.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-690b6e9e869eb397",
+          "id_slot": 2,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "55811e9b12be32b1",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 50,
+            "draft_n_accepted": 34,
+            "predicted_ms": 2524.222664,
+            "predicted_n": 59,
+            "predicted_per_second": 22.977370747511838,
+            "predicted_per_token_ms": 43.5210804137931,
+            "prompt_ms": 4335.943418,
+            "prompt_n": 611,
+            "prompt_per_second": 140.91512298419943,
+            "prompt_per_token_ms": 7.0964704058919805
+          },
+          "usage": {
+            "completion_tokens": 59,
+            "completion_tokens_details": {
+              "reasoning_tokens": 48
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 670
+          }
+        }
+      },
+      {
+        "image_sha256": "550788aead6137e2caef16cbccc36f647f48f66be65250907b409bae8673646a",
+        "elapsed": 4.526107044992386,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a magenta background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a magenta/pink background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-5040632217773e2f",
+          "id_slot": 7,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "018a21c4240fd009",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 38,
+            "draft_n_accepted": 28,
+            "predicted_ms": 1832.581916,
+            "predicted_n": 47,
+            "predicted_per_second": 25.10119716798515,
+            "predicted_per_token_ms": 39.83873730434783,
+            "prompt_ms": 2638.7782089999996,
+            "prompt_n": 611,
+            "prompt_per_second": 231.5465535966915,
+            "prompt_per_token_ms": 4.318785939443535
+          },
+          "usage": {
+            "completion_tokens": 47,
+            "completion_tokens_details": {
+              "reasoning_tokens": 36
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 658
+          }
+        }
+      },
+      {
+        "image_sha256": "aa3e9103e2def93be856f18927efa4d605ab5359dac2098cb964f9982780ed21",
+        "elapsed": 2.8146583659981843,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a pink background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: background is a pinkish/mauve color, rectangle is white. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-f5fda4fc6528bda4",
+          "id_slot": 0,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "c668b1a52b47a2fe",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 30,
+            "predicted_ms": 1872.6998509999999,
+            "predicted_n": 51,
+            "predicted_per_second": 26.69942007700838,
+            "predicted_per_token_ms": 37.453997019999996,
+            "prompt_ms": 910.267138,
+            "prompt_n": 611,
+            "prompt_per_second": 671.2315258820207,
+            "prompt_per_token_ms": 1.4897989165302783
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "completion_tokens_details": {
+              "reasoning_tokens": 41
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 662
+          }
+        }
+      },
+      {
+        "image_sha256": "f28675709ce3f81dc494119e2ae3c104b4b570ae9a3ac5793185131e35a036b9",
+        "elapsed": 5.7938829850027105,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a bright yellow background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a bright yellow (lime/chartreuse) background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-f25951579227a410",
+          "id_slot": 1,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "42c3cb1ddf4954a2",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 44,
+            "draft_n_accepted": 32,
+            "predicted_ms": 1987.418178,
+            "predicted_n": 54,
+            "predicted_per_second": 26.66776453324762,
+            "predicted_per_token_ms": 37.49845618867924,
+            "prompt_ms": 3735.645116,
+            "prompt_n": 611,
+            "prompt_per_second": 163.55943378642928,
+            "prompt_per_token_ms": 6.113985459901801
+          },
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_details": {
+              "reasoning_tokens": 43
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 665
+          }
+        }
+      },
+      {
+        "image_sha256": "9b65fc23fae1bb5704602b4671abba9e9775506b8861ec884de27a9e06f6e374",
+        "elapsed": 8.883847852004692,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a teal/dark green background. I need to keep it concise. The background is a dark teal/green color, the rectangle is white. One sentence.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-e66d90ab36879a8b",
+          "id_slot": 6,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "b8319820509a5020",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 52,
+            "draft_n_accepted": 37,
+            "predicted_ms": 2657.733824,
+            "predicted_n": 64,
+            "predicted_per_second": 23.704405396467575,
+            "predicted_per_token_ms": 42.18625117460317,
+            "prompt_ms": 3369.88808,
+            "prompt_n": 611,
+            "prompt_per_second": 181.31165946615056,
+            "prompt_per_token_ms": 5.515365106382979
+          },
+          "usage": {
+            "completion_tokens": 64,
+            "completion_tokens_details": {
+              "reasoning_tokens": 58
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 675
+          }
+        }
+      },
+      {
+        "image_sha256": "814cdfe4da29bb3a6c8581e67faa4b4e4c5a629ff44f8e4072769372cc77a5b3",
+        "elapsed": 9.756941031999304,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a bright teal-green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a teal/turquoise green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-ae6f3b803efafe58",
+          "id_slot": 1,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "c8a8ae11d6fbf376",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 42,
+            "draft_n_accepted": 32,
+            "predicted_ms": 1049.908817,
+            "predicted_n": 53,
+            "predicted_per_second": 49.52811059210297,
+            "predicted_per_token_ms": 20.190554173076922,
+            "prompt_ms": 2917.915153,
+            "prompt_n": 611,
+            "prompt_per_second": 209.39608177839295,
+            "prompt_per_token_ms": 4.775638548281505
+          },
+          "usage": {
+            "completion_tokens": 53,
+            "completion_tokens_details": {
+              "reasoning_tokens": 41
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 664
+          }
+        }
+      },
+      {
+        "image_sha256": "a6f3b3703829bab871e28b1235c986dab56b9310bc9d7906be9a417d164154b6",
+        "elapsed": 9.539775942990673,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a dark green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a dark green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-f13ccfc4d34bd9ee",
+          "id_slot": 4,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "42fe83bfac325c83",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 34,
+            "draft_n_accepted": 28,
+            "predicted_ms": 1459.533286,
+            "predicted_n": 45,
+            "predicted_per_second": 30.146623185680465,
+            "predicted_per_token_ms": 33.17121104545455,
+            "prompt_ms": 3045.1008979999997,
+            "prompt_n": 611,
+            "prompt_per_second": 200.650165779827,
+            "prompt_per_token_ms": 4.983798523731587
+          },
+          "usage": {
+            "completion_tokens": 45,
+            "completion_tokens_details": {
+              "reasoning_tokens": 34
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 656
+          }
+        }
+      },
+      {
+        "image_sha256": "cb7b3beea2d11b3a72dd34e4a7b8a6e07870089dc25e95c3cb1e62545d53f4fa",
+        "elapsed": 2.8481892889976734,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793554,
+          "id": "chatcmpl-d8a873740445ac2d",
+          "id_slot": 6,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "242a1ad4d022e897",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 32,
+            "draft_n_accepted": 26,
+            "predicted_ms": 1415.5013000000001,
+            "predicted_n": 43,
+            "predicted_per_second": 29.671466921294947,
+            "predicted_per_token_ms": 33.70241190476191,
+            "prompt_ms": 1402.8707590000001,
+            "prompt_n": 611,
+            "prompt_per_second": 435.53548755662666,
+            "prompt_per_token_ms": 2.296024155482815
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "completion_tokens_details": {
+              "reasoning_tokens": 33
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 654
+          }
+        }
+      }
+    ]
+  },
+  {
+    "phase": "replay",
+    "wall": 9.269036647994653,
+    "requests": [
+      {
+        "image_sha256": "6a0ca1129f0d3135810c47150fc9abbd23721602dbe9d73c3f9abf6cd1057fb6",
+        "elapsed": 9.219817928998964,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a bright pink background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a bright pink/magenta background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-189dd08c8cd0241f",
+          "id_slot": 4,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "20fdf0cb8a533ed6",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 38,
+            "draft_n_accepted": 32,
+            "predicted_ms": 1028.353848,
+            "predicted_n": 51,
+            "predicted_per_second": 48.62139631921716,
+            "predicted_per_token_ms": 20.567076959999998,
+            "prompt_ms": 2230.889577,
+            "prompt_n": 611,
+            "prompt_per_second": 273.8817762650742,
+            "prompt_per_token_ms": 3.6512104369885434
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "completion_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 662
+          }
+        }
+      },
+      {
+        "image_sha256": "bc6025eb5ec3985d959a1df0111a826e4113bb53cd14fed33dbf6a9b30b2b473",
+        "elapsed": 2.340037845002371,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a solid blue background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a blue background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-5282fce51ece3ecd",
+          "id_slot": 5,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "918de03c83874f70",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 28,
+            "predicted_ms": 1833.439965,
+            "predicted_n": 48,
+            "predicted_per_second": 25.634872642257474,
+            "predicted_per_token_ms": 39.00936095744681,
+            "prompt_ms": 497.478134,
+            "prompt_n": 611,
+            "prompt_per_second": 1228.1946848341279,
+            "prompt_per_token_ms": 0.8142031653027824
+          },
+          "usage": {
+            "completion_tokens": 48,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 659
+          }
+        }
+      },
+      {
+        "image_sha256": "88dd29fb8569a4fc4e7ea6200c983a87c433f460d64b85d712c63b76e35f74ef",
+        "elapsed": 7.750763442003517,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a bright green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a bright green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-45d710966371fa62",
+          "id_slot": 0,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "bdc5ebc64c70dc83",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 29,
+            "predicted_ms": 1912.589829,
+            "predicted_n": 49,
+            "predicted_per_second": 25.096860430914692,
+            "predicted_per_token_ms": 39.8456214375,
+            "prompt_ms": 2965.39927,
+            "prompt_n": 611,
+            "prompt_per_second": 206.04308033029227,
+            "prompt_per_token_ms": 4.85335396072013
+          },
+          "usage": {
+            "completion_tokens": 49,
+            "completion_tokens_details": {
+              "reasoning_tokens": 38
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 660
+          }
+        }
+      },
+      {
+        "image_sha256": "881c4c9b55e4e2f6d4d323a9f1b7d48fd08f274114bb1ef5e0dc3756cf27a58a",
+        "elapsed": 3.9698594299989054,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a teal background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a teal/dark cyan background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-25d29ec9c43f7889",
+          "id_slot": 3,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "730735ec736f0856",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 34,
+            "draft_n_accepted": 28,
+            "predicted_ms": 1748.270163,
+            "predicted_n": 46,
+            "predicted_per_second": 25.73972887736116,
+            "predicted_per_token_ms": 38.850448066666665,
+            "prompt_ms": 2187.362191,
+            "prompt_n": 611,
+            "prompt_per_second": 279.3318831759948,
+            "prompt_per_token_ms": 3.5799708527004914
+          },
+          "usage": {
+            "completion_tokens": 46,
+            "completion_tokens_details": {
+              "reasoning_tokens": 36
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 657
+          }
+        }
+      },
+      {
+        "image_sha256": "195b4077390b2be89e5806fb5703fbf679b299a6eaa9e82ce15d898a20a00f94",
+        "elapsed": 3.508589730001404,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a teal background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: background is a teal/turquoise green, rectangle is white. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-de715abaa5e380d3",
+          "id_slot": 6,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "3472ce25d912a666",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 30,
+            "predicted_ms": 1894.463044,
+            "predicted_n": 50,
+            "predicted_per_second": 25.864848699576953,
+            "predicted_per_token_ms": 38.66251110204082,
+            "prompt_ms": 1583.266611,
+            "prompt_n": 611,
+            "prompt_per_second": 385.91099929410433,
+            "prompt_per_token_ms": 2.5912710490998365
+          },
+          "usage": {
+            "completion_tokens": 50,
+            "completion_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 661
+          }
+        }
+      },
+      {
+        "image_sha256": "5eff1f22c3237adb6b342f32a723e154be5e8ea462ce655b96232baabfa3fee7",
+        "elapsed": 7.035497282995493,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a brown background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a brown/olive background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-2214465a47100029",
+          "id_slot": 5,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "eabaeb91b8da4f71",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 34,
+            "draft_n_accepted": 27,
+            "predicted_ms": 1835.7655909999999,
+            "predicted_n": 45,
+            "predicted_per_second": 23.968201722329812,
+            "predicted_per_token_ms": 41.72194525,
+            "prompt_ms": 2863.179562,
+            "prompt_n": 611,
+            "prompt_per_second": 213.39912037273757,
+            "prompt_per_token_ms": 4.686054929623568
+          },
+          "usage": {
+            "completion_tokens": 45,
+            "completion_tokens_details": {
+              "reasoning_tokens": 35
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 656
+          }
+        }
+      },
+      {
+        "image_sha256": "9c3091f655798c93487c7762cf3c8d234c69e920081f0edd123bb8522a76a37a",
+        "elapsed": 8.877581590000773,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-cd8baa5f12eb147d",
+          "id_slot": 3,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "205dff38d8be2d27",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 38,
+            "draft_n_accepted": 28,
+            "predicted_ms": 1882.574013,
+            "predicted_n": 47,
+            "predicted_per_second": 24.43463028935373,
+            "predicted_per_token_ms": 40.92552202173913,
+            "prompt_ms": 3029.7517279999997,
+            "prompt_n": 611,
+            "prompt_per_second": 201.66668917236115,
+            "prompt_per_token_ms": 4.958677132569558
+          },
+          "usage": {
+            "completion_tokens": 47,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 658
+          }
+        }
+      },
+      {
+        "image_sha256": "f9f878a8e69cede49264a8da1dc532a13868bc3c08e30fc47a8f09d33243890a",
+        "elapsed": 1.7340858000097796,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a purple background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a purple background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-e7f57e4de1e1dff7",
+          "id_slot": 2,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "d498dcf709350853",
+          "timings": {
+            "cache_n": 605,
+            "draft_n": 38,
+            "draft_n_accepted": 28,
+            "predicted_ms": 1647.005891,
+            "predicted_n": 47,
+            "predicted_per_second": 27.929469014874336,
+            "predicted_per_token_ms": 35.80447589130435,
+            "prompt_ms": 81.18166599999999,
+            "prompt_n": 6,
+            "prompt_per_second": 73.90831323910008,
+            "prompt_per_token_ms": 13.530277666666665
+          },
+          "usage": {
+            "completion_tokens": 47,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 605
+            },
+            "total_tokens": 658
+          }
+        }
+      },
+      {
+        "image_sha256": "e06f02714103f0a2de748f50db42df0a6d20c381a6042ef1e8e481cf7ae0827e",
+        "elapsed": 5.335292991003371,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a mustard-yellow background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a mustard/olive-yellow (dark yellow) background. I need to keep it to one short sentence.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-68e5285cc7fa8b13",
+          "id_slot": 7,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "207070203090cbe3",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 50,
+            "draft_n_accepted": 33,
+            "predicted_ms": 2502.798106,
+            "predicted_n": 58,
+            "predicted_per_second": 22.77450980298928,
+            "predicted_per_token_ms": 43.90873870175439,
+            "prompt_ms": 2792.05344,
+            "prompt_n": 611,
+            "prompt_per_second": 218.8353529508375,
+            "prompt_per_token_ms": 4.569645564648118
+          },
+          "usage": {
+            "completion_tokens": 58,
+            "completion_tokens_details": {
+              "reasoning_tokens": 47
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 669
+          }
+        }
+      },
+      {
+        "image_sha256": "550788aead6137e2caef16cbccc36f647f48f66be65250907b409bae8673646a",
+        "elapsed": 8.394736874004593,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a magenta background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a magenta/pink background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-74aa73808acb72a8",
+          "id_slot": 6,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "d2a60e21cc534419",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 42,
+            "draft_n_accepted": 30,
+            "predicted_ms": 1964.8706650000001,
+            "predicted_n": 51,
+            "predicted_per_second": 25.446967523432388,
+            "predicted_per_token_ms": 39.2974133,
+            "prompt_ms": 2921.908309,
+            "prompt_n": 611,
+            "prompt_per_second": 209.10991563904,
+            "prompt_per_token_ms": 4.782173991816694
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "completion_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 662
+          }
+        }
+      },
+      {
+        "image_sha256": "aa3e9103e2def93be856f18927efa4d605ab5359dac2098cb964f9982780ed21",
+        "elapsed": 5.963508475993876,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a pink background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: background is a pinkish/mauve color, rectangle is white. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-73c711e7bac9641d",
+          "id_slot": 1,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "c668b1a52b47a2fe",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 30,
+            "predicted_ms": 1970.209837,
+            "predicted_n": 51,
+            "predicted_per_second": 25.378007489869212,
+            "predicted_per_token_ms": 39.40419674,
+            "prompt_ms": 3942.495165,
+            "prompt_n": 611,
+            "prompt_per_second": 154.9779960224758,
+            "prompt_per_token_ms": 6.452528911620294
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "completion_tokens_details": {
+              "reasoning_tokens": 41
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 662
+          }
+        }
+      },
+      {
+        "image_sha256": "f28675709ce3f81dc494119e2ae3c104b4b570ae9a3ac5793185131e35a036b9",
+        "elapsed": 6.584624189010356,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a bright yellow background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a bright yellow (lime/yellow-green) background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-756333a77145dda2",
+          "id_slot": 2,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "7b9debe6bde8681e",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 31,
+            "predicted_ms": 1970.3523480000001,
+            "predicted_n": 51,
+            "predicted_per_second": 25.376171957646225,
+            "predicted_per_token_ms": 39.40704696,
+            "prompt_ms": 2883.437226,
+            "prompt_n": 611,
+            "prompt_per_second": 211.89987924502157,
+            "prompt_per_token_ms": 4.719209862520458
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "completion_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 662
+          }
+        }
+      },
+      {
+        "image_sha256": "9b65fc23fae1bb5704602b4671abba9e9775506b8861ec884de27a9e06f6e374",
+        "elapsed": 5.965263637001044,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a teal/dark green background. I need to keep it concise. The background is a deep teal (dark green), the rectangle is white. One sentence.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-12dcc0ebdb72e383",
+          "id_slot": 4,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "7f6df618e4589701",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 50,
+            "draft_n_accepted": 38,
+            "predicted_ms": 2537.8668470000002,
+            "predicted_n": 64,
+            "predicted_per_second": 24.8239973954788,
+            "predicted_per_token_ms": 40.28360074603175,
+            "prompt_ms": 3381.39507,
+            "prompt_n": 611,
+            "prompt_per_second": 180.6946503887817,
+            "prompt_per_token_ms": 5.5341981505728315
+          },
+          "usage": {
+            "completion_tokens": 64,
+            "completion_tokens_details": {
+              "reasoning_tokens": 58
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 675
+          }
+        }
+      },
+      {
+        "image_sha256": "814cdfe4da29bb3a6c8581e67faa4b4e4c5a629ff44f8e4072769372cc77a5b3",
+        "elapsed": 9.12409877400205,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a bright teal-green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a teal/turquoise green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-47db5742525092cc",
+          "id_slot": 7,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "c8a8ae11d6fbf376",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 42,
+            "draft_n_accepted": 32,
+            "predicted_ms": 1583.119393,
+            "predicted_n": 53,
+            "predicted_per_second": 32.846543495030005,
+            "predicted_per_token_ms": 30.44460371153846,
+            "prompt_ms": 2211.474275,
+            "prompt_n": 611,
+            "prompt_per_second": 276.28627965839667,
+            "prompt_per_token_ms": 3.619434165302782
+          },
+          "usage": {
+            "completion_tokens": 53,
+            "completion_tokens_details": {
+              "reasoning_tokens": 41
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 664
+          }
+        }
+      },
+      {
+        "image_sha256": "a6f3b3703829bab871e28b1235c986dab56b9310bc9d7906be9a417d164154b6",
+        "elapsed": 9.254765315010445,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a dark green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. The image shows a white rectangle on a dark green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-1d698abaccb36225",
+          "id_slot": 1,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "42fe83bfac325c83",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 32,
+            "draft_n_accepted": 29,
+            "predicted_ms": 452.293026,
+            "predicted_n": 45,
+            "predicted_per_second": 97.28206598524913,
+            "predicted_per_token_ms": 10.279386954545455,
+            "prompt_ms": 2833.916694,
+            "prompt_n": 611,
+            "prompt_per_second": 215.602667959018,
+            "prompt_per_token_ms": 4.638161528641572
+          },
+          "usage": {
+            "completion_tokens": 45,
+            "completion_tokens_details": {
+              "reasoning_tokens": 34
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 656
+          }
+        }
+      },
+      {
+        "image_sha256": "cb7b3beea2d11b3a72dd34e4a7b8a6e07870089dc25e95c3cb1e62545d53f4fa",
+        "elapsed": 2.8742079740040936,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "A white rectangle sits on a green background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: there's a white rectangle on a green background. I need to keep it concise.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796793564,
+          "id": "chatcmpl-965ef25bd9fe98ce",
+          "id_slot": 0,
+          "model": "qwen4-35b-a3b",
+          "object": "chat.completion",
+          "session_digest": "205dff38d8be2d27",
+          "timings": {
+            "cache_n": 0,
+            "draft_n": 38,
+            "draft_n_accepted": 28,
+            "predicted_ms": 1857.351606,
+            "predicted_n": 47,
+            "predicted_per_second": 24.766446940579975,
+            "predicted_per_token_ms": 40.37720882608696,
+            "prompt_ms": 995.576972,
+            "prompt_n": 611,
+            "prompt_per_second": 613.7144763127366,
+            "prompt_per_token_ms": 1.6294222127659574
+          },
+          "usage": {
+            "completion_tokens": 47,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            },
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 658
+          }
+        }
+      }
+    ]
+  }
+]

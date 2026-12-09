@@ -1,0 +1,208 @@
+{
+ "label": "ab_old",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096",
+ "vram": "15190 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 45.75,
+   "failed": 0,
+   "agg_tps": 11.19,
+   "prefill_agg": 11198.2,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances\n\n**Location:** `set_sampler()` method\n\n```cpp\nif (sampler && model.split_mode() == LLAMA_SPLIT_MODE_TENSOR) {\n",
+     "wall": 45.307,
+     "ttft": 5.08,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12603.7,
+     "gen_n": 64,
+     "decode_tps": 2.2,
+     "gen_ms": 29293.7
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction targets the **sampling buffers**, which allocate `n_vocab * n_outputs_max` floats for logits, probs, and candidates simultaneously \u2014 even though most inference paths only need one or two of these at a time.\n\nThe key observation: `sampling.probs` and",
+     "wall": 45.743,
+     "ttft": 5.274,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 12140.5,
+     "gen_n": 64,
+     "decode_tps": 130.5,
+     "gen_ms": 490.3
+    },
+    {
+     "text": "Looking at the code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe key issue is in `llama_kv_cache::get_prev_tokens`. Let me trace through the logic:\n\n1. The function retrieves previous tokens for each token in a ubatch\n2. For",
+     "wall": 38.524,
+     "ttft": 5.424,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 11803.0,
+     "gen_n": 64,
+     "decode_tps": 1.9,
+     "gen_ms": 32916.1
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean weight assignment\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\nfor (size_t s = 0; s < spans",
+     "wall": 45.277,
+     "ttft": 4.933,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12980.3,
+     "gen_n": 64,
+     "decode_tps": 4.6,
+     "gen_ms": 13801.7
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each chain allocates intermediate tensors (probs, logits, candidates) that persist in the graph.\n\nHere",
+     "wall": 45.3,
+     "ttft": 5.02,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 12755.0,
+     "gen_n": 64,
+     "decode_tps": 1.9,
+     "gen_ms": 34501.3
+    },
+    {
+     "text": "Looking at the code, I need to find the faulty branch. Let me search for it.\n\nThe issue is in `llama_memory_hybrid_idx::init_batch`. The method is supposed to prepare both the attention cache and the indexer cache, but there's a critical bug in how the indexer cache slots are handled",
+     "wall": 45.299,
+     "ttft": 4.871,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13143.1,
+     "gen_n": 64,
+     "decode_tps": 2.6,
+     "gen_ms": 24300.1
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` \u2014 Fall-through in `LLM_ARCH_DFLASH` case (`llama-model.cpp`)\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {\n        if (hparams.dsv4_hc_mult > 0 || hparams",
+     "wall": 45.299,
+     "ttft": 5.204,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12304.3,
+     "gen_n": 64,
+     "decode_tps": 7.5,
+     "gen_ms": 8480.2
+    },
+    {
+     "text": "Looking at this code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a `std::vector<std::vector<int32_t>> table_` \u2014 a vector of 4-element vectors. Each inner `std::vector` has heap allocation overhead (typically",
+     "wall": 45.298,
+     "ttft": 5.245,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12217.6,
+     "gen_n": 64,
+     "decode_tps": 3.4,
+     "gen_ms": 18904.4
+    }
+   ]
+  },
+  {
+   "scenario": "c8_32k",
+   "n": 8,
+   "wall": 26.89,
+   "failed": 0,
+   "agg_tps": 38.08,
+   "prefill_agg": 9529.4,
+   "prompt_tokens": 256261,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Unit Test Reproducing the `build_attn_mha` Stream-Splitting Bug\n\n## The Bug\n\nIn `build_attn_mha`, the stream-splitting `ggml_view_4d` for `q` uses `q->nb[3]` as the stride between streams:\n\n```cpp\nq = ggml_view_4d(ctx0, q, q->ne[0], q->ne[1], q->ne[2]/n_stream, n_stream,\n                 q->nb[1], q->nb[2], q->nb[3], 0);\n```",
+     "wall": 26.891,
+     "ttft": 2.482,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12901.2,
+     "gen_n": 128,
+     "decode_tps": 9.2,
+     "gen_ms": 13871.8
+    },
+    {
+     "text": "# Memory-Reducing Patch\n\nThe biggest memory hog in this file is the **`cache_token_to_piece`** vector \u2014 it pre-computes and stores the string representation of *every* token in the vocabulary. For a 128K-token vocab with ~10 bytes average per token, that's ~1.2 MB of heap-allocated strings (plus `std::string` overhead per entry). The cache is only used in `token_to_piece` and `token_to_piece_for_cache`, and the fallback path (computing on-the-fly) already exists.\n\n**Minimal patch: remove the cache entirely",
+     "wall": 26.89,
+     "ttft": 2.52,
+     "prompt_n": 32084,
+     "cache_n": 0,
+     "prefill_tps": 12729.7,
+     "gen_n": 128,
+     "decode_tps": 7.8,
+     "gen_ms": 16359.4
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction is to **avoid allocating the padded logits tensor** (`ggml_pad`) when there are no output tokens in the ubatch \u2014 the padding row is only needed to give sampler chains a valid input, but if there are zero output rows, the samplers operate on row 0 of the original tensor anyway.\n\nAdditionally, the `sampling_rows` map can be avoided entirely by using a flat vector indexed by row number.\n\nHere's the diff:\n\n```diff\n--- a/src/llama-graph.cpp\n+++ b/src/llama-graph.cpp\n@@ -XXXX,",
+     "wall": 26.889,
+     "ttft": 2.755,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 11625.8,
+     "gen_n": 128,
+     "decode_tps": 5.3,
+     "gen_ms": 24050.8
+    },
+    {
+     "text": "Looking at the provided code across three files, here are three concrete bugs:\n\n---\n\n## Bug 1: `llama_model_rope_type` \u2014 unreachable `return` after exhaustive switch\n\n**File:** `llama-model.cpp` (the `llama_model_rope_type` function)\n\n```cpp\nllama_rope_type llama_model_rope_type(const llama_model * model) {\n    switch (model->arch) {\n        // ... all cases covered ...\n        case LLM_ARCH_UNKNOWN:\n            GGML_ABORT(\"unknown architecture\");\n    }\n\n    return LLAMA_ROPE_TYPE_NONE",
+     "wall": 26.872,
+     "ttft": 2.64,
+     "prompt_n": 32028,
+     "cache_n": 0,
+     "prefill_tps": 12129.5,
+     "gen_n": 128,
+     "decode_tps": 6.0,
+     "gen_ms": 21375.2
+    },
+    {
+     "text": "# Data Flow Through the KV Cache and Graph Components\n\n## High-Level Architecture\n\nThe system manages a **Key-Value (KV) cache** for transformer attention, bridging the gap between incoming token batches and the compute graph that performs attention. The flow moves through several stages:\n\n---\n\n## Step 1: Batch Splitting (`init_batch`)\n\n```\nllama_batch_allocr \u2192 split_simple/split_seq/split_equal \u2192 vector<llama_ubatch>\n```\n\n- A large batch of tokens is split into **micro-batches** (`llama_ubatch`) that fit within the compute budget (`n_ubatch",
+     "wall": 26.889,
+     "ttft": 2.495,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12833.8,
+     "gen_n": 128,
+     "decode_tps": 6.8,
+     "gen_ms": 18886.9
+    },
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\n## Bug 1: Incorrect `n_outputs` Count in `llm_graph_input_out_ids::set_input`\n\n```cpp\nvoid llm_graph_input_out_ids::set_input(const llama_ubatch * ubatch) {\n    // ...\n    int n_outputs = 0;  // \u2190 BUG: local variable shadows the member variable\n\n    for (int i = 0; i < n_tokens; ++i) {\n        if (ubatch->output[i]) {\n            data[n_outputs++] = i;\n        }\n    }\n}\n```\n\n",
+     "wall": 26.887,
+     "ttft": 2.517,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12726.1,
+     "gen_n": 128,
+     "decode_tps": 43.7,
+     "gen_ms": 2929.1
+    },
+    {
+     "text": "# Data Flow: Tensor Splitting and Model Loading in llama.cpp\n\nThis code implements the **tensor-parallel splitting** and **model loading** pipeline for llama.cpp. Here's the step-by-step data flow:\n\n---\n\n## 1. Entry Point: `llama_meta_device_get_split_state()`\n\nThis function determines **how a tensor is split across multiple devices** (GPUs/CPUs) for tensor-parallel inference.\n\n### Step 1a: Determine the split axis and layer index\n\n```cpp\ntensor_config tc = get_tensor_config();\nsplit_state.axis = tc.axis;\n```\n\n- `",
+     "wall": 26.886,
+     "ttft": 5.525,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 5796.4,
+     "gen_n": 128,
+     "decode_tps": 15.3,
+     "gen_ms": 8341.5
+    },
+    {
+     "text": "Here is a summary of the design of this tokenizer module in 10 bullet points:\n\n*   **Polymorphic Architecture**: The module utilizes a base `llm_tokenizer` interface with derived classes for specific algorithms (SPM, BPE, WPM, UGM, RWKV, PLaMo2), allowing dynamic selection of the tokenization strategy based on the model.\n*   **Two-Phase Tokenization**: The design separates tokenization into a persistent `tokenizer` struct (which loads vocabulary and builds lookup structures like tries or merge tables) and a transient `session` struct (which handles the stateful",
+     "wall": 26.886,
+     "ttft": 2.761,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 11597.9,
+     "gen_n": 128,
+     "decode_tps": 23.2,
+     "gen_ms": 5527.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "label": "warm8_n3",
+ "model": "/home/z/ninfer-all/models/Qwen4-35B-A3B-UD-IQ1_S-ninfer-v3.ninfer",
+ "flags": "--max-context 65536 --max-concurrency 8 --kv-capacity 524288 --kv-dtype rk8v4 --kv-resident auto --prefill-chunk 4096 --expert-residency host --host-cache-mib 512 --ngram-io buffered --fast-prefill-kernel --spec mtp --draft-tokens 2",
+ "vram": "15319 MiB",
+ "rows": [
+  {
+   "scenario": "conv8_turn1",
+   "n": 8,
+   "wall": 63.83,
+   "agg_tps": 16.04,
+   "prefill_agg": 4013.5,
+   "prompt_tokens": 256199,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 63.795,
+     "ttft": 61.304,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 522.464,
+     "gen_n": 128,
+     "decode_tps": 51.376,
+     "gen_ms": 2471.99
+    },
+    {
+     "wall": 18.327,
+     "ttft": 9.744,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 3286.304,
+     "gen_n": 128,
+     "decode_tps": 120.848,
+     "gen_ms": 1050.908
+    },
+    {
+     "wall": 34.783,
+     "ttft": 26.186,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 1222.847,
+     "gen_n": 128,
+     "decode_tps": 119.068,
+     "gen_ms": 1066.616
+    },
+    {
+     "wall": 63.725,
+     "ttft": 52.924,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 605.187,
+     "gen_n": 128,
+     "decode_tps": 38.813,
+     "gen_ms": 3272.107
+    },
+    {
+     "wall": 63.824,
+     "ttft": 52.926,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 605.054,
+     "gen_n": 128,
+     "decode_tps": 37.653,
+     "gen_ms": 3372.935
+    },
+    {
+     "wall": 17.899,
+     "ttft": 14.256,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 2246.213,
+     "gen_n": 128,
+     "decode_tps": 34.964,
+     "gen_ms": 3632.339
+    },
+    {
+     "wall": 63.577,
+     "ttft": 52.923,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 605.199,
+     "gen_n": 128,
+     "decode_tps": 40.633,
+     "gen_ms": 3125.512
+    },
+    {
+     "wall": 34.293,
+     "ttft": 23.351,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 1371.318,
+     "gen_n": 128,
+     "decode_tps": 37.159,
+     "gen_ms": 3417.705
+    }
+   ]
+  },
+  {
+   "scenario": "conv8_turn2",
+   "n": 8,
+   "wall": 5.53,
+   "agg_tps": 185.2,
+   "prefill_agg": 79.8,
+   "prompt_tokens": 441,
+   "cached_tokens": 257081,
+   "reqs": [
+    {
+     "wall": 5.214,
+     "ttft": 1.106,
+     "prompt_n": 39,
+     "cache_n": 32156,
+     "prefill_tps": 35.249,
+     "gen_n": 128,
+     "decode_tps": 30.954,
+     "gen_ms": 4102.91
+    },
+    {
+     "wall": 5.508,
+     "ttft": 1.106,
+     "prompt_n": 39,
+     "cache_n": 32149,
+     "prefill_tps": 35.249,
+     "gen_n": 128,
+     "decode_tps": 28.883,
+     "gen_ms": 4397.028
+    },
+    {
+     "wall": 5.527,
+     "ttft": 1.238,
+     "prompt_n": 38,
+     "cache_n": 32149,
+     "prefill_tps": 30.695,
+     "gen_n": 128,
+     "decode_tps": 31.197,
+     "gen_ms": 4070.965
+    },
+    {
+     "wall": 5.466,
+     "ttft": 1.238,
+     "prompt_n": 170,
+     "cache_n": 32022,
+     "prefill_tps": 137.309,
+     "gen_n": 128,
+     "decode_tps": 31.671,
+     "gen_ms": 4009.991
+    },
+    {
+     "wall": 5.353,
+     "ttft": 1.201,
+     "prompt_n": 38,
+     "cache_n": 32150,
+     "prefill_tps": 31.64,
+     "gen_n": 128,
+     "decode_tps": 32.587,
+     "gen_ms": 3897.277
+    },
+    {
+     "wall": 5.525,
+     "ttft": 1.201,
+     "prompt_n": 39,
+     "cache_n": 32150,
+     "prefill_tps": 32.475,
+     "gen_n": 128,
+     "decode_tps": 31.198,
+     "gen_ms": 4070.764
+    },
+    {
+     "wall": 4.62,
+     "ttft": 1.238,
+     "prompt_n": 39,
+     "cache_n": 32156,
+     "prefill_tps": 31.501,
+     "gen_n": 128,
+     "decode_tps": 40.099,
+     "gen_ms": 3167.152
+    },
+    {
+     "wall": 5.045,
+     "ttft": 1.201,
+     "prompt_n": 39,
+     "cache_n": 32149,
+     "prefill_tps": 32.474,
+     "gen_n": 128,
+     "decode_tps": 35.341,
+     "gen_ms": 3593.527
+    }
+   ]
+  }
+ ]
+}

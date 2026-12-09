@@ -1,0 +1,108 @@
+{
+ "label": "pm_auto:8192",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill auto:8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 400",
+ "vram": "15230 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 41.76,
+   "failed": 0,
+   "agg_tps": 10.35,
+   "prefill_agg": 12267.7,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama_sampler * sampler) {",
+     "wall": 41.689,
+     "ttft": 5.206,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12298.2,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 36223.4
+    },
+    {
+     "text": "Looking at this code, I can identify several memory optimization opportunities. Let me trace through the key areas:\n\n1. **`output_reserve`** allocates sampling buffers (logits, probs, candidates) that are `n_vocab * n_outputs_max` sized \u2014 potentially huge\n2. **`llama_io",
+     "wall": 41.748,
+     "ttft": 4.609,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 13891.6,
+     "gen_n": 64,
+     "decode_tps": 2.0,
+     "gen_ms": 31405.9
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.",
+     "wall": 41.015,
+     "ttft": 4.631,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13824.8,
+     "gen_n": 28,
+     "decode_tps": 1.1,
+     "gen_ms": 25930.0
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean computation\n\nIn the span-based path of `llm_graph_input_mean::set_input`:\n\n```cpp",
+     "wall": 41.74,
+     "ttft": 4.662,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13734.3,
+     "gen_n": 64,
+     "decode_tps": 3.8,
+     "gen_ms": 16905.4
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 41.717,
+     "ttft": 4.663,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 13730.3,
+     "gen_n": 64,
+     "decode_tps": 5.3,
+     "gen_ms": 11978.5
+    },
+    {
+     "text": "Looking at the code, I need to find the faulty branch. Let me search for it.",
+     "wall": 40.805,
+     "ttft": 4.809,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13312.3,
+     "gen_n": 20,
+     "decode_tps": 1.0,
+     "gen_ms": 20761.4
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: `mem_idx_stale_pos` dereferences `mem_idx` without null check\n\nIn `llama-memory-hybrid-idx.cpp`, the function `mem_idx_stale_pos` un",
+     "wall": 41.73,
+     "ttft": 4.931,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12985.8,
+     "gen_n": 64,
+     "decode_tps": 9.2,
+     "gen_ms": 6938.4
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a full copy of every token's text in `tokens_` \u2014 a vector that is **never read** after construction.\n\n**Analysis:**\n- `tokens_.push_back(entry.text",
+     "wall": 41.725,
+     "ttft": 5.291,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12112.1,
+     "gen_n": 64,
+     "decode_tps": 41.0,
+     "gen_ms": 1559.3
+    }
+   ]
+  }
+ ]
+}

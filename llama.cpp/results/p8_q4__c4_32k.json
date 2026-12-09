@@ -1,0 +1,87 @@
+{
+ "agg": {
+  "streams": 4,
+  "streams_ok": 4,
+  "wall_s": 127.48,
+  "agg_tps": 4.02,
+  "sum_pred_tps": 34.15,
+  "tps_mean": 8.54,
+  "tps_min": 1.03,
+  "tps_max": 28.25,
+  "ttft_mean": 66.17,
+  "ttft_max": 123.03,
+  "prefill_tokens": 96003,
+  "prefill_tps_agg": 2711.6,
+  "gen_tokens": 512,
+  "config": "p8_q4",
+  "scenario": "c4_32k",
+  "gen": 128,
+  "meta": {}
+ },
+ "requests": [
+  {
+   "wall": 126.235,
+   "ttft": 5.995,
+   "prompt_n": 4,
+   "prompt_ms": 3049.996,
+   "prompt_tps": 1.311477129806072,
+   "pred_n": 128,
+   "pred_ms": 123000.967,
+   "pred_tps": 1.0325122078105289,
+   "chunks": 121,
+   "chars": 295,
+   "head": " {\"name\": \"read_file\", \"arguments\": {\"path\": \"src/llama-context.cpp\", \"start\": 120, \"end\": 260}}   {\"name\": \"read_file\","
+  },
+  {
+   "wall": 127.204,
+   "ttft": 88.268,
+   "prompt_n": 31999,
+   "prompt_ms": 48613.311,
+   "prompt_tps": 658.235354510208,
+   "pred_n": 128,
+   "pred_ms": 38933.804,
+   "pred_tps": 3.2619468675601286,
+   "chunks": 128,
+   "chars": 579,
+   "head": " The test must fail on the current code and pass once the bug is fixed. The test must be written before attempting the f"
+  },
+  {
+   "wall": 126.796,
+   "ttft": 47.406,
+   "prompt_n": 32000,
+   "prompt_ms": 47186.51,
+   "prompt_tps": 678.1599232492507,
+   "pred_n": 128,
+   "pred_ms": 79387.893,
+   "pred_tps": 1.5997401518138288,
+   "chunks": 128,
+   "chars": 463,
+   "head": "     } }  // // llama_kv_cache_context //  llama_kv_cache_context::llama_kv_cache_context(llama_memory_status status)   "
+  },
+  {
+   "wall": 127.47,
+   "ttft": 123.03,
+   "prompt_n": 32000,
+   "prompt_ms": 42769.375,
+   "prompt_tps": 748.1989156961026,
+   "pred_n": 128,
+   "pred_ms": 4494.989,
+   "pred_tps": 28.25368426930522,
+   "chunks": 121,
+   "chars": 292,
+   "head": " {\"name\": \"read_file\", \"arguments\": {\"path\": \"src/llama-graph.h\", \"start\": 1, \"end\": 120}}   {\"name\": \"read_file\", \"argu"
+  }
+ ],
+ "telemetry": {
+  "gpu_mem_max": 13961.0,
+  "gpu_util_avg": 44.33,
+  "gpu_w_avg": 93.75,
+  "cpu_pct_avg": 4.62,
+  "iowait_avg": 0.07,
+  "mem_avail_min": 21.87,
+  "swap_max": 0.06,
+  "disk_r_mbs_avg": 5.56,
+  "faults_s_avg": 0.1,
+  "kv_usage_max": 0
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "label": "nb_solo2",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096",
+ "vram": "15202 MiB",
+ "rows": [
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 3.44,
+   "failed": 0,
+   "agg_tps": 37.22,
+   "prefill_agg": 9312.8,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` uses `n_seq_max()` instead of `cparams.n_seq_max` for `n_outputs_max`\n\nIn `output_reserve()`:\n\n```cpp\nconst int64_t n_outputs_max = std::max<int64_t>(n_outputs, n_seq_max());\n```\n\n`n_seq_max()` returns `cparams.n_seq_max`, but the actual number of sequences that can be active is `cparams.kv_unified ? LLAMA_MAX_SEQ : c",
+     "wall": 3.438,
+     "ttft": 2.753,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 11632.1,
+     "gen_n": 128,
+     "decode_tps": 208.3,
+     "gen_ms": 614.4
+    }
+   ]
+  },
+  {
+   "scenario": "c8_32k",
+   "n": 8,
+   "wall": 22.77,
+   "failed": 0,
+   "agg_tps": 44.98,
+   "prefill_agg": 11255.3,
+   "prompt_tokens": 256261,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Unit Test: `build_attn_mha` Stream Dimension Bug with Non-Contiguous MLA Queries\n\n## The Bug\n\nIn `build_attn_mha`, the stream-splitting view of `q` uses `q->nb[2]*(q->ne[2]/n_stream)` as the stride between streams. This assumes `nb[2] == ne[2]*nb[1]` (contiguous in dim 2). For a permuted MLA query tensor where `nb[2] != ne[2]*nb[1]`, streams `s >= 1` read data from the wrong head positions",
+     "wall": 22.687,
+     "ttft": 2.494,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12842.2,
+     "gen_n": 128,
+     "decode_tps": 6.4,
+     "gen_ms": 20124.8
+    },
+    {
+     "text": "Looking at this code, the most impactful memory reduction comes from the `cache_token_to_piece` vector in `llama_vocab::impl`, which pre-computes and stores the string representation of **every** token in the vocabulary. For large vocabularies (100k+ tokens), this can consume tens of megabytes. The cache is only needed for detokenization output formatting, and the fallback path (computing on-the-fly) already exists.\n\nHere's the minimal patch:\n\n```diff\n--- a/src/llama-vocab.cpp\n+++ b/src/llama-vocab.cpp\n@@ -XXXX",
+     "wall": 22.764,
+     "ttft": 2.595,
+     "prompt_n": 32084,
+     "cache_n": 0,
+     "prefill_tps": 12362.8,
+     "gen_n": 128,
+     "decode_tps": 7.3,
+     "gen_ms": 17485.2
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction is to **avoid allocating the padded logits tensor** (`ggml_pad`) when there are no output rows in the current ubatch \u2014 the padding row is only needed as a fallback input for inactive sampler chains, but if *all* chains are inactive, the padded tensor is allocated and never meaningfully consumed.\n\nAdditionally, the `sampling_rows` map can be replaced with a flat vector to avoid per-ubatch heap allocations.\n\n```diff\n--- a/src/llama-graph.cpp\n+++ b/src/llama-graph.cpp\n@@ -XXX,XX +XXX,",
+     "wall": 22.763,
+     "ttft": 2.373,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 13495.0,
+     "gen_n": 128,
+     "decode_tps": 10.2,
+     "gen_ms": 12565.2
+    },
+    {
+     "text": "Looking at the provided code, I can identify three concrete bugs:\n\n---\n\n## Bug 1: Missing `break` before `[[fallthrough]]` in `create_memory` (llama-model.cpp)\n\nIn the `LLM_ARCH_DFLASH` case of `llama_model::create_memory`:\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {\n        if (hparams.dsv4_hc_mult > 0 || hparams.n_lora_kv > 0) {\n            // ... creates llama_kv_cache_iswa ...\n            break;\n        }\n    }\n    [[",
+     "wall": 22.762,
+     "ttft": 2.387,
+     "prompt_n": 32028,
+     "cache_n": 0,
+     "prefill_tps": 13419.9,
+     "gen_n": 128,
+     "decode_tps": 8.5,
+     "gen_ms": 15024.1
+    },
+    {
+     "text": "# Data Flow Through the KV Cache and Graph Components\n\n## High-Level Architecture\n\nThe system manages a **Key-Value (KV) cache** for transformer attention, bridging the gap between incoming token batches and the compute graph that performs attention. The flow moves through several stages:\n\n---\n\n## Step 1: Batch Splitting (`init_batch`)\n\n```\nllama_batch_allocr \u2192 split_simple/split_seq/split_equal \u2192 vector<llama_ubatch>\n```\n\n- A large batch is split into **micro-batches** (`llama_ubatch`) that fit within `n_ubatch` tokens.\n-",
+     "wall": 22.729,
+     "ttft": 2.518,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12717.6,
+     "gen_n": 128,
+     "decode_tps": 12.9,
+     "gen_ms": 9926.3
+    },
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\n## Bug 1: Incorrect `n_outputs` in `llm_graph_input_out_ids::set_input`\n\n```cpp\nvoid llm_graph_input_out_ids::set_input(const llama_ubatch * ubatch) {\n    GGML_ASSERT(out_ids);\n\n    const int64_t n_tokens = ubatch->n_tokens;\n\n    GGML_ASSERT(ggml_backend_buffer_is_host(out_ids->buffer));\n    int32_t * data = (int32_t *) out_ids->data;\n\n    if (n_outputs == n_tokens) {   // <--",
+     "wall": 22.76,
+     "ttft": 2.359,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 13577.9,
+     "gen_n": 128,
+     "decode_tps": 25.7,
+     "gen_ms": 4983.8
+    },
+    {
+     "text": "# Data Flow: Tensor Splitting and Model Loading in llama.cpp\n\nThis code implements the **tensor-parallel splitting** and **model loading** pipeline for llama.cpp. Here's the step-by-step data flow:\n\n---\n\n## 1. Entry Point: `llama_meta_device_get_split_state()`\n\nThis function determines **how a tensor is split across multiple devices** (GPUs/CPUs). It's called by the backend scheduler to decide tensor placement.\n\n### Step 1a: Determine Split Axis and Segments\n\n```\nget_tensor_config() \u2192 identifies which axis to split on (e.g., rows of",
+     "wall": 22.76,
+     "ttft": 2.518,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12715.1,
+     "gen_n": 128,
+     "decode_tps": 17.4,
+     "gen_ms": 7367.6
+    },
+    {
+     "text": "Here is a summary of the design of this tokenizer module in 10 bullet points:\n\n*   **Polymorphic Architecture**: The module utilizes a base `llm_tokenizer` interface with derived classes for specific algorithms (SPM, BPE, WPM, UGM, RWKV, PLaMo2), allowing the system to dynamically select the appropriate tokenization strategy based on the model's metadata.\n*   **Two-Phase Tokenization**: The design separates tokenization into a \"Tokenizer\" struct (which loads vocabulary and builds static data structures like tries or merge tables) and a \"Session\" struct (which",
+     "wall": 22.757,
+     "ttft": 2.358,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 13582.3,
+     "gen_n": 128,
+     "decode_tps": 49.9,
+     "gen_ms": 2564.5
+    }
+   ]
+  }
+ ]
+}

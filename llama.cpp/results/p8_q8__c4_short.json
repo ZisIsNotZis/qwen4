@@ -1,0 +1,87 @@
+{
+ "agg": {
+  "streams": 4,
+  "streams_ok": 4,
+  "wall_s": 9.26,
+  "agg_tps": 110.58,
+  "sum_pred_tps": 134.23,
+  "tps_mean": 33.56,
+  "tps_min": 33.23,
+  "tps_max": 33.88,
+  "ttft_mean": 1.64,
+  "ttft_max": 1.73,
+  "prefill_tokens": 1032,
+  "prefill_tps_agg": 665.0,
+  "gen_tokens": 1024,
+  "config": "p8_q8",
+  "scenario": "c4_short",
+  "gen": 256,
+  "meta": {}
+ },
+ "requests": [
+  {
+   "wall": 9.226,
+   "ttft": 1.552,
+   "prompt_n": 4,
+   "prompt_ms": 1502.121,
+   "prompt_tps": 2.6629013241942556,
+   "pred_n": 256,
+   "pred_ms": 7673.628,
+   "pred_tps": 33.2306960931648,
+   "chunks": 256,
+   "chars": 1135,
+   "head": "  You are a senior C++ code reviewer. The file is llama-context.cpp from llama.cpp. The function llama_verify_hadamard_g"
+  },
+  {
+   "wall": 9.226,
+   "ttft": 1.554,
+   "prompt_n": 4,
+   "prompt_ms": 1476.575,
+   "prompt_tps": 2.70897177590031,
+   "pred_n": 256,
+   "pred_ms": 7671.608,
+   "pred_tps": 33.23944601966107,
+   "chunks": 256,
+   "chars": 1174,
+   "head": " The test should be self-contained, runnable, and should fail before the fix is applied and pass after the fix.  Constra"
+  },
+  {
+   "wall": 9.259,
+   "ttft": 1.731,
+   "prompt_n": 512,
+   "prompt_ms": 1613.608,
+   "prompt_tps": 317.30135200122953,
+   "pred_n": 256,
+   "pred_ms": 7527.468,
+   "pred_tps": 33.87593278377272,
+   "chunks": 256,
+   "chars": 768,
+   "head": " </points> </summary> </s> </file> <file path=\"src/llama.cpp\"> #include &quot;llama.h&quot;  #include &quot;ggml.h&quot;"
+  },
+  {
+   "wall": 9.26,
+   "ttft": 1.733,
+   "prompt_n": 512,
+   "prompt_ms": 1615.403,
+   "prompt_tps": 316.94877377347945,
+   "pred_n": 256,
+   "pred_ms": 7526.216,
+   "pred_tps": 33.88156810806387,
+   "chunks": 256,
+   "chars": 611,
+   "head": " ```  ## File: src/llama.cpp/ggml/src/ggml-cuda/fattn-mma.cuh  ``` #pragma once  #include \"common.cuh\"  #define FATTN_MM"
+  }
+ ],
+ "telemetry": {
+  "gpu_mem_max": 14019.0,
+  "gpu_util_avg": 37.67,
+  "gpu_w_avg": 77.57,
+  "cpu_pct_avg": 4.43,
+  "iowait_avg": 0.04,
+  "mem_avail_min": 22.34,
+  "swap_max": 0.05,
+  "disk_r_mbs_avg": 2.09,
+  "faults_s_avg": 0.5,
+  "kv_usage_max": 0
+ }
+}

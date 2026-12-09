@@ -1,0 +1,670 @@
+[
+  {
+    "phase": "distinct",
+    "wall": 42.027326994008035,
+    "requests": [
+      {
+        "image_sha256": "b6fffd712c69e4ef4e0ac49390839c019919d082ebdb084c108050a9a5425d52",
+        "elapsed": 42.008292319005704,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a deep magenta/maroon (purple-red), and the rectangle is a very light off-white/white. I need to keep it concise. One sentence covering both colors."
+              }
+            }
+          ],
+          "created": 1796793431,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-HferjKQ6gGpS55CaW07HUKB97Gawleyi",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 38645.424,
+            "prompt_per_token_ms": 63.24946644844517,
+            "prompt_per_second": 15.810410050100629,
+            "predicted_n": 64,
+            "predicted_ms": 2263.838,
+            "predicted_per_token_ms": 35.93393650793651,
+            "predicted_per_second": 27.828846410388017
+          }
+        }
+      },
+      {
+        "image_sha256": "9ea6bfadac1449f614f077b585ce0252b9089f8cc5820bc4a20e7770b38a3dbb",
+        "elapsed": 42.00716116600961,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is a pale off-white",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a muted purple/mauve, and the rectangle is a very light off-white/lavender-white. I need to keep it concise. One sentence covering both colors."
+              }
+            }
+          ],
+          "created": 1796793431,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-MHyziXB9m0hP9a2hzKePOk7rOJ7UfJs0",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 38643.64,
+            "prompt_per_token_ms": 63.246546644844514,
+            "prompt_per_second": 15.81113994437377,
+            "predicted_n": 64,
+            "predicted_ms": 2264.026,
+            "predicted_per_token_ms": 35.93692063492063,
+            "predicted_per_second": 27.826535560987377
+          }
+        }
+      },
+      {
+        "image_sha256": "8555ff7e7384adbca263e300e6c1f63863d7eac4632af1982115b55ce794870d",
+        "elapsed": 42.00895194998884,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a light cyan/turquoise (pale teal), and the rectangle is a very light off-white/white with a slight cool tint. I need to keep it to one short sentence. Let me pick concise"
+              }
+            }
+          ],
+          "created": 1796793431,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-m5BQ1J8dbg2U9b5CqGS3xPY6Z99okhSJ",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 38644.14,
+            "prompt_per_token_ms": 63.24736497545008,
+            "prompt_per_second": 15.810935370796193,
+            "predicted_n": 64,
+            "predicted_ms": 2264.038,
+            "predicted_per_token_ms": 35.937111111111115,
+            "predicted_per_second": 27.82638807299171
+          }
+        }
+      },
+      {
+        "image_sha256": "3f5fceda42181827f7596327dea2fd589839963942909dc17ff6a03ebef7e319",
+        "elapsed": 42.00979937599914,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a reddish-brown/terracotta color, and the rectangle is a very light off-white/white. I need to keep it concise. One sentence covering both colors."
+              }
+            }
+          ],
+          "created": 1796793431,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-s7G6KJyaizLhEXdmM2C19qeOgKZHU8zR",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 38648.18,
+            "prompt_per_token_ms": 63.25397708674304,
+            "prompt_per_second": 15.809282610461864,
+            "predicted_n": 64,
+            "predicted_ms": 2261.995,
+            "predicted_per_token_ms": 35.90468253968254,
+            "predicted_per_second": 27.85152044986837
+          }
+        }
+      },
+      {
+        "image_sha256": "559a1e150b6123d1fc6f553a47595ace4906c52ecc734bfc8c03a5f08d73326c",
+        "elapsed": 42.008218545001,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a muted tan/khaki/beige color, and the rectangle is a very light off-white or pale white. I need to keep it concise. Let me pick accurate color names: background is tan/beige"
+              }
+            }
+          ],
+          "created": 1796793431,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-VZYQSLHLVsJ3ngqeSQcE1o2cWBfP8iw1",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 38644.75,
+            "prompt_per_token_ms": 63.24836333878887,
+            "prompt_per_second": 15.810685798200273,
+            "predicted_n": 64,
+            "predicted_ms": 2263.973,
+            "predicted_per_token_ms": 35.936079365079365,
+            "predicted_per_second": 27.8271869850038
+          }
+        }
+      },
+      {
+        "image_sha256": "5a5e915eec6a7b53c12287e6b53829ac881a12e48fbf3451ac97808be1d9f22b",
+        "elapsed": 42.00872978600091,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a bright magenta/pink, and the rectangle is a very light off-white/white. I need to keep it concise. Let me phrase it clearly: \"A white rectangle sits on a bright magenta"
+              }
+            }
+          ],
+          "created": 1796793431,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-ZIArWvQpdCdwLi0Xc8jYXW535vLL7RwS",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 38649.946,
+            "prompt_per_token_ms": 63.25686743044191,
+            "prompt_per_second": 15.80856024999362,
+            "predicted_n": 64,
+            "predicted_ms": 2260.772,
+            "predicted_per_token_ms": 35.88526984126984,
+            "predicted_per_second": 27.866587165800002
+          }
+        }
+      },
+      {
+        "image_sha256": "e03e101bb346e055bd204552e9a30e0a4f17c5901fade98c4bed00c2ca619c98",
+        "elapsed": 41.964857326995116,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants a one-sentence description of the rectangle and background colors. Looking at the image: the background is a vivid green, and the rectangle is a very light, near-white color (off-white/pale). I need to keep it to one short sentence. Let me pick concise color names: green background,"
+              }
+            }
+          ],
+          "created": 1796793431,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-VLevDOwHkDJKyE8QSsdVvJrGaTnJwFUD",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 39420.047,
+            "prompt_per_token_ms": 64.51726186579378,
+            "prompt_per_second": 15.499727841521855,
+            "predicted_n": 64,
+            "predicted_ms": 2532.071,
+            "predicted_per_token_ms": 40.19160317460317,
+            "predicted_per_second": 24.88081890278748
+          }
+        }
+      },
+      {
+        "image_sha256": "9593adc2ec9b01856c79622d714cee94c0151a0c30a369aa36f24d219e4c08af",
+        "elapsed": 42.00931661100185,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The background is deep blue and the rectangle is",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a deep blue/indigo, and the rectangle is a very light off-white/white. I need to keep it concise. One sentence covering both colors."
+              }
+            }
+          ],
+          "created": 1796793431,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-YQldNWvx8rkVYq9C3MZ9SMqnIBiJZzyJ",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 38646.74,
+            "prompt_per_token_ms": 63.251620294599014,
+            "prompt_per_second": 15.809871673522787,
+            "predicted_n": 64,
+            "predicted_ms": 2262.991,
+            "predicted_per_token_ms": 35.92049206349206,
+            "predicted_per_second": 27.839262286063
+          }
+        }
+      }
+    ]
+  },
+  {
+    "phase": "replay",
+    "wall": 2.1132368370017502,
+    "requests": [
+      {
+        "image_sha256": "b6fffd712c69e4ef4e0ac49390839c019919d082ebdb084c108050a9a5425d52",
+        "elapsed": 2.1052130189927993,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a deep magenta/maroon (purple-red), and the rectangle is a very light off-white/white. I need to keep it concise. One sentence covering both colors."
+              }
+            }
+          ],
+          "created": 1796793433,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 607
+            }
+          },
+          "id": "chatcmpl-JhCPtmTwOTVo6hyC338Nc2Qb1Xp4YuKs",
+          "timings": {
+            "cache_n": 607,
+            "prompt_n": 4,
+            "prompt_ms": 206.859,
+            "prompt_per_token_ms": 51.71475,
+            "prompt_per_second": 19.336842970332448,
+            "predicted_n": 64,
+            "predicted_ms": 1546.229,
+            "predicted_per_token_ms": 24.54331746031746,
+            "predicted_per_second": 40.74428820051881
+          }
+        }
+      },
+      {
+        "image_sha256": "9ea6bfadac1449f614f077b585ce0252b9089f8cc5820bc4a20e7770b38a3dbb",
+        "elapsed": 2.1030101549986284,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a muted purple/mauve tone, and the rectangle is a very light off-white/lavender-white. I need to keep it concise. Let me pick accurate color names: background is purple (mauve"
+              }
+            }
+          ],
+          "created": 1796793433,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 607
+            }
+          },
+          "id": "chatcmpl-K4En0Z67BNidquDLvPm22LSIqlyrEGUD",
+          "timings": {
+            "cache_n": 607,
+            "prompt_n": 4,
+            "prompt_ms": 300.756,
+            "prompt_per_token_ms": 75.189,
+            "prompt_per_second": 13.299817792496244,
+            "predicted_n": 64,
+            "predicted_ms": 1547.14,
+            "predicted_per_token_ms": 24.55777777777778,
+            "predicted_per_second": 40.72029680571894
+          }
+        }
+      },
+      {
+        "image_sha256": "8555ff7e7384adbca263e300e6c1f63863d7eac4632af1982115b55ce794870d",
+        "elapsed": 2.1043674160027876,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a light cyan/turquoise (pale teal), and the rectangle is a very light off-white/white with a faint cool tint. I need to keep it to one short sentence. Let me pick concise"
+              }
+            }
+          ],
+          "created": 1796793433,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 607
+            }
+          },
+          "id": "chatcmpl-4wBOf3ajl257yHNz0CAF0ODW5I4DDlQG",
+          "timings": {
+            "cache_n": 607,
+            "prompt_n": 4,
+            "prompt_ms": 269.545,
+            "prompt_per_token_ms": 67.38625,
+            "prompt_per_second": 14.839822664119163,
+            "predicted_n": 64,
+            "predicted_ms": 1546.921,
+            "predicted_per_token_ms": 24.554301587301588,
+            "predicted_per_second": 40.726061641156846
+          }
+        }
+      },
+      {
+        "image_sha256": "3f5fceda42181827f7596327dea2fd589839963942909dc17ff6a03ebef7e319",
+        "elapsed": 2.1069482780003455,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a reddish-brown/terracotta color, and the rectangle is a very light off-white/white. I need to keep it concise. One sentence naming both colors."
+              }
+            }
+          ],
+          "created": 1796793433,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 607
+            }
+          },
+          "id": "chatcmpl-6RKtwlErpcO28pZx6IO4UNabcwgngn6D",
+          "timings": {
+            "cache_n": 607,
+            "prompt_n": 4,
+            "prompt_ms": 145.173,
+            "prompt_per_token_ms": 36.29325,
+            "prompt_per_second": 27.553332920033338,
+            "predicted_n": 64,
+            "predicted_ms": 1545.974,
+            "predicted_per_token_ms": 24.53926984126984,
+            "predicted_per_second": 40.7510087491769
+          }
+        }
+      },
+      {
+        "image_sha256": "559a1e150b6123d1fc6f553a47595ace4906c52ecc734bfc8c03a5f08d73326c",
+        "elapsed": 2.1062590810033726,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a muted tan/khaki/beige color, and the rectangle is a very light off-white or pale white. I need to keep it concise. Let me pick clear color names: background is tan/beige"
+              }
+            }
+          ],
+          "created": 1796793433,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 607
+            }
+          },
+          "id": "chatcmpl-Yit7ga27dm7WJOeNTW3a5nqdfCJiT3EQ",
+          "timings": {
+            "cache_n": 607,
+            "prompt_n": 4,
+            "prompt_ms": 238.156,
+            "prompt_per_token_ms": 59.539,
+            "prompt_per_second": 16.79571373385512,
+            "predicted_n": 64,
+            "predicted_ms": 1546.331,
+            "predicted_per_token_ms": 24.544936507936505,
+            "predicted_per_second": 40.74160060168231
+          }
+        }
+      },
+      {
+        "image_sha256": "5a5e915eec6a7b53c12287e6b53829ac881a12e48fbf3451ac97808be1d9f22b",
+        "elapsed": 2.1070818300067913,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and the background is bright",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a bright magenta/pink, and the rectangle is a very light off-white/white. I need to keep it concise. One sentence covering both colors."
+              }
+            }
+          ],
+          "created": 1796793433,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 607
+            }
+          },
+          "id": "chatcmpl-UoQdSMoIv0FwWtfOGQLxNYyUPclzvF14",
+          "timings": {
+            "cache_n": 607,
+            "prompt_n": 4,
+            "prompt_ms": 114.452,
+            "prompt_per_token_ms": 28.613,
+            "prompt_per_second": 34.949148988222134,
+            "predicted_n": 64,
+            "predicted_ms": 1545.913,
+            "predicted_per_token_ms": 24.538301587301586,
+            "predicted_per_second": 40.75261673845811
+          }
+        }
+      },
+      {
+        "image_sha256": "e03e101bb346e055bd204552e9a30e0a4f17c5901fade98c4bed00c2ca619c98",
+        "elapsed": 2.1033164560067235,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants a one-sentence description of the rectangle and background colors. Looking at the image: the background is a vivid green, and the rectangle is a very light, near-white color (off-white/pale). I need to keep it to one short sentence. Let me pick concise color names: green background,"
+              }
+            }
+          ],
+          "created": 1796793433,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 607
+            }
+          },
+          "id": "chatcmpl-66U7zSkdaEX4Vl9wS6dpHNfpKihv0JIu",
+          "timings": {
+            "cache_n": 607,
+            "prompt_n": 4,
+            "prompt_ms": 334.21,
+            "prompt_per_token_ms": 83.5525,
+            "prompt_per_second": 11.968522785075253,
+            "predicted_n": 64,
+            "predicted_ms": 1547.271,
+            "predicted_per_token_ms": 24.559857142857144,
+            "predicted_per_second": 40.71684921387398
+          }
+        }
+      },
+      {
+        "image_sha256": "9593adc2ec9b01856c79622d714cee94c0151a0c30a369aa36f24d219e4c08af",
+        "elapsed": 2.105033851999906,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The background is deep blue and the rectangle is",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at the image: the background is a deep blue/indigo, and the rectangle is a very light off-white/white. I need to keep it concise. One sentence covering both colors."
+              }
+            }
+          ],
+          "created": 1796793433,
+          "model": "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "system_fingerprint": "b1-59b7165",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 611,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 607
+            }
+          },
+          "id": "chatcmpl-8bDEtR3FqfRBqLZHAOfLaUF1mp8aN4XD",
+          "timings": {
+            "cache_n": 607,
+            "prompt_n": 4,
+            "prompt_ms": 177.75,
+            "prompt_per_token_ms": 44.4375,
+            "prompt_per_second": 22.50351617440225,
+            "predicted_n": 64,
+            "predicted_ms": 1546.036,
+            "predicted_per_token_ms": 24.540253968253968,
+            "predicted_per_second": 40.749374529441745
+          }
+        }
+      }
+    ]
+  }
+]

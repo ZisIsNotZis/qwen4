@@ -1,0 +1,108 @@
+{
+ "label": "cp1024_p16k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 16384 --checkpoint-pool-mib 1024",
+ "vram": "15194 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 47.55,
+   "failed": 0,
+   "agg_tps": 10.77,
+   "prefill_agg": 10772.6,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama_sampler * sampler) {",
+     "wall": 46.584,
+     "ttft": 5.317,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12041.2,
+     "gen_n": 64,
+     "decode_tps": 2.1,
+     "gen_ms": 30164.1
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction is in `output_reserve`: the `sampling.candidates` buffer is allocated at `n_vocab * n_outputs_max` floats, but candidates are only populated when a sampler chain actually produces them. For typical single-output inference, this wastes `n_vocab * (n",
+     "wall": 45.386,
+     "ttft": 5.712,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 11210.0,
+     "gen_n": 64,
+     "decode_tps": 1.6,
+     "gen_ms": 39520.1
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the relevant components.\n\nThe code shows a complex KV cache management system for LLM inference. Let me trace the data flow step by step:\n\n## Step-by-Step Data Flow\n\n### 1.",
+     "wall": 46.582,
+     "ttft": 4.905,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13052.8,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 35623.8
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean weight assignment\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\nfor (size_t s = 0; s < spans",
+     "wall": 46.583,
+     "ttft": 4.859,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13177.2,
+     "gen_n": 64,
+     "decode_tps": 2.5,
+     "gen_ms": 25193.0
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each chain allocates intermediate tensors (probs, logits, candidates) that persist in the graph.\n\nHere",
+     "wall": 46.579,
+     "ttft": 4.859,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 13178.2,
+     "gen_n": 64,
+     "decode_tps": 3.2,
+     "gen_ms": 20200.1
+    },
+    {
+     "text": "Looking at the code, I need to find the faulty branch. Let me search for the relevant code sections.\n\nThe code is from llama.cpp's model loading and memory management. Let me trace through the key data flow components and identify the issue.\n\n## Step-by-Step Data Flow Explanation\n\n### 1.",
+     "wall": 46.483,
+     "ttft": 4.824,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13273.1,
+     "gen_n": 64,
+     "decode_tps": 4.2,
+     "gen_ms": 15071.1
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` \u2014 Fall-through from `LLM_ARCH_DFLASH` into `default` in `create_memory()`\n\n**File:** `llama-model.cpp`, `create_memory()` switch statement\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {",
+     "wall": 47.542,
+     "ttft": 4.935,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12974.8,
+     "gen_n": 64,
+     "decode_tps": 5.8,
+     "gen_ms": 11051.8
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a full copy of every token's text in `tokens_` \u2014 a vector that is **never read** after construction. Additionally, the `table_` member uses `std::vector",
+     "wall": 46.574,
+     "ttft": 5.05,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12689.1,
+     "gen_n": 64,
+     "decode_tps": 14.7,
+     "gen_ms": 4365.1
+    }
+   ]
+  }
+ ]
+}

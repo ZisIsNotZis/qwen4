@@ -1,0 +1,61 @@
+{
+ "agg": {
+  "streams": 2,
+  "streams_ok": 2,
+  "wall_s": 41.88,
+  "agg_tps": 6.11,
+  "sum_pred_tps": 146.09,
+  "tps_mean": 73.04,
+  "tps_min": 70.72,
+  "tps_max": 75.37,
+  "ttft_mean": 20.09,
+  "ttft_max": 40.08,
+  "prefill_tokens": 32003,
+  "prefill_tps_agg": 1678.7,
+  "gen_tokens": 256,
+  "config": "base32",
+  "scenario": "c2_32k",
+  "gen": 128,
+  "meta": {}
+ },
+ "requests": [
+  {
+   "wall": 1.761,
+   "ttft": 0.09,
+   "prompt_n": 4,
+   "prompt_ms": 60.687,
+   "prompt_tps": 65.91197455797783,
+   "pred_n": 128,
+   "pred_ms": 1685.033,
+   "pred_tps": 75.36944380317775,
+   "chunks": 121,
+   "chars": 295,
+   "head": " {\"name\": \"read_file\", \"arguments\": {\"path\": \"src/llama-context.cpp\", \"start\": 120, \"end\": 260}}   {\"name\": \"read_file\","
+  },
+  {
+   "wall": 41.882,
+   "ttft": 40.084,
+   "prompt_n": 31999,
+   "prompt_ms": 38067.475,
+   "prompt_tps": 840.5863535734903,
+   "pred_n": 128,
+   "pred_ms": 1795.926,
+   "pred_tps": 70.71560854957275,
+   "chunks": 128,
+   "chars": 511,
+   "head": " The test must be placed in the repository at `/testbed`. The test must be written before the source is modified, and th"
+  }
+ ],
+ "telemetry": {
+  "gpu_mem_max": 12137.0,
+  "gpu_util_avg": 47.39,
+  "gpu_w_avg": 96.15,
+  "cpu_pct_avg": 4.36,
+  "iowait_avg": 0.07,
+  "mem_avail_min": 22.24,
+  "swap_max": 0.0,
+  "disk_r_mbs_avg": 8.22,
+  "faults_s_avg": 0.2,
+  "kv_usage_max": 0
+ }
+}

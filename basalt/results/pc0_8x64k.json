@@ -1,0 +1,131 @@
+{
+ "label": "pc0_8x64k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --prompt-cache 0",
+ "vram": "14399 MiB",
+ "rows": [
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 1.31,
+   "failed": 0,
+   "agg_tps": 194.87,
+   "prefill_agg": 407.2,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Code Review: Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: Missing `#include <map>` \u2014 `std::map` used without its header\n\n```cpp\nstd::map<const ggml_tensor *, bool> lookups; // get_rows results of latent tables\n```\n\nThe file includes `<unordered_map>` but **not** `<map>`. `std::map` is a distinct container from `std::unordered_map` and requires its own header. This will fail to compile on any standard-conforming toolchain.\n\n**Fix:** Add `#include <map>` to the include block.\n\n---\n\n## Bug 2: `unwrap` lambda does not guard against `GGML_OP_VIEW` with multiple sources\n\n```cpp\nauto unwrap = [](const ggml_tensor * t) {\n    while (t && (t->op == GGML_OP_RESHAPE || t->op == GGML_OP_VIEW)) {\n        t = t->src[0];\n    }\n    return t;\n};\n```\n\n`GGML_OP_VIEW` can have **multiple sources** (e.g., a view into a non-contiguous slice where `src[0]` is the base",
+     "wall": 1.313,
+     "ttft": 0.21,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2542.8,
+     "gen_n": 256,
+     "decode_tps": 236.0,
+     "gen_ms": 1084.9
+    }
+   ]
+  },
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 45.9,
+   "failed": 0,
+   "agg_tps": 11.16,
+   "prefill_agg": 11161.4,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances and threads\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama_sampler * sampler",
+     "wall": 44.586,
+     "ttft": 5.255,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12185.1,
+     "gen_n": 64,
+     "decode_tps": 1.6,
+     "gen_ms": 39190.6
+    },
+    {
+     "text": "Looking at the code, I can identify several memory optimization opportunities. Here's a minimal patch targeting the most impactful areas:\n\n**Key observations:**\n1. `output_reserve` allocates `n_vocab * n_outputs_max` buffers for logits, probs, and candidates even when samplers are not configured\n2.",
+     "wall": 45.036,
+     "ttft": 4.848,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 13206.8,
+     "gen_n": 64,
+     "decode_tps": 2.2,
+     "gen_ms": 29373.8
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the relevant components.\n\nThe code shows a complex KV cache management system for LLM inference. Let me trace the data flow step by step:\n\n## Step-by-Step Data Flow\n\n### 1.",
+     "wall": 45.024,
+     "ttft": 5.083,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12594.5,
+     "gen_n": 64,
+     "decode_tps": 1.9,
+     "gen_ms": 34343.3
+    },
+    {
+     "text": "Looking at this code, I'll identify three concrete bugs and write a unit test that reproduces them.\n\n## Bug Analysis\n\n**Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong indexing stride in the spans path**\n\nIn the spans branch, the code writes `data[s*n_tokens",
+     "wall": 44.99,
+     "ttft": 4.93,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12987.4,
+     "gen_n": 64,
+     "decode_tps": 4.6,
+     "gen_ms": 13851.8
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 44.803,
+     "ttft": 5.056,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 12665.4,
+     "gen_n": 64,
+     "decode_tps": 3.4,
+     "gen_ms": 18722.5
+    },
+    {
+     "text": "Looking at the code, I need to find the faulty branch. Let me search for the relevant code section.\n\nThe issue is in the `llama_memory_hybrid_idx::clear` method. The code is cut off at:\n\n```cpp\nvoid llama_memory_hybrid_idx::clear(bool data) {\n",
+     "wall": 45.89,
+     "ttft": 5.236,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12228.8,
+     "gen_n": 64,
+     "decode_tps": 6.8,
+     "gen_ms": 9389.2
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` in `LLM_ARCH_DFLASH` case \u2014 fall-through to `default`\n\n**File:** `llama-model.cpp`, `create_memory()` function\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {\n        if (h",
+     "wall": 45.042,
+     "ttft": 5.071,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12626.8,
+     "gen_n": 64,
+     "decode_tps": 2.6,
+     "gen_ms": 24203.1
+    },
+    {
+     "text": "Looking at this code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a `std::vector<std::vector<int32_t>> table_` \u2014 a vector of vectors where each inner vector is exactly 4 elements. This causes a heap allocation per row",
+     "wall": 45.006,
+     "ttft": 5.221,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12273.5,
+     "gen_n": 64,
+     "decode_tps": 23.9,
+     "gen_ms": 2673.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "label": "fincnv",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024",
+ "vram": "15190 MiB",
+ "rows": [
+  {
+   "scenario": "conv4t_turn1",
+   "n": 4,
+   "wall": 12.84,
+   "failed": 0,
+   "agg_tps": 39.89,
+   "prefill_agg": 9980.0,
+   "prompt_tokens": 128096,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 12.835,
+     "ttft": 2.682,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 11943.1,
+     "gen_n": 128,
+     "decode_tps": 18.1,
+     "gen_ms": 7061.3
+    },
+    {
+     "wall": 12.669,
+     "ttft": 2.862,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 11190.2,
+     "gen_n": 128,
+     "decode_tps": 13.2,
+     "gen_ms": 9704.8
+    },
+    {
+     "wall": 12.816,
+     "ttft": 2.534,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12637.8,
+     "gen_n": 128,
+     "decode_tps": 72.1,
+     "gen_ms": 1774.5
+    },
+    {
+     "wall": 12.831,
+     "ttft": 2.581,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12408.7,
+     "gen_n": 128,
+     "decode_tps": 29.0,
+     "gen_ms": 4409.0
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn2",
+   "n": 4,
+   "wall": 2.01,
+   "failed": 0,
+   "agg_tps": 249.18,
+   "prefill_agg": 79.7,
+   "prompt_tokens": 160,
+   "cached_tokens": 128604,
+   "reqs": [
+    {
+     "wall": 2.006,
+     "ttft": 0.111,
+     "prompt_n": 40,
+     "cache_n": 32156,
+     "prefill_tps": 360.7,
+     "gen_n": 128,
+     "decode_tps": 80.5,
+     "gen_ms": 1590.2
+    },
+    {
+     "wall": 1.919,
+     "ttft": 0.137,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 292.6,
+     "gen_n": 116,
+     "decode_tps": 85.1,
+     "gen_ms": 1362.6
+    },
+    {
+     "wall": 1.991,
+     "ttft": 0.106,
+     "prompt_n": 40,
+     "cache_n": 32150,
+     "prefill_tps": 377.7,
+     "gen_n": 128,
+     "decode_tps": 76.1,
+     "gen_ms": 1682.5
+    },
+    {
+     "wall": 1.984,
+     "ttft": 0.135,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 296.5,
+     "gen_n": 128,
+     "decode_tps": 69.7,
+     "gen_ms": 1837.3
+    }
+   ]
+  },
+  {
+   "scenario": "resume",
+   "n": 2,
+   "wall": 9.47,
+   "failed": 0,
+   "agg_tps": 13.51,
+   "prefill_agg": 3381.8,
+   "prompt_tokens": 32034,
+   "cached_tokens": 32024,
+   "reqs": [
+    {
+     "text": "Here are three concrete bugs identified in the code:\n\n---\n\n### Bug 1: `output_reserve` return value is not checked in `decode()`\n\nIn `decode()`, the return value of `output_reserve` is checked:\n\n```cpp\nif (output_reserve(n_outputs_all) < n_outputs_all",
+     "wall": 3.096,
+     "ttft": 2.635,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12157.1,
+     "gen_n": 64,
+     "decode_tps": 211.3,
+     "gen_ms": 302.9
+    },
+    {
+     "text": "Here are three concrete bugs identified in the provided code:\n\n### 1. Null Pointer Dereference in `llama_verify_hadamard_graph`\n**Location:** Inside `llama_verify_hadamard_graph`, specifically the loop checking `GGML_OP_MUL_MAT`.\n**Code:**\n```cpp\nif",
+     "wall": 0.376,
+     "ttft": 0.032,
+     "prompt_n": 5,
+     "cache_n": 32024,
+     "prefill_tps": 158.2,
+     "gen_n": 64,
+     "decode_tps": 194.8,
+     "gen_ms": 328.6
+    }
+   ]
+  },
+  {
+   "scenario": "extend",
+   "n": 2,
+   "wall": 3.13,
+   "failed": 0,
+   "agg_tps": 30.69,
+   "prefill_agg": 10246.7,
+   "prompt_tokens": 32056,
+   "cached_tokens": 32028,
+   "reqs": [
+    {
+     "text": "Here are three concrete bugs identified in the code:\n\n---\n\n### Bug 1: `output_reserve` return value check is always false \u2014 error path is",
+     "wall": 0.22,
+     "ttft": 0.016,
+     "prompt_n": 1,
+     "cache_n": 32028,
+     "prefill_tps": 62.5,
+     "gen_n": 32,
+     "decode_tps": 166.1,
+     "gen_ms": 192.6
+    },
+    {
+     "text": "# Analysis of Three Concrete Bugs\n\n## Bug 1: `output_reserve` return value mismatch causes false failure in `decode()`\n\nIn `output_reserve()`, the function returns `n_outputs_max` (which is `max(n_outputs, n_seq_max())`), but callers compare this against `n_outputs_all",
+     "wall": 2.908,
+     "ttft": 2.415,
+     "prompt_n": 32055,
+     "cache_n": 0,
+     "prefill_tps": 13274.4,
+     "gen_n": 64,
+     "decode_tps": 166.7,
+     "gen_ms": 383.9
+    }
+   ]
+  }
+ ]
+}

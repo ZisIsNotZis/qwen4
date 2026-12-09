@@ -1,0 +1,180 @@
+{
+ "label": "pc0_conv",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --prompt-cache 0",
+ "vram": "14715 MiB",
+ "rows": [
+  {
+   "scenario": "conv4t_turn1",
+   "n": 4,
+   "wall": 12.85,
+   "failed": 0,
+   "agg_tps": 39.83,
+   "prefill_agg": 9965.6,
+   "prompt_tokens": 128096,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 12.633,
+     "ttft": 2.785,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 11499.7,
+     "gen_n": 128,
+     "decode_tps": 13.1,
+     "gen_ms": 9784.5
+    },
+    {
+     "wall": 12.659,
+     "ttft": 2.578,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12422.2,
+     "gen_n": 128,
+     "decode_tps": 74.5,
+     "gen_ms": 1719.0
+    },
+    {
+     "wall": 12.851,
+     "ttft": 2.599,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12320.3,
+     "gen_n": 128,
+     "decode_tps": 17.8,
+     "gen_ms": 7199.2
+    },
+    {
+     "wall": 12.651,
+     "ttft": 2.564,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12487.1,
+     "gen_n": 128,
+     "decode_tps": 29.3,
+     "gen_ms": 4365.8
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn2",
+   "n": 4,
+   "wall": 11.41,
+   "failed": 0,
+   "agg_tps": 44.87,
+   "prefill_agg": 11283.6,
+   "prompt_tokens": 128764,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 11.282,
+     "ttft": 2.392,
+     "prompt_n": 32196,
+     "cache_n": 0,
+     "prefill_tps": 13462.7,
+     "gen_n": 128,
+     "decode_tps": 32.2,
+     "gen_ms": 3972.9
+    },
+    {
+     "wall": 11.192,
+     "ttft": 2.403,
+     "prompt_n": 32189,
+     "cache_n": 0,
+     "prefill_tps": 13397.6,
+     "gen_n": 128,
+     "decode_tps": 14.6,
+     "gen_ms": 8764.6
+    },
+    {
+     "wall": 11.08,
+     "ttft": 2.382,
+     "prompt_n": 32190,
+     "cache_n": 0,
+     "prefill_tps": 13514.4,
+     "gen_n": 128,
+     "decode_tps": 20.6,
+     "gen_ms": 6213.4
+    },
+    {
+     "wall": 11.408,
+     "ttft": 2.383,
+     "prompt_n": 32189,
+     "cache_n": 0,
+     "prefill_tps": 13509.5,
+     "gen_n": 128,
+     "decode_tps": 76.9,
+     "gen_ms": 1663.5
+    }
+   ]
+  },
+  {
+   "scenario": "resume",
+   "n": 2,
+   "wall": 11.65,
+   "failed": 0,
+   "agg_tps": 10.99,
+   "prefill_agg": 5499.6,
+   "prompt_tokens": 64058,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` uses `n_seq_max()` instead of `n_outputs_max` for buffer sizing\n\nIn `output_reserve()`:\n\n```cpp\nuint32_t llama_context",
+     "wall": 2.924,
+     "ttft": 2.557,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12526.5,
+     "gen_n": 64,
+     "decode_tps": 194.1,
+     "gen_ms": 329.8
+    },
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` uses `n_seq_max()` instead of `cparams.n_seq_max` for `n_outputs_max`\n\nIn `output_reserve()`:\n\n```cpp\nconst",
+     "wall": 2.723,
+     "ttft": 2.396,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 13367.1,
+     "gen_n": 64,
+     "decode_tps": 236.5,
+     "gen_ms": 270.6
+    }
+   ]
+  },
+  {
+   "scenario": "extend",
+   "n": 2,
+   "wall": 5.34,
+   "failed": 0,
+   "agg_tps": 17.97,
+   "prefill_agg": 11994.8,
+   "prompt_tokens": 64084,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` uses",
+     "wall": 2.53,
+     "ttft": 2.373,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 13497.8,
+     "gen_n": 32,
+     "decode_tps": 234.9,
+     "gen_ms": 136.2
+    },
+    {
+     "text": "The failure is caused by a logic error in the `llama_verify_hadamard_graph` function, specifically in the validation of Hadamard-transformed weights. The code incorrectly assumes that the inverse transform is applied via a `GGML_OP_MUL_MAT` operation with a specific hint (`GGML_HINT_SRC0_IS",
+     "wall": 2.813,
+     "ttft": 2.357,
+     "prompt_n": 32055,
+     "cache_n": 0,
+     "prefill_tps": 13597.6,
+     "gen_n": 64,
+     "decode_tps": 150.7,
+     "gen_ms": 424.8
+    }
+   ]
+  }
+ ]
+}

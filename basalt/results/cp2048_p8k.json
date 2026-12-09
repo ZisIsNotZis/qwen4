@@ -1,0 +1,108 @@
+{
+ "label": "cp2048_p8k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192  --checkpoint-pool-mib 2048",
+ "vram": "15196 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 45.52,
+   "failed": 0,
+   "agg_tps": 10.46,
+   "prefill_agg": 11254.1,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 Thread-Unsafe and Cross-Instance State Leak\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama",
+     "wall": 45.28,
+     "ttft": 5.483,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 11677.3,
+     "gen_n": 64,
+     "decode_tps": 1.6,
+     "gen_ms": 39616.8
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction targets the **sampling buffers**, which allocate `n_vocab \u00d7 n_outputs_max` floats for logits, probabilities, and candidates \u2014 potentially hundreds of megabytes for large vocabularies with speculative decoding.\n\nThe key insight: `probs` and `candidates` are",
+     "wall": 45.337,
+     "ttft": 4.916,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 13023.8,
+     "gen_n": 64,
+     "decode_tps": 2.2,
+     "gen_ms": 29336.2
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.",
+     "wall": 38.377,
+     "ttft": 4.954,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12922.7,
+     "gen_n": 28,
+     "decode_tps": 1.6,
+     "gen_ms": 17287.6
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean computation\n\n**Location:** `llm_graph_input_mean::set_input`, the `spans` branch.\n\n```cpp\nfor (int32_t i = spans[s].",
+     "wall": 45.334,
+     "ttft": 5.098,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12558.7,
+     "gen_n": 64,
+     "decode_tps": 1.9,
+     "gen_ms": 34396.4
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 45.333,
+     "ttft": 5.36,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 11945.4,
+     "gen_n": 64,
+     "decode_tps": 7.9,
+     "gen_ms": 8113.6
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe code is from llama.cpp's model loading and memory management. Let me trace through the key data flow and identify the issue.\n\nThe critical area is in `llama_memory_hybrid_idx::init",
+     "wall": 45.33,
+     "ttft": 5.126,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12490.5,
+     "gen_n": 64,
+     "decode_tps": 3.4,
+     "gen_ms": 18940.9
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` \u2014 Fall-through from `LLM_ARCH_DFLASH` into `default` in `create_memory()`\n\n**File:** `llama-model.cpp`, `create_memory()` switch statement\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {",
+     "wall": 45.509,
+     "ttft": 5.386,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 11888.7,
+     "gen_n": 64,
+     "decode_tps": 61.2,
+     "gen_ms": 1045.1
+    },
+    {
+     "text": "Looking at this code, the biggest memory waste is in `llm_tokenizer_plamo2::table_` \u2014 a `vector<vector<int32_t>>` where each row is a separate heap allocation with 24 bytes of `std::vector` overhead for only 16 bytes of data. For",
+     "wall": 45.293,
+     "ttft": 5.193,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12341.1,
+     "gen_n": 64,
+     "decode_tps": 4.7,
+     "gen_ms": 13565.4
+    }
+   ]
+  }
+ ]
+}

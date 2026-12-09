@@ -1,0 +1,66 @@
+{
+ "label": "probe1",
+ "model": "/home/z/ninfer-all/models/Qwen4-35B-A3B-UD-IQ1_S-ninfer-v3.ninfer",
+ "flags": "--max-context 65536 --max-concurrency 8 --kv-capacity 524288 --kv-dtype rk8v4 --kv-resident 8192 --prefill-chunk 2048 --expert-residency disk --host-cache-mib 512 --fast-prefill-kernel --spec mtp --draft-tokens 2 --adaptive-mtp",
+ "table": "/home/z/ninfer-all/models/Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer",
+ "mem_after_fill": {
+  "MemTotal": 27054,
+  "MemFree": 281,
+  "MemAvailable": 18752,
+  "Cached": 23807,
+  "SwapFree": 6832
+ },
+ "rows": [
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 9.2,
+   "agg_tps": 27.81,
+   "prefill_agg": 58.1,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "decode_sum": 64.4,
+   "reqs": [
+    {
+     "wall": 9.196,
+     "ttft": 5.21,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 102.7,
+     "gen_n": 256,
+     "decode_tps": 64.37,
+     "gen_ms": 3961.6,
+     "draft_n": 216,
+     "draft_acc": 140
+    }
+   ],
+   "stats": {
+    "context_cache.occupancy.device_kv_tokens": 790,
+    "counters.committed_decode_tokens": 256,
+    "counters.computed_prefill_tokens": 535,
+    "counters.decode_rounds": 115,
+    "counters.decode_row_rounds": 115,
+    "decode_batch.rounds": 115,
+    "decode_batch.row_rounds": 115,
+    "experts.admitted": 2819,
+    "experts.hits": 82755,
+    "experts.routes": 85574,
+    "experts.transferred_bytes": 2811617280,
+    "ngram_table.batches": 117,
+    "ngram_table.read_latency_us.p50": 2048,
+    "ngram_table.read_seconds": 0.9458441149999999,
+    "ngram_table.rows": 13840,
+    "ngram_table.stall_seconds": 0.8274668707763778,
+    "ngram_table.stalls": 117,
+    "occupancy.device_main_kv_tokens": 790,
+    "throughput_tokens_per_second.decode": 1.6981602424339926,
+    "throughput_tokens_per_second.prefill": 18.81472829858619,
+    "tokens.committed_decode": 256,
+    "tokens.computed_prefill": 535,
+    "uptime_seconds": 9.217740702
+   },
+   "disk_mib": 1386.3,
+   "vram_mib": 15131
+  }
+ ]
+}

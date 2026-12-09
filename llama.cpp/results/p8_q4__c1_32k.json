@@ -1,0 +1,48 @@
+{
+ "agg": {
+  "streams": 1,
+  "streams_ok": 1,
+  "wall_s": 43.9,
+  "agg_tps": 2.92,
+  "sum_pred_tps": 60.72,
+  "tps_mean": 60.72,
+  "tps_min": 60.72,
+  "tps_max": 60.72,
+  "ttft_mean": 41.85,
+  "ttft_max": 41.85,
+  "prefill_tokens": 32000,
+  "prefill_tps_agg": 766.7,
+  "gen_tokens": 128,
+  "config": "p8_q4",
+  "scenario": "c1_32k",
+  "gen": 128,
+  "meta": {}
+ },
+ "requests": [
+  {
+   "wall": 43.895,
+   "ttft": 41.846,
+   "prompt_n": 32000,
+   "prompt_ms": 41739.899,
+   "prompt_tps": 766.6525498779957,
+   "pred_n": 128,
+   "pred_ms": 2091.453,
+   "pred_tps": 60.72333444739136,
+   "chunks": 121,
+   "chars": 295,
+   "head": " {\"name\": \"read_file\", \"arguments\": {\"path\": \"src/llama-context.cpp\", \"start\": 120, \"end\": 260}}   {\"name\": \"read_file\","
+  }
+ ],
+ "telemetry": {
+  "gpu_mem_max": 13954.0,
+  "gpu_util_avg": 45.9,
+  "gpu_w_avg": 94.3,
+  "cpu_pct_avg": 4.51,
+  "iowait_avg": 0.09,
+  "mem_avail_min": 22.48,
+  "swap_max": 0.05,
+  "disk_r_mbs_avg": 7.32,
+  "faults_s_avg": 0.3,
+  "kv_usage_max": 0
+ }
+}

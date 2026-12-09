@@ -1,0 +1,82 @@
+{
+ "agg": {
+  "streams_ok": 0,
+  "wall": 0.34,
+  "config": "p8_q4_64k_64k",
+  "scenario": "c8_64k_x",
+  "gen": 64,
+  "meta": {}
+ },
+ "argv": [
+  "/home/z/llama.cpp/build/bin/llama-server",
+  "-m",
+  "/home/z/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+  "-ngl",
+  "999",
+  "-cmoe",
+  "--fit",
+  "off",
+  "--moe-cache-cpu-share",
+  "0.0",
+  "--host",
+  "127.0.0.1",
+  "--metrics",
+  "--slots",
+  "--port",
+  "8080",
+  "-c",
+  "524288",
+  "-ctk",
+  "q4_0",
+  "-ctv",
+  "q4_0",
+  "--moe-cache-mib",
+  "7680",
+  "-t",
+  "4",
+  "-np",
+  "8",
+  "--cache-ram",
+  "4096",
+  "--ctx-checkpoints",
+  "8"
+ ],
+ "requests": [
+  {
+   "error": "<HTTPError 400: 'Bad Request'>"
+  },
+  {
+   "error": "<HTTPError 400: 'Bad Request'>"
+  },
+  {
+   "error": "<HTTPError 400: 'Bad Request'>"
+  },
+  {
+   "error": "<HTTPError 400: 'Bad Request'>"
+  },
+  {
+   "error": "<HTTPError 400: 'Bad Request'>"
+  },
+  {
+   "error": "<HTTPError 400: 'Bad Request'>"
+  },
+  {
+   "error": "<HTTPError 400: 'Bad Request'>"
+  },
+  {
+   "error": "<HTTPError 400: 'Bad Request'>"
+  }
+ ],
+ "telemetry": {
+  "gpu_mem_max": 15970.0,
+  "gpu_util_avg": 41.57,
+  "gpu_w_avg": 88.55,
+  "cpu_pct_avg": 4.61,
+  "iowait_avg": 0.15,
+  "mem_avail_min": 23.24,
+  "swap_max": 1.38,
+  "disk_r_mbs_avg": 13.27,
+  "faults_s_avg": 0.9,
+  "kv_usage_max": 0
+ }
+}

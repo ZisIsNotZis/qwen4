@@ -1,0 +1,29 @@
+{
+ "label": "bs_smoke",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 8192 --max-running 1",
+ "vram": "15434 MiB",
+ "rows": [
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 1.19,
+   "agg_tps": 214.28,
+   "prefill_agg": 447.8,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 1.194,
+     "ttft": 0.217,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2467.7,
+     "gen_n": 256,
+     "decode_tps": 264.8,
+     "gen_ms": 966.8
+    }
+   ]
+  }
+ ]
+}

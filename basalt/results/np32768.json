@@ -1,0 +1,108 @@
+{
+ "label": "np32768",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 32768 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 400",
+ "vram": "15226 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 46.27,
+   "failed": 0,
+   "agg_tps": 11.06,
+   "prefill_agg": 11070.5,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `output_reserve` resets `n_outputs` to 0, causing `decode()` to select the wrong graph result buffer\n\n**Location:** `output_reserve()` near the end, and its call site in `decode()`.\n\n**",
+     "wall": 46.197,
+     "ttft": 6.047,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 10588.6,
+     "gen_n": 64,
+     "decode_tps": 1.6,
+     "gen_ms": 39964.6
+    },
+    {
+     "text": "Looking at this code, I can identify several memory optimization opportunities. Let me trace through the key areas:\n\n1. **`output_reserve`** allocates sampling buffers (logits, probs, candidates) that are `n_vocab * n_outputs_max` sized \u2014 these can be huge\n2. **`ll",
+     "wall": 46.272,
+     "ttft": 5.016,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 12764.4,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 34883.5
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.\n\nThe data flow between these components can be explained step by step:\n\n## 1. **Batch Preparation & Slot Allocation**\n\nThe flow begins with `llama_kv_cache::",
+     "wall": 46.27,
+     "ttft": 4.942,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12954.8,
+     "gen_n": 64,
+     "decode_tps": 2.1,
+     "gen_ms": 29810.1
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Incorrect indexing when using spans\n\n**Location:** `llm_graph_input_mean::set_input`, the spans branch.\n\n```cpp\nconst auto spans = llm_graph_pooling_spans(cparams, *ub",
+     "wall": 46.269,
+     "ttft": 5.066,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12637.8,
+     "gen_n": 64,
+     "decode_tps": 2.6,
+     "gen_ms": 24641.1
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 46.214,
+     "ttft": 5.243,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 12211.8,
+     "gen_n": 64,
+     "decode_tps": 4.7,
+     "gen_ms": 13512.3
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe key area to examine is the `get_split_segments` lambda, specifically the Qwen 3 Next vs Qwen 3.5 branching logic for tensor splitting. Let me trace through the logic carefully",
+     "wall": 46.267,
+     "ttft": 5.534,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 11569.2,
+     "gen_n": 64,
+     "decode_tps": 3.4,
+     "gen_ms": 18975.3
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: `mem_idx_stale_pos` dereferences null `mem_idx` when `seq_id < 0`\n\nIn `llama-memory-hybrid-idx.cpp`:\n\n```cpp\n",
+     "wall": 46.265,
+     "ttft": 5.525,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 11588.8,
+     "gen_n": 64,
+     "decode_tps": 8.1,
+     "gen_ms": 7907.8
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a full copy of every token's text in `tokens_` \u2014 a vector that is **never read** after construction. Additionally, the `table_` member uses a `vector<vector",
+     "wall": 46.264,
+     "ttft": 6.129,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 10455.9,
+     "gen_n": 64,
+     "decode_tps": 39.6,
+     "gen_ms": 1616.7
+    }
+   ]
+  }
+ ]
+}

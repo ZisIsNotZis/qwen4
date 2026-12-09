@@ -1,0 +1,235 @@
+{
+ "label": "kvfmt_nvfp4",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --kv nvfp4",
+ "vram": "15316 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 78.13,
+   "failed": 0,
+   "agg_tps": 6.55,
+   "prefill_agg": 6556.3,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `state_seq_set_data` \u2014 Double Magic/Seq-ID Read Corrupts Device State\n\n**Location:** `state_seq_set_data()` (~line 1100)\n\nWhen `LLAMA_STATE_SEQ_FLAGS_ON_DEVICE`",
+     "wall": 77.385,
+     "ttft": 9.218,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 6946.2,
+     "gen_n": 64,
+     "decode_tps": 0.9,
+     "gen_ms": 68033.9
+    },
+    {
+     "text": "Looking at this code, I can identify a clear memory optimization: the `llama_io_write_host` and `llama_io_read_host` classes accumulate all tensor write/read info in vectors, then perform a single batch operation in the destructor. For large state saves/loads, this means all tensor data must be held",
+     "wall": 77.858,
+     "ttft": 8.711,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 7350.0,
+     "gen_n": 64,
+     "decode_tps": 1.5,
+     "gen_ms": 41646.5
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components.\n\nThe code shows a complex KV cache management system for LLM inference. Let me trace the data flow step by step:\n\n## Step-by-Step Data Flow\n\n### 1.",
+     "wall": 76.81,
+     "ttft": 9.079,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 7052.1,
+     "gen_n": 64,
+     "decode_tps": 1.1,
+     "gen_ms": 58227.8
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_cls::set_input` \u2014 Wrong dimension in spans assertion\n\n**Location:** `llm_graph_input_cls::set_input`, the spans path.\n\n```cpp\nconst auto spans = llm_graph_pooling_spans(cparams, *ub",
+     "wall": 77.554,
+     "ttft": 8.729,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 7335.0,
+     "gen_n": 64,
+     "decode_tps": 1.3,
+     "gen_ms": 50172.6
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each chain allocates intermediate tensors (probs, logits, candidates) that persist in the graph.\n\nHere",
+     "wall": 77.753,
+     "ttft": 8.735,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 7330.4,
+     "gen_n": 64,
+     "decode_tps": 2.0,
+     "gen_ms": 32698.1
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code.\n\nThe issue is in the `get_split_granularity` lambda, specifically in the `is_glm5_next` branch for KDA (recurrent) layers. Let me trace through the logic:\n\n",
+     "wall": 78.118,
+     "ttft": 8.742,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 7323.9,
+     "gen_n": 64,
+     "decode_tps": 4.2,
+     "gen_ms": 15325.2
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: `mem_idx_stale_pos` dereferences `mem_idx` without null check\n\nIn `llama-memory-hybrid-idx.cpp`, the function `mem_idx_stale_pos` un",
+     "wall": 76.733,
+     "ttft": 8.754,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 7314.5,
+     "gen_n": 64,
+     "decode_tps": 2.8,
+     "gen_ms": 22797.2
+    },
+    {
+     "text": "Looking at this code, the biggest memory waste is the **BPE rank storage**: each merge pair stores two full `std::string` copies in `bpe_rank_strs`, plus the `bpe_rank_key` (two `string_view`s) in the hash map. For models with 100",
+     "wall": 77.815,
+     "ttft": 9.009,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 7113.4,
+     "gen_n": 64,
+     "decode_tps": 11.4,
+     "gen_ms": 5630.9
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn1",
+   "n": 4,
+   "wall": 24.65,
+   "failed": 0,
+   "agg_tps": 20.77,
+   "prefill_agg": 5197.3,
+   "prompt_tokens": 128096,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 24.646,
+     "ttft": 4.636,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 6908.5,
+     "gen_n": 128,
+     "decode_tps": 6.5,
+     "gen_ms": 19838.8
+    },
+    {
+     "wall": 23.645,
+     "ttft": 4.62,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 6931.3,
+     "gen_n": 128,
+     "decode_tps": 9.0,
+     "gen_ms": 14145.9
+    },
+    {
+     "wall": 24.338,
+     "ttft": 4.554,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 7031.8,
+     "gen_n": 128,
+     "decode_tps": 12.5,
+     "gen_ms": 10277.2
+    },
+    {
+     "wall": 24.521,
+     "ttft": 5.759,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 5560.7,
+     "gen_n": 128,
+     "decode_tps": 27.3,
+     "gen_ms": 4697.1
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn2",
+   "n": 4,
+   "wall": 4.25,
+   "failed": 0,
+   "agg_tps": 112.74,
+   "prefill_agg": 37.7,
+   "prompt_tokens": 160,
+   "cached_tokens": 128604,
+   "reqs": [
+    {
+     "wall": 4.068,
+     "ttft": 0.28,
+     "prompt_n": 40,
+     "cache_n": 32156,
+     "prefill_tps": 142.8,
+     "gen_n": 128,
+     "decode_tps": 34.0,
+     "gen_ms": 3763.1
+    },
+    {
+     "wall": 4.245,
+     "ttft": 0.317,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 126.2,
+     "gen_n": 128,
+     "decode_tps": 40.8,
+     "gen_ms": 3134.2
+    },
+    {
+     "wall": 2.579,
+     "ttft": 0.214,
+     "prompt_n": 40,
+     "cache_n": 32150,
+     "prefill_tps": 186.8,
+     "gen_n": 128,
+     "decode_tps": 63.8,
+     "gen_ms": 2004.8
+    },
+    {
+     "wall": 4.04,
+     "ttft": 0.21,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 190.1,
+     "gen_n": 95,
+     "decode_tps": 29.3,
+     "gen_ms": 3247.7
+    }
+   ]
+  },
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 1.71,
+   "failed": 0,
+   "agg_tps": 149.88,
+   "prefill_agg": 313.2,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\n## Bug 1: Missing `#include <map>`\n\nThe function uses `std::map` on this line:\n\n```cpp\nstd::map<const ggml_tensor *, bool> lookups;\n```\n\nbut `<map>` is never included. The file includes `<unordered_map>` but not `<map>`. This will fail to compile on any standard library that doesn't transitively pull in `<map>` through one of the other headers.\n\n---\n\n## Bug 2: `forward` is computed but never used\n\nThe function carefully builds an augmented `forward` map that includes MoE-cached expert weight copies:\n\n```cpp\nllama_hadamard_rotations forward = rotations;\nfor (const auto & [w, t] : rotations) {\n    if (const ggml_tensor * cached = moe_cache ? moe_cache->get_experts(w) : nullptr) {\n        forward.emplace(cached, t);\n    }\n}\n```\n\nThe comment explicitly states *why* this is needed (\"the copy also needs the transform of its source\"), yet the rest of the function body (visible portion) never references `forward`. The original `rotations` parameter",
+     "wall": 1.708,
+     "ttft": 0.343,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 1558.9,
+     "gen_n": 256,
+     "decode_tps": 190.8,
+     "gen_ms": 1341.9
+    }
+   ]
+  }
+ ]
+}

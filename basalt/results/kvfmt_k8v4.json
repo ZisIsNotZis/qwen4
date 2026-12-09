@@ -1,0 +1,235 @@
+{
+ "label": "kvfmt_k8v4",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --kv k8v4",
+ "vram": "15316 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 68.27,
+   "failed": 0,
+   "agg_tps": 7.5,
+   "prefill_agg": 7503.9,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `state_seq_set_data` \u2014 Double-read of header when `LLAMA_STATE_SEQ_FLAGS_ON_DEVICE` is set\n\n**Location:** `state_seq_set_data()` (around the middle of the file)\n\n```cpp\nsize_t",
+     "wall": 67.683,
+     "ttft": 7.126,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 8984.9,
+     "gen_n": 64,
+     "decode_tps": 1.4,
+     "gen_ms": 45523.1
+    },
+    {
+     "text": "Looking at this code, I can identify several memory-reduction opportunities. The most impactful minimal patch targets the `llama_io_write_file` and `llama_io_read_file` classes, which allocate a `temp_buffer` that grows to the size of the largest tensor and is never freed until the object is destroyed.",
+     "wall": 67.424,
+     "ttft": 7.186,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 8910.4,
+     "gen_n": 64,
+     "decode_tps": 1.2,
+     "gen_ms": 52501.3
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components.\n\nThe data flow between these components can be explained step by step:\n\n## 1. **Batch Preparation & Slot Allocation**\n\nThe flow begins with `init_batch()` which:\n",
+     "wall": 67.54,
+     "ttft": 6.936,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 9231.2,
+     "gen_n": 64,
+     "decode_tps": 2.7,
+     "gen_ms": 23992.9
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_moe_ids::can_reuse` ignores the random seed\n\n```cpp\nbool llm_graph_input_moe_ids::can_reuse(const llm_graph_params & params) {\n    bool res = true;\n    res &= ids",
+     "wall": 65.242,
+     "ttft": 7.395,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 8658.6,
+     "gen_n": 64,
+     "decode_tps": 1.1,
+     "gen_ms": 57690.7
+    },
+    {
+     "text": "Looking at the code, I can see several memory optimization opportunities. The most impactful minimal patch targets the `build_sampling` function, which pads logits and creates per-sampler chains even when sequences have no output tokens.\n\nHere's a proposed patch:\n\n```diff\n--- a/src/llama-graph.cpp\n+++",
+     "wall": 68.262,
+     "ttft": 7.365,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 8693.8,
+     "gen_n": 64,
+     "decode_tps": 3.7,
+     "gen_ms": 17224.3
+    },
+    {
+     "text": "Looking at the code, I need to find the faulty branch. Let me search for the relevant code section.\n\nThe issue is in the `llama_memory_hybrid_idx::init_batch` method. The `mem_idx` (indexer KV cache) is supposed to mirror the attention cache's slot layout, but",
+     "wall": 65.318,
+     "ttft": 7.108,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 9007.1,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 35937.8
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` before `[[fallthrough]]` in `create_memory` (llama-model.cpp)\n\nIn the `LLM_ARCH_DFLASH` case, when the `if` condition is false, execution falls through to the `default` case. However",
+     "wall": 67.486,
+     "ttft": 6.884,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 9301.0,
+     "gen_n": 64,
+     "decode_tps": 2.1,
+     "gen_ms": 31075.5
+    },
+    {
+     "text": "Looking at this code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a `std::vector<std::vector<int32_t>> table_` \u2014 a vector of 4-element vectors. Each inner `std::vector` has its own heap allocation (",
+     "wall": 67.611,
+     "ttft": 7.563,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 8473.4,
+     "gen_n": 64,
+     "decode_tps": 7.5,
+     "gen_ms": 8519.6
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn1",
+   "n": 4,
+   "wall": 24.83,
+   "failed": 0,
+   "agg_tps": 20.62,
+   "prefill_agg": 5159.0,
+   "prompt_tokens": 128096,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 24.829,
+     "ttft": 3.687,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 8687.2,
+     "gen_n": 128,
+     "decode_tps": 9.6,
+     "gen_ms": 13305.3
+    },
+    {
+     "wall": 24.168,
+     "ttft": 8.721,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 3671.8,
+     "gen_n": 128,
+     "decode_tps": 32.8,
+     "gen_ms": 3908.0
+    },
+    {
+     "wall": 24.238,
+     "ttft": 3.808,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 8408.3,
+     "gen_n": 128,
+     "decode_tps": 7.8,
+     "gen_ms": 16408.8
+    },
+    {
+     "wall": 24.736,
+     "ttft": 3.772,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 8488.3,
+     "gen_n": 128,
+     "decode_tps": 6.2,
+     "gen_ms": 20780.2
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn2",
+   "n": 4,
+   "wall": 5.72,
+   "failed": 0,
+   "agg_tps": 89.45,
+   "prefill_agg": 28.0,
+   "prompt_tokens": 160,
+   "cached_tokens": 128604,
+   "reqs": [
+    {
+     "wall": 5.636,
+     "ttft": 0.55,
+     "prompt_n": 40,
+     "cache_n": 32156,
+     "prefill_tps": 72.7,
+     "gen_n": 128,
+     "decode_tps": 31.4,
+     "gen_ms": 4080.2
+    },
+    {
+     "wall": 5.317,
+     "ttft": 0.418,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 95.8,
+     "gen_n": 128,
+     "decode_tps": 26.3,
+     "gen_ms": 4871.4
+    },
+    {
+     "wall": 5.72,
+     "ttft": 0.452,
+     "prompt_n": 40,
+     "cache_n": 32150,
+     "prefill_tps": 88.5,
+     "gen_n": 128,
+     "decode_tps": 34.5,
+     "gen_ms": 3714.4
+    },
+    {
+     "wall": 5.546,
+     "ttft": 0.498,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 80.3,
+     "gen_n": 128,
+     "decode_tps": 28.2,
+     "gen_ms": 4544.5
+    }
+   ]
+  },
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 2.3,
+   "failed": 0,
+   "agg_tps": 111.45,
+   "prefill_agg": 232.9,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\n## Bug 1: Missing `#include <map>` \u2014 `std::map` used without declaration\n\n```cpp\nstd::map<const ggml_tensor *, bool> lookups; // get_rows results of latent tables\n```\n\nThe file includes `<unordered_map>` but **never includes `<map>`**. `std::map` is a distinct container from `std::unordered_map` and requires its own header. This will fail to compile on any conforming toolchain.\n\n**Fix:** Add `#include <map>` to the include block.\n\n---\n\n## Bug 2: `unwrap` lambda is defined but never used \u2014 Hadamard verification is a no-op\n\nThe lambda is carefully written to see through `RESHAPE`/`VIEW` nodes:\n\n```cpp\nauto unwrap = [](const ggml_tensor * t) {\n    while (t && (t->op == GGML_OP_RESHAPE || t->op == GGML_OP_VIEW)) {\n        t = t->src[0];\n    }\n    return t;\n};\n```\n\nBut the loop body (as shown) never calls `unwrap(node)` before looking up `node` in `",
+     "wall": 2.296,
+     "ttft": 0.72,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 743.2,
+     "gen_n": 256,
+     "decode_tps": 168.3,
+     "gen_ms": 1521.3
+    }
+   ]
+  }
+ ]
+}

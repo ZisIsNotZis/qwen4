@@ -1,0 +1,766 @@
+[
+  {
+    "phase": "distinct",
+    "wall": 30.895262146004825,
+    "requests": [
+      {
+        "image_sha256": "b6fffd712c69e4ef4e0ac49390839c019919d082ebdb084c108050a9a5425d52",
+        "elapsed": 30.641167876994587,
+        "result": {
+          "id": "chatcmpl-434564520bfb439facb7c9b5",
+          "object": "chat.completion",
+          "created": 1796793513,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a deep maroon background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 44,
+            "total_tokens": 655,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 359.5,
+            "prompt_per_token_ms": 0.588,
+            "prompt_per_second": 1699.6,
+            "predicted_n": 44,
+            "predicted_ms": 2884.7,
+            "predicted_per_token_ms": 103.025,
+            "predicted_per_second": 9.7,
+            "decode_windows": 28,
+            "decode_window_tokens": 28,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      },
+      {
+        "image_sha256": "9ea6bfadac1449f614f077b585ce0252b9089f8cc5820bc4a20e7770b38a3dbb",
+        "elapsed": 30.68915306001145,
+        "result": {
+          "id": "chatcmpl-0a0ef9646b524d10bcef2b0f",
+          "object": "chat.completion",
+          "created": 1796793513,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The image features a white rectangle set against a muted purple background.",
+                "reasoning_content": "The user wants a one-sentence description of the rectangle and background colors. Looking\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 46,
+            "total_tokens": 657,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 260.6,
+            "prompt_per_token_ms": 0.427,
+            "prompt_per_second": 2344.6,
+            "predicted_n": 46,
+            "predicted_ms": 3665.2,
+            "predicted_per_token_ms": 122.173,
+            "predicted_per_second": 8.2,
+            "decode_windows": 30,
+            "decode_window_tokens": 30,
+            "draft_n": 2,
+            "draft_n_accepted": 1
+          }
+        }
+      },
+      {
+        "image_sha256": "8555ff7e7384adbca263e300e6c1f63863d7eac4632af1982115b55ce794870d",
+        "elapsed": 30.618549709004583,
+        "result": {
+          "id": "chatcmpl-307d1daaf1bf47a7a5a8e579",
+          "object": "chat.completion",
+          "created": 1796793514,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a light turquoise background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 43,
+            "total_tokens": 654,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 598.2,
+            "prompt_per_token_ms": 0.979,
+            "prompt_per_second": 1021.4,
+            "predicted_n": 43,
+            "predicted_ms": 747.8,
+            "predicted_per_token_ms": 27.696,
+            "predicted_per_second": 36.1,
+            "decode_windows": 27,
+            "decode_window_tokens": 27,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      },
+      {
+        "image_sha256": "3f5fceda42181827f7596327dea2fd589839963942909dc17ff6a03ebef7e319",
+        "elapsed": 30.68979192599363,
+        "result": {
+          "id": "chatcmpl-8a4da5885b3a43ed8d425268",
+          "object": "chat.completion",
+          "created": 1796793513,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and the background is reddish-brown.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 46,
+            "total_tokens": 657,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 330.9,
+            "prompt_per_token_ms": 0.542,
+            "prompt_per_second": 1846.5,
+            "predicted_n": 46,
+            "predicted_ms": 2671.9,
+            "predicted_per_token_ms": 89.063,
+            "predicted_per_second": 11.2,
+            "decode_windows": 30,
+            "decode_window_tokens": 30,
+            "draft_n": 2,
+            "draft_n_accepted": 2
+          }
+        }
+      },
+      {
+        "image_sha256": "559a1e150b6123d1fc6f553a47595ace4906c52ecc734bfc8c03a5f08d73326c",
+        "elapsed": 30.880080271992483,
+        "result": {
+          "id": "chatcmpl-3d840c2fd934417dba341c3a",
+          "object": "chat.completion",
+          "created": 1796793514,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The background is a muted khaki or tan color, while the rectangle is a very pale off-white or light blue.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 57,
+            "total_tokens": 668,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 274.1,
+            "prompt_per_token_ms": 0.449,
+            "prompt_per_second": 2229.1,
+            "predicted_n": 57,
+            "predicted_ms": 4179.4,
+            "predicted_per_token_ms": 101.937,
+            "predicted_per_second": 9.8,
+            "decode_windows": 36,
+            "decode_window_tokens": 41,
+            "draft_n": 10,
+            "draft_n_accepted": 7
+          }
+        }
+      },
+      {
+        "image_sha256": "5a5e915eec6a7b53c12287e6b53829ac881a12e48fbf3451ac97808be1d9f22b",
+        "elapsed": 30.675450328999432,
+        "result": {
+          "id": "chatcmpl-e92f83c1665943c6ad13d454",
+          "object": "chat.completion",
+          "created": 1796793513,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and the background is bright magenta.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 45,
+            "total_tokens": 656,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 276.1,
+            "prompt_per_token_ms": 0.452,
+            "prompt_per_second": 2213.0,
+            "predicted_n": 45,
+            "predicted_ms": 2552.5,
+            "predicted_per_token_ms": 88.017,
+            "predicted_per_second": 11.4,
+            "decode_windows": 29,
+            "decode_window_tokens": 29,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      },
+      {
+        "image_sha256": "e03e101bb346e055bd204552e9a30e0a4f17c5901fade98c4bed00c2ca619c98",
+        "elapsed": 30.498621407998144,
+        "result": {
+          "id": "chatcmpl-35f48615c9174f57bf820c0d",
+          "object": "chat.completion",
+          "created": 1796793513,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and the background is green.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 43,
+            "total_tokens": 654,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 414.8,
+            "prompt_per_token_ms": 0.679,
+            "prompt_per_second": 1473.0,
+            "predicted_n": 43,
+            "predicted_ms": 4514.4,
+            "predicted_per_token_ms": 167.2,
+            "predicted_per_second": 6.0,
+            "decode_windows": 20,
+            "decode_window_tokens": 27,
+            "draft_n": 5,
+            "draft_n_accepted": 3
+          }
+        }
+      },
+      {
+        "image_sha256": "9593adc2ec9b01856c79622d714cee94c0151a0c30a369aa36f24d219e4c08af",
+        "elapsed": 30.6197090120113,
+        "result": {
+          "id": "chatcmpl-df016fa6fc4b461fa634b685",
+          "object": "chat.completion",
+          "created": 1796793513,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a deep blue background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 43,
+            "total_tokens": 654,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 518.3,
+            "prompt_per_token_ms": 0.848,
+            "prompt_per_second": 1178.9,
+            "predicted_n": 43,
+            "predicted_ms": 1914.4,
+            "predicted_per_token_ms": 70.904,
+            "predicted_per_second": 14.1,
+            "decode_windows": 27,
+            "decode_window_tokens": 27,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "phase": "replay",
+    "wall": 2.4477200969995465,
+    "requests": [
+      {
+        "image_sha256": "b6fffd712c69e4ef4e0ac49390839c019919d082ebdb084c108050a9a5425d52",
+        "elapsed": 2.4221340930089355,
+        "result": {
+          "id": "chatcmpl-470df3ae8b404fb994cb1131",
+          "object": "chat.completion",
+          "created": 1796793519,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a deep maroon background.",
+                "reasoning_content": "The user wants a one-sentence description of the rectangle and background colors. Looking\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 44,
+            "total_tokens": 655,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 268.8,
+            "prompt_per_token_ms": 0.44,
+            "prompt_per_second": 2273.1,
+            "predicted_n": 44,
+            "predicted_ms": 1268.6,
+            "predicted_per_token_ms": 45.307,
+            "predicted_per_second": 22.1,
+            "decode_windows": 28,
+            "decode_window_tokens": 28,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      },
+      {
+        "image_sha256": "9ea6bfadac1449f614f077b585ce0252b9089f8cc5820bc4a20e7770b38a3dbb",
+        "elapsed": 2.4393560530006653,
+        "result": {
+          "id": "chatcmpl-9895c4bdbfb047a3b7548a36",
+          "object": "chat.completion",
+          "created": 1796793519,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The image features a white rectangle set against a muted purple background.",
+                "reasoning_content": "The user wants a one-sentence description of the rectangle and background colors. Looking\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 46,
+            "total_tokens": 657,
+            "prompt_tokens_details": {
+              "cached_tokens": 593
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 593,
+            "prompt_n": 18,
+            "prompt_ms": 43.4,
+            "prompt_per_token_ms": 2.411,
+            "prompt_per_second": 414.7,
+            "predicted_n": 46,
+            "predicted_ms": 1917.6,
+            "predicted_per_token_ms": 63.92,
+            "predicted_per_second": 15.6,
+            "decode_windows": 29,
+            "decode_window_tokens": 30,
+            "draft_n": 3,
+            "draft_n_accepted": 3
+          }
+        }
+      },
+      {
+        "image_sha256": "8555ff7e7384adbca263e300e6c1f63863d7eac4632af1982115b55ce794870d",
+        "elapsed": 2.409440524992533,
+        "result": {
+          "id": "chatcmpl-81a9bc85cb4d4abb84d8dabf",
+          "object": "chat.completion",
+          "created": 1796793519,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a light turquoise background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 43,
+            "total_tokens": 654,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 256.1,
+            "prompt_per_token_ms": 0.419,
+            "prompt_per_second": 2385.8,
+            "predicted_n": 43,
+            "predicted_ms": 1101.4,
+            "predicted_per_token_ms": 40.793,
+            "predicted_per_second": 24.5,
+            "decode_windows": 27,
+            "decode_window_tokens": 27,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      },
+      {
+        "image_sha256": "3f5fceda42181827f7596327dea2fd589839963942909dc17ff6a03ebef7e319",
+        "elapsed": 2.438069910000195,
+        "result": {
+          "id": "chatcmpl-501255feba5e4576a4791f76",
+          "object": "chat.completion",
+          "created": 1796793519,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and the background is reddish-brown.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 46,
+            "total_tokens": 657,
+            "prompt_tokens_details": {
+              "cached_tokens": 610
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 610,
+            "prompt_n": 1,
+            "prompt_ms": 23.0,
+            "prompt_per_token_ms": 23.0,
+            "prompt_per_second": 43.5,
+            "predicted_n": 46,
+            "predicted_ms": 1930.2,
+            "predicted_per_token_ms": 64.34,
+            "predicted_per_second": 15.5,
+            "decode_windows": 29,
+            "decode_window_tokens": 30,
+            "draft_n": 3,
+            "draft_n_accepted": 3
+          }
+        }
+      },
+      {
+        "image_sha256": "559a1e150b6123d1fc6f553a47595ace4906c52ecc734bfc8c03a5f08d73326c",
+        "elapsed": 2.375059630998294,
+        "result": {
+          "id": "chatcmpl-b0caee99f3964e1b9ad46607",
+          "object": "chat.completion",
+          "created": 1796793519,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and the background is beige.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 43,
+            "total_tokens": 654,
+            "prompt_tokens_details": {
+              "cached_tokens": 593
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 593,
+            "prompt_n": 18,
+            "prompt_ms": 57.5,
+            "prompt_per_token_ms": 3.194,
+            "prompt_per_second": 313.0,
+            "predicted_n": 43,
+            "predicted_ms": 2043.3,
+            "predicted_per_token_ms": 75.678,
+            "predicted_per_second": 13.2,
+            "decode_windows": 25,
+            "decode_window_tokens": 27,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      },
+      {
+        "image_sha256": "5a5e915eec6a7b53c12287e6b53829ac881a12e48fbf3451ac97808be1d9f22b",
+        "elapsed": 2.4240462859888794,
+        "result": {
+          "id": "chatcmpl-aca7601937b14cb9a2519276",
+          "object": "chat.completion",
+          "created": 1796793519,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a bright magenta background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 44,
+            "total_tokens": 655,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 259.1,
+            "prompt_per_token_ms": 0.424,
+            "prompt_per_second": 2358.2,
+            "predicted_n": 44,
+            "predicted_ms": 878.7,
+            "predicted_per_token_ms": 31.382,
+            "predicted_per_second": 31.9,
+            "decode_windows": 28,
+            "decode_window_tokens": 28,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      },
+      {
+        "image_sha256": "e03e101bb346e055bd204552e9a30e0a4f17c5901fade98c4bed00c2ca619c98",
+        "elapsed": 2.41277508699568,
+        "result": {
+          "id": "chatcmpl-0311a0f25288474188717fe0",
+          "object": "chat.completion",
+          "created": 1796793519,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white and the background is green.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 43,
+            "total_tokens": 654,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 276.4,
+            "prompt_per_token_ms": 0.452,
+            "prompt_per_second": 2210.6,
+            "predicted_n": 43,
+            "predicted_ms": 1508.8,
+            "predicted_per_token_ms": 55.881,
+            "predicted_per_second": 17.9,
+            "decode_windows": 27,
+            "decode_window_tokens": 27,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      },
+      {
+        "image_sha256": "9593adc2ec9b01856c79622d714cee94c0151a0c30a369aa36f24d219e4c08af",
+        "elapsed": 2.412343210002291,
+        "result": {
+          "id": "chatcmpl-a0ae263ccece40278ad03778",
+          "object": "chat.completion",
+          "created": 1796793519,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a deep blue background.",
+                "reasoning_content": "The user wants a single short sentence describing the rectangle and background colors. Looking at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 43,
+            "total_tokens": 654,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 611,
+            "prompt_ms": 316.2,
+            "prompt_per_token_ms": 0.518,
+            "prompt_per_second": 1932.3,
+            "predicted_n": 43,
+            "predicted_ms": 579.5,
+            "predicted_per_token_ms": 21.463,
+            "predicted_per_second": 46.6,
+            "decode_windows": 27,
+            "decode_window_tokens": 27,
+            "draft_n": 0,
+            "draft_n_accepted": 0
+          }
+        }
+      }
+    ]
+  }
+]

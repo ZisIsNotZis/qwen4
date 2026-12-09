@@ -1,0 +1,154 @@
+{
+ "label": "nb_8x64k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096",
+ "vram": "15126 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 42.11,
+   "failed": 0,
+   "agg_tps": 12.16,
+   "prefill_agg": 12165.7,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama_sampler * sampler) {",
+     "wall": 42.04,
+     "ttft": 5.241,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12216.5,
+     "gen_n": 64,
+     "decode_tps": 1.7,
+     "gen_ms": 36589.5
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction is in `output_reserve`: the `sampling.candidates` buffer is allocated at `n_vocab * n_outputs_max` floats, but in the common case (single output per sequence, no beam search) only `n_outputs_max` entries are ever used.\n\n",
+     "wall": 42.106,
+     "ttft": 4.697,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 13632.8,
+     "gen_n": 64,
+     "decode_tps": 2.0,
+     "gen_ms": 31738.2
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components.\n\nThe data flow between these components can be explained step by step:\n\n## 1. **Batch Preparation \u2192 Slot Finding**\n\nThe flow begins with `init_batch()`, which splits",
+     "wall": 42.102,
+     "ttft": 4.627,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13836.4,
+     "gen_n": 64,
+     "decode_tps": 2.4,
+     "gen_ms": 27018.2
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean computation\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\nfor (size_t s = 0; s < spans.size",
+     "wall": 42.099,
+     "ttft": 4.65,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13768.6,
+     "gen_n": 64,
+     "decode_tps": 2.9,
+     "gen_ms": 22242.3
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each chain allocates intermediate tensors (probs, logits, candidates) that persist in the graph.\n\nHere",
+     "wall": 42.094,
+     "ttft": 4.663,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 13732.7,
+     "gen_n": 64,
+     "decode_tps": 3.7,
+     "gen_ms": 17424.4
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe key area to examine is the tensor split logic in `llama_meta_device_get_split_state`, specifically the `get_split_segments` and `get_split_granularity` lambdas, and how they",
+     "wall": 42.093,
+     "ttft": 4.87,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13145.5,
+     "gen_n": 64,
+     "decode_tps": 8.6,
+     "gen_ms": 7406.9
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: `mem_idx_stale_pos` dereferences `mem_idx` without null check\n\nIn `llama-memory-hybrid-idx.cpp`, the function `mem_idx_stale_pos` un",
+     "wall": 42.051,
+     "ttft": 4.792,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13360.6,
+     "gen_n": 64,
+     "decode_tps": 5.2,
+     "gen_ms": 12423.3
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a full copy of every token's text in `tokens_` \u2014 a `std::vector<std::string>` that is never read after `build()` completes. The token texts are already",
+     "wall": 42.086,
+     "ttft": 5.291,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12111.2,
+     "gen_n": 64,
+     "decode_tps": 31.6,
+     "gen_ms": 2024.6
+    }
+   ]
+  },
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 1.46,
+   "failed": 0,
+   "agg_tps": 175.7,
+   "prefill_agg": 367.2,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\n## Bug 1: Missing `#include <map>` \u2014 `std::map` used without its header\n\n```cpp\nstd::map<const ggml_tensor *, bool> lookups; // get_rows results of latent tables\n```\n\nThe file includes `<unordered_map>` but **not** `<map>`. `std::map` is a distinct container from `std::unordered_map` and requires its own header. This will fail to compile on any standard-conforming toolchain.\n\n**Fix:** Add `#include <map>` to the include block.\n\n---\n\n## Bug 2: `unwrap` lambda dereferences a null pointer\n\n```cpp\nauto unwrap = [](const ggml_tensor * t) {\n    while (t && (t->op == GGML_OP_RESHAPE || t->op == GGML_OP_VIEW)) {\n        t = t->src[0];   // <-- can be nullptr\n    }\n    return t;\n};\n```\n\nThe loop guard checks `t` for null, but `t->src[0]` itself can be `nullptr` (e.g., a `GGML_OP_VIEW` whose source was never set, or",
+     "wall": 1.457,
+     "ttft": 0.364,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 1470.2,
+     "gen_n": 256,
+     "decode_tps": 236.3,
+     "gen_ms": 1083.3
+    }
+   ]
+  },
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 3.42,
+   "failed": 0,
+   "agg_tps": 37.44,
+   "prefill_agg": 9367.6,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` return value inconsistency \u2014 returns `n_seq_max()` instead of actual reserved capacity\n\nIn `output_reserve()`, the function computes `n_outputs_max` as `std::max<int64_t>(n_outputs, n_seq_max())` but then returns `n_outputs_max` cast to `uint32_t`. However, the callers in `decode()` and `encode()` compare the return value against `n_outputs_all`:\n\n```cpp\n// In decode():\nif (",
+     "wall": 3.419,
+     "ttft": 2.562,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12500.6,
+     "gen_n": 128,
+     "decode_tps": 154.6,
+     "gen_ms": 827.9
+    }
+   ]
+  }
+ ]
+}

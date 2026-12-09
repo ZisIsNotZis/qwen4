@@ -1,0 +1,87 @@
+{
+ "agg": {
+  "streams": 4,
+  "streams_ok": 4,
+  "wall_s": 84.44,
+  "agg_tps": 6.06,
+  "sum_pred_tps": 276.41,
+  "tps_mean": 69.1,
+  "tps_min": 66.2,
+  "tps_max": 71.25,
+  "ttft_mean": 60.68,
+  "ttft_max": 82.52,
+  "prefill_tokens": 64008,
+  "prefill_tps_agg": 3374.6,
+  "gen_tokens": 512,
+  "config": "base32",
+  "scenario": "c4_32k",
+  "gen": 128,
+  "meta": {}
+ },
+ "requests": [
+  {
+   "wall": 42.861,
+   "ttft": 41.076,
+   "prompt_n": 4,
+   "prompt_ms": 74.681,
+   "prompt_tps": 53.56114674415179,
+   "pred_n": 128,
+   "pred_ms": 1800.244,
+   "pred_tps": 70.54599265432908,
+   "chunks": 121,
+   "chars": 295,
+   "head": " {\"name\": \"read_file\", \"arguments\": {\"path\": \"src/llama-context.cpp\", \"start\": 120, \"end\": 260}}   {\"name\": \"read_file\","
+  },
+  {
+   "wall": 84.442,
+   "ttft": 82.522,
+   "prompt_n": 4,
+   "prompt_ms": 89.049,
+   "prompt_tps": 44.91908949005603,
+   "pred_n": 128,
+   "pred_ms": 1918.429,
+   "pred_tps": 66.20000010425196,
+   "chunks": 128,
+   "chars": 511,
+   "head": " The test must be placed in the repository at `/testbed`. The test must be written before the source is modified, and th"
+  },
+  {
+   "wall": 82.079,
+   "ttft": 80.294,
+   "prompt_n": 32000,
+   "prompt_ms": 37197.979,
+   "prompt_tps": 860.2617900289691,
+   "pred_n": 128,
+   "pred_ms": 1782.509,
+   "pred_tps": 71.24788710744237,
+   "chunks": 128,
+   "chars": 358,
+   "head": " ```  ## File: llama.cpp/ggml/src/ggml-cuda/fattn-mma.cuh  ``` #ifndef GGML_CUDA_FATTN_MMA_CUH #define GGML_CUDA_FATTN_M"
+  },
+  {
+   "wall": 40.649,
+   "ttft": 38.824,
+   "prompt_n": 32000,
+   "prompt_ms": 38508.203,
+   "prompt_tps": 830.9917759600467,
+   "pred_n": 128,
+   "pred_ms": 1856.317,
+   "pred_tps": 68.41503902620082,
+   "chunks": 123,
+   "chars": 351,
+   "head": " {\"name\": \"grep\", \"arguments\": {\"pattern\": \"ggml_new_tensor_4d\\\\(ctx, type, n_kv, n_tokens/n_stream, 1, n_stream\\\\)\", \"o"
+  }
+ ],
+ "telemetry": {
+  "gpu_mem_max": 12137.0,
+  "gpu_util_avg": 46.79,
+  "gpu_w_avg": 96.17,
+  "cpu_pct_avg": 4.41,
+  "iowait_avg": 0.06,
+  "mem_avail_min": 21.14,
+  "swap_max": 0.0,
+  "disk_r_mbs_avg": 7.03,
+  "faults_s_avg": 0.1,
+  "kv_usage_max": 0
+ }
+}

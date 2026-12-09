@@ -1,0 +1,70 @@
+{
+ "label": "B2_ng_d256",
+ "model": "/home/z/ninfer-all/models/Qwen4-35B-A3B-UD-IQ1_S-ninfer-v3.ninfer",
+ "flags": "--max-context 65536 --max-concurrency 8 --kv-capacity 262144 --kv-dtype rk8v4 --kv-resident 8192 --prefill-chunk 2048 --expert-residency disk --host-cache-mib 512 --fast-prefill-kernel --spec mtp --draft-tokens 2 --adaptive-mtp --ngram-io-depth 256",
+ "table": "/home/z/ninfer-all/models/Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer",
+ "mem_after_fill": {
+  "MemTotal": 27054,
+  "MemFree": 219,
+  "MemAvailable": 18570,
+  "Cached": 23668,
+  "SwapFree": 6816
+ },
+ "rows": [
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 12.23,
+   "agg_tps": 10.46,
+   "prefill_agg": 2618.4,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "decode_sum": 120.1,
+   "reqs": [
+    {
+     "wall": 12.231,
+     "ttft": 10.875,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 2945.1,
+     "gen_n": 128,
+     "decode_tps": 120.06,
+     "gen_ms": 1057.8,
+     "draft_n": 106,
+     "draft_acc": 69
+    }
+   ],
+   "stats": {
+    "context_cache.occupancy.device_kv_tokens": 32156,
+    "context_cache.occupancy.host_kv_bytes": 394264576,
+    "context_cache.state_transfers.d2h.bytes": 391705088,
+    "context_cache.state_transfers.d2h.count": 1,
+    "counters.committed_decode_tokens": 128,
+    "counters.computed_prefill_tokens": 32029,
+    "counters.decode_rounds": 58,
+    "counters.decode_row_rounds": 58,
+    "decode_batch.rounds": 58,
+    "decode_batch.row_rounds": 58,
+    "experts.admitted": 4204,
+    "experts.hits": 191673,
+    "experts.routes": 195877,
+    "experts.transferred_bytes": 3407765504,
+    "ngram_table.batches": 61,
+    "ngram_table.read_latency_us.p99": 1015808,
+    "ngram_table.read_seconds": 0.8360925400000001,
+    "ngram_table.rows": 515072,
+    "ngram_table.stall_seconds": 0.542331514107762,
+    "ngram_table.stalls": 43,
+    "occupancy.device_main_kv_tokens": 32156,
+    "occupancy.host_kv_bytes": 394264576,
+    "throughput_tokens_per_second.decode": -54.08727567950723,
+    "throughput_tokens_per_second.prefill": 1892.3515226400707,
+    "tokens.committed_decode": 128,
+    "tokens.computed_prefill": 32029,
+    "uptime_seconds": 12.235858819999997
+   },
+   "disk_mib": 189.3,
+   "vram_mib": 15131
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "label": "bs_1x128k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --prefill 8192 --max-context 131072 --max-running 1",
+ "vram": "15191 MiB",
+ "rows": [
+  {
+   "scenario": "c1_128k",
+   "n": 1,
+   "wall": 11.54,
+   "failed": 0,
+   "agg_tps": 5.54,
+   "prefill_agg": 11090.3,
+   "prompt_tokens": 128035,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at the code, I'll identify three concrete bugs and then propose a memory-reduction patch.\n\n---\n\n## Three Concrete Bugs\n\n### Bug 1: `state_seq_set_data` double-reads the header in the non-device path\n\nIn `state_seq_set_data`, when `LLAMA_STATE_SEQ_FLAGS",
+     "wall": 11.544,
+     "ttft": 10.83,
+     "prompt_n": 128035,
+     "cache_n": 0,
+     "prefill_tps": 11822.3,
+     "gen_n": 64,
+     "decode_tps": 145.3,
+     "gen_ms": 440.5
+    }
+   ]
+  }
+ ]
+}

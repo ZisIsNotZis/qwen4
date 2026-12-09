@@ -1,0 +1,49 @@
+{
+ "label": "G_fastpre",
+ "flags": "--max-context 65536 --max-concurrency 8 --kv-dtype rk4v4 --prefill-chunk 2048 --kv-resident 8192 --expert-residency disk --host-cache-mib 2048 --fast-prefill-kernel --prefill-cublas",
+ "vram": "15490 MiB",
+ "rows": [
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 13.57,
+   "agg_tps": 9.43,
+   "prefill_agg": 2360.8,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 13.566,
+     "ttft": 11.319,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 2829.57,
+     "gen_n": 128,
+     "decode_tps": 56.95,
+     "gen_ms": 2230.033
+    }
+   ]
+  },
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 5.45,
+   "agg_tps": 46.96,
+   "prefill_agg": 98.1,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 5.451,
+     "ttft": 0.912,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 586.749,
+     "gen_n": 256,
+     "decode_tps": 56.229,
+     "gen_ms": 4535.064
+    }
+   ]
+  }
+ ]
+}

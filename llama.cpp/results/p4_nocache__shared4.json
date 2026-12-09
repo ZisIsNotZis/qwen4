@@ -1,0 +1,89 @@
+{
+ "agg": {
+  "streams": 4,
+  "streams_ok": 4,
+  "wall_s": 145.41,
+  "agg_tps": 3.52,
+  "sum_pred_tps": 44.64,
+  "tps_mean": 11.16,
+  "tps_min": 1.25,
+  "tps_max": 37.76,
+  "ttft_mean": 92.67,
+  "ttft_max": 141.03,
+  "prefill_tokens": 119988,
+  "prefill_tps_agg": 2419.1,
+  "gen_tokens": 512,
+  "config": "p4_nocache",
+  "scenario": "shared4",
+  "gen": 128,
+  "meta": {
+   "prefix_tokens": 29983
+  }
+ },
+ "requests": [
+  {
+   "wall": 144.883,
+   "ttft": 77.079,
+   "prompt_n": 29999,
+   "prompt_ms": 77027.126,
+   "prompt_tps": 389.4602013321904,
+   "pred_n": 128,
+   "pred_ms": 67800.896,
+   "pred_tps": 1.873131588113526,
+   "chunks": 128,
+   "chars": 540,
+   "head": " Then grep for `n_ctx` and list every call site. For each `n_ctx_seq` call site, determine whether the value is used as "
+  },
+  {
+   "wall": 144.673,
+   "ttft": 110.873,
+   "prompt_n": 29997,
+   "prompt_ms": 41965.668,
+   "prompt_tps": 714.7985824984366,
+   "pred_n": 128,
+   "pred_ms": 33796.307,
+   "pred_tps": 3.7578070290342667,
+   "chunks": 128,
+   "chars": 527,
+   "head": "  The task is to extract the struct definition of `llama_memory_context` from the codebase. I need to search for this st"
+  },
+  {
+   "wall": 144.396,
+   "ttft": 141.031,
+   "prompt_n": 29997,
+   "prompt_ms": 38612.874,
+   "prompt_tps": 776.8652496574069,
+   "pred_n": 128,
+   "pred_ms": 3363.534,
+   "pred_tps": 37.75790582167446,
+   "chunks": 128,
+   "chars": 513,
+   "head": " Start with the split functions in llama-batch.cpp.  The task is to find an off-by-one in the batch allocation path, sta"
+  },
+  {
+   "wall": 143.039,
+   "ttft": 41.687,
+   "prompt_n": 29995,
+   "prompt_ms": 40791.887,
+   "prompt_tps": 735.3177851272239,
+   "pred_n": 128,
+   "pred_ms": 101324.39,
+   "pred_tps": 1.2534000944886026,
+   "chunks": 128,
+   "chars": 422,
+   "head": "  Start by finding the logging calls.  {   \"path\": \"/workspace/checkpoints/llama.cpp/src\",   \"pattern\": \"LLAMA_LOG_(INFO"
+  }
+ ],
+ "telemetry": {
+  "gpu_mem_max": 13931.0,
+  "gpu_util_avg": 45.75,
+  "gpu_w_avg": 97.28,
+  "cpu_pct_avg": 4.73,
+  "iowait_avg": 0.03,
+  "mem_avail_min": 22.23,
+  "swap_max": 0.1,
+  "disk_r_mbs_avg": 3.69,
+  "faults_s_avg": 1.2,
+  "kv_usage_max": 0
+ }
+}

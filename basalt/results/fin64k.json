@@ -1,0 +1,108 @@
+{
+ "label": "fin64k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024",
+ "vram": "15194 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 46.44,
+   "failed": 0,
+   "agg_tps": 11.03,
+   "prefill_agg": 11031.6,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances and threads\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama_sampler * sampler",
+     "wall": 45.977,
+     "ttft": 5.218,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12271.8,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 34861.6
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction targets the **sampling buffers**, which allocate `n_vocab \u00d7 n_outputs_max` floats for logits, probabilities, and candidates \u2014 potentially hundreds of megabytes for large vocabularies with speculative decoding.\n\nThe key insight: `logits` and `probs`",
+     "wall": 45.128,
+     "ttft": 5.475,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 11694.4,
+     "gen_n": 64,
+     "decode_tps": 1.6,
+     "gen_ms": 39480.2
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.\n\nThe data flow between these components can be explained step by step:\n\n## 1. **Batch Preparation \u2192 Slot Finding**\n\nThe flow begins with `init_batch()`, which",
+     "wall": 45.968,
+     "ttft": 4.931,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12985.0,
+     "gen_n": 64,
+     "decode_tps": 2.2,
+     "gen_ms": 29766.2
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean weight assignment\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\nfor (size_t s = 0; s < spans",
+     "wall": 45.967,
+     "ttft": 4.952,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12928.4,
+     "gen_n": 64,
+     "decode_tps": 2.6,
+     "gen_ms": 24688.6
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 45.964,
+     "ttft": 4.993,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 12824.0,
+     "gen_n": 64,
+     "decode_tps": 3.3,
+     "gen_ms": 19538.1
+    },
+    {
+     "text": "Looking at the code, I need to find the faulty branch. Let me search for it.\n\nThe issue is in `llama_memory_hybrid_idx::init_batch`. The method is supposed to prepare both the attention cache and the indexer cache, but there's a bug in how the indexer heads are handled:\n\n",
+     "wall": 45.926,
+     "ttft": 4.998,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12809.7,
+     "gen_n": 64,
+     "decode_tps": 4.5,
+     "gen_ms": 14336.5
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` causes fallthrough in `create_memory` (llama-model.cpp)\n\nIn the `LLM_ARCH_DFLASH` case of `llama_model::create_memory`, when the `if` condition is true and `res` is assigned, the",
+     "wall": 46.417,
+     "ttft": 5.235,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12231.5,
+     "gen_n": 64,
+     "decode_tps": 6.8,
+     "gen_ms": 9458.5
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a `std::vector<std::vector<int32_t>> table_` \u2014 a vector of 4-element vectors. Each inner `std::vector` has heap allocation overhead (typically",
+     "wall": 45.96,
+     "ttft": 5.444,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 11771.7,
+     "gen_n": 64,
+     "decode_tps": 21.9,
+     "gen_ms": 2918.8
+    }
+   ]
+  }
+ ]
+}

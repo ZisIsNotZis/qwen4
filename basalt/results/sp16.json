@@ -1,0 +1,131 @@
+{
+ "label": "sp16",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 400 --spec 16",
+ "vram": "15498 MiB",
+ "rows": [
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 3.39,
+   "failed": 0,
+   "agg_tps": 37.75,
+   "prefill_agg": 9446.9,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` return value inconsistency \u2014 returns 0 on failure but callers expect `n_outputs_max`\n\nIn `output_reserve`, when buffer allocation fails, the function returns `0`:\n\n```cpp\nbuf_output.reset(ggml_backend_buft_alloc_buffer(buft, new_size));\nif (buf_output == nullptr) {\n    LLAMA_LOG_ERROR(\"%s: failed to allocate output buffer of size %.2f MiB\\n\", __func__, new_size / (102",
+     "wall": 3.389,
+     "ttft": 2.756,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 11621.1,
+     "gen_n": 128,
+     "decode_tps": 232.0,
+     "gen_ms": 551.7
+    }
+   ]
+  },
+  {
+   "scenario": "c8_32k",
+   "n": 8,
+   "wall": 23.05,
+   "failed": 0,
+   "agg_tps": 44.43,
+   "prefill_agg": 11120.0,
+   "prompt_tokens": 256261,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Unit Test Reproducing the `build_attn_mha` Stream-Splitting Bug\n\n## Bug Analysis\n\nIn `build_attn_mha`, the stream-splitting `view_4d` for `q` uses `q->nb[2]*(q->ne[2]/n_stream)` as the dim-3 stride. The code's own comment acknowledges this is wrong for non-contiguous `q`:\n\n```cpp\n// q->nb[3]/n_stream only equals that for a contiguous q; nope-only MLA (glm5-next) passes a permuted\n// q_absorbed where nb[3",
+     "wall": 23.044,
+     "ttft": 2.531,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12649.9,
+     "gen_n": 128,
+     "decode_tps": 6.3,
+     "gen_ms": 20423.9
+    },
+    {
+     "text": "# Memory-Reducing Patch\n\nThe biggest memory hog in this file is the **`cache_token_to_piece`** vector \u2014 it eagerly materializes the decoded text of *every* token at load time. For a 128k-vocab model this can easily consume hundreds of MB, yet it's only used as a fast-path lookup in `token_to_piece`.\n\nThe fix: **drop the eager cache** and fall through to the existing on-demand `switch` path (which already handles every vocab type). This trades a small per-call cost for a large, unconditional memory saving.\n\n```diff\n--- a/src",
+     "wall": 23.042,
+     "ttft": 2.678,
+     "prompt_n": 32084,
+     "cache_n": 0,
+     "prefill_tps": 11979.2,
+     "gen_n": 128,
+     "decode_tps": 7.2,
+     "gen_ms": 17657.6
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction is to **avoid allocating the padded logits tensor** (`ggml_pad`) when there are no output tokens in the ubatch \u2014 the padding row is only needed to give chains a valid input, but if there are zero output rows, the entire sampling loop is a no-op.\n\nAdditionally, the `sampling_rows` map can be skipped entirely when no tokens are marked for output.\n\n```diff\n--- a/src/llama-graph.cpp\n+++ b/src/llama-graph.cpp\n@@ -XXXX,XX +XXXX,XX @@ void llm_graph_context::build_sampling",
+     "wall": 23.04,
+     "ttft": 2.446,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 13091.8,
+     "gen_n": 128,
+     "decode_tps": 8.5,
+     "gen_ms": 15120.2
+    },
+    {
+     "text": "Looking at the provided code, I can identify three concrete bugs:\n\n---\n\n## Bug 1: Missing `break` before `[[fallthrough]]` in `create_memory` (llama-model.cpp)\n\nIn the `LLM_ARCH_DFLASH` case:\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {\n        if (hparams.dsv4_hc_mult > 0 || hparams.n_lora_kv > 0) {\n            GGML_ASSERT(hparams.swa_type != LLAMA_SWA_TYPE_NONE);\n            res = new llama_kv_cache_iswa(...);\n           ",
+     "wall": 23.011,
+     "ttft": 2.514,
+     "prompt_n": 32028,
+     "cache_n": 0,
+     "prefill_tps": 12739.4,
+     "gen_n": 128,
+     "decode_tps": 12.8,
+     "gen_ms": 9992.4
+    },
+    {
+     "text": "# Data Flow Through the KV Cache and Graph Components\n\n## High-Level Architecture\n\nThe system manages a **Key-Value (KV) cache** for transformer attention, bridging between batch scheduling and compute graph construction. The flow moves through several stages:\n\n---\n\n## Stage 1: Batch Preparation (`init_batch`)\n\n```\nllama_batch_allocr \u2192 split ubatches \u2192 prepare() \u2192 slot_info_vec_t\n```\n\n1. **`init_batch`** receives a `llama_batch_allocr` (batch allocator) and splits the full batch into micro-batches (`llama_ubatch` objects) using one of",
+     "wall": 23.039,
+     "ttft": 2.723,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 11759.3,
+     "gen_n": 128,
+     "decode_tps": 17.7,
+     "gen_ms": 7238.6
+    },
+    {
+     "text": "Based on my review of the code, here are three concrete bugs:\n\n---\n\n### Bug 1: `llm_graph_input_moe_ids::set_input` \u2014 RNG seeded with position, not token index\n\n```cpp\nstd::mt19937 rng(ubatch->pos ? (uint32_t) ubatch->pos[0] : 0);\n```\n\nThe RNG is seeded once from `ubatch->pos[0]` (the position of the **first** token in the batch), then the same RNG is reused across **all** tokens in the loop. This means:",
+     "wall": 23.038,
+     "ttft": 2.386,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 13424.8,
+     "gen_n": 128,
+     "decode_tps": 10.1,
+     "gen_ms": 12634.2
+    },
+    {
+     "text": "# Data Flow: Tensor Splitting and Model Loading in llama.cpp\n\nThis code implements the **tensor-parallel splitting** and **model loading** pipeline for llama.cpp. Here's the step-by-step data flow:\n\n---\n\n## 1. Entry Point: `llama_meta_device_get_split_state()`\n\nThis function determines **how a tensor is split across multiple devices** (GPUs/CPUs). It's called by the backend scheduler to decide tensor placement.\n\n### Step 1a: Determine Split Axis and Segments\n\n```\nget_tensor_config() \u2192 identifies:\n  - which axis to split on (usually",
+     "wall": 23.038,
+     "ttft": 2.277,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 14064.3,
+     "gen_n": 128,
+     "decode_tps": 26.0,
+     "gen_ms": 4927.3
+    },
+    {
+     "text": "Here is a summary of the design of this tokenizer module in 10 bullet points:\n\n*   **Polymorphic Architecture**: The module utilizes a base `llm_tokenizer` interface with derived classes for specific algorithms (SPM, BPE, WPM, UGM, RWKV, PLaMo2), allowing dynamic selection of the tokenization strategy based on the model.\n*   **Session-Based Execution**: Tokenization logic is encapsulated in separate \"session\" structs (e.g., `llm_tokenizer_bpe_session`) that hold state (like symbol vectors and work queues) and reference the tokenizer and",
+     "wall": 23.037,
+     "ttft": 2.384,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 13432.5,
+     "gen_n": 128,
+     "decode_tps": 51.8,
+     "gen_ms": 2470.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "label": "gq_bf16_long",
+ "model": "/home/z/ninfer-all/models/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-ninfer-v3.ninfer",
+ "flags": "--max-context 131072 --max-concurrency 1 --kv-capacity 131072 --kv-dtype rk8v4 --kv-resident auto --prefill-chunk 4096 --expert-residency disk --host-cache-mib 512 --ngram-io direct --fast-prefill-kernel --spec mtp --draft-tokens 2",
+ "vram": "15306 MiB",
+ "rows": [
+  {
+   "scenario": "c1_128k",
+   "n": 1,
+   "wall": 42.4,
+   "agg_tps": 1.51,
+   "prefill_agg": 3019.8,
+   "prompt_tokens": 128035,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 42.397,
+     "ttft": 41.251,
+     "prompt_n": 128035,
+     "cache_n": 0,
+     "prefill_tps": 3103.836,
+     "gen_n": 64,
+     "decode_tps": 65.839,
+     "gen_ms": 956.879
+    }
+   ]
+  },
+  {
+   "scenario": "c1_64k",
+   "n": 1,
+   "wall": 19.37,
+   "agg_tps": 3.3,
+   "prefill_agg": 3099.5,
+   "prompt_tokens": 60023,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 19.365,
+     "ttft": 18.562,
+     "prompt_n": 60023,
+     "cache_n": 0,
+     "prefill_tps": 3233.687,
+     "gen_n": 64,
+     "decode_tps": 82.295,
+     "gen_ms": 765.538
+    }
+   ]
+  }
+ ]
+}

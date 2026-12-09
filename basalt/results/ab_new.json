@@ -1,0 +1,208 @@
+{
+ "label": "ab_new",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096",
+ "vram": "15190 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 42.24,
+   "failed": 0,
+   "agg_tps": 11.27,
+   "prefill_agg": 12126.5,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama_sampler * sampler) {",
+     "wall": 42.116,
+     "ttft": 5.088,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12585.4,
+     "gen_n": 64,
+     "decode_tps": 1.7,
+     "gen_ms": 36873.7
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction is in `output_reserve`: the `sampling.candidates` buffer is allocated at `n_vocab * n_outputs_max` floats, but candidates are only populated when a sampler chain actually produces them. For typical single-output inference, this wastes `n_vocab * (n",
+     "wall": 42.243,
+     "ttft": 4.66,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 13740.7,
+     "gen_n": 64,
+     "decode_tps": 3.7,
+     "gen_ms": 17350.1
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.",
+     "wall": 41.001,
+     "ttft": 4.808,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13315.6,
+     "gen_n": 28,
+     "decode_tps": 1.3,
+     "gen_ms": 20891.1
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean weight assignment\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\nfor (size_t s = 0; s < spans",
+     "wall": 42.24,
+     "ttft": 4.785,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13381.5,
+     "gen_n": 64,
+     "decode_tps": 2.4,
+     "gen_ms": 27049.8
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each chain allocates intermediate tensors (probs, logits, candidates) that persist in the graph.\n\nHere",
+     "wall": 42.172,
+     "ttft": 4.655,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 13755.4,
+     "gen_n": 64,
+     "decode_tps": 5.1,
+     "gen_ms": 12486.3
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe key area to examine is the tensor splitting logic for hybrid/recurrent architectures (Qwen 3 Next, Qwen 3.5, etc.) and the `llama_memory_hybrid_idx`",
+     "wall": 42.238,
+     "ttft": 4.853,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13193.5,
+     "gen_n": 64,
+     "decode_tps": 2.0,
+     "gen_ms": 31980.7
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: `mem_idx_stale_pos` dereferences null `mem_idx` when `seq_id < 0`\n\nIn `llama-memory-hybrid-idx.cpp`:\n\n```cpp\n",
+     "wall": 42.237,
+     "ttft": 4.868,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13152.3,
+     "gen_n": 64,
+     "decode_tps": 8.5,
+     "gen_ms": 7560.7
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the PLaMo2 tokenizer's `table_` member \u2014 a `std::vector<std::vector<int32_t>>` where each inner vector allocates its own heap buffer for just 4 integers. For large vocabularies this creates massive allocation",
+     "wall": 42.236,
+     "ttft": 5.245,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12219.5,
+     "gen_n": 64,
+     "decode_tps": 28.9,
+     "gen_ms": 2212.9
+    }
+   ]
+  },
+  {
+   "scenario": "c8_32k",
+   "n": 8,
+   "wall": 25.34,
+   "failed": 0,
+   "agg_tps": 40.41,
+   "prefill_agg": 10113.2,
+   "prompt_tokens": 256261,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Unit Test Reproducing the `build_attn_mha` Stream-Splitting Bug\n\n## Bug Analysis\n\nIn `build_attn_mha`, the stream-splitting view of `q` uses `q->nb[2]` for the per-stream stride:\n\n```cpp\nq = ggml_view_4d(ctx0, q, q->ne[0], q->ne[1], q->ne[2]/n_stream, n_stream,\n                 q->nb[1], q->nb[2], q->nb[2]*(q->ne[2]/n_stream), 0);",
+     "wall": 25.338,
+     "ttft": 2.557,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12521.8,
+     "gen_n": 128,
+     "decode_tps": 8.5,
+     "gen_ms": 15090.5
+    },
+    {
+     "text": "Looking at this code, the most impactful memory reduction comes from the `cache_token_to_piece` vector in `llama_vocab::impl`, which pre-computes and stores the string representation of **every** token in the vocabulary. For large vocabularies (100k+ tokens), this can consume tens of megabytes. The cache is only used in `token_to_piece` for fast lookup, but the same result can be computed on-demand.\n\nHere's the minimal patch:\n\n```diff\n--- a/src/llama-vocab-impl.h\n+++ b/src/llama-vocab-impl.h\n",
+     "wall": 25.32,
+     "ttft": 2.452,
+     "prompt_n": 32084,
+     "cache_n": 0,
+     "prefill_tps": 13087.0,
+     "gen_n": 128,
+     "decode_tps": 7.3,
+     "gen_ms": 17639.6
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction is to **free the memory-mapped file after tensors are loaded**, since the mmap is no longer needed once weights are copied into backend buffers.\n\n```diff\n--- a/src/llama-model.cpp\n+++ b/src/llama-model.cpp\n@@ -XXXX,6 +XXXX,12 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {\n     // create tensors for the weights\n     {\n+        // free the memory-mapped file now that tensor metadata is being created;\n+        // the mmap is no longer needed after",
+     "wall": 25.334,
+     "ttft": 2.56,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12509.4,
+     "gen_n": 128,
+     "decode_tps": 6.4,
+     "gen_ms": 20138.7
+    },
+    {
+     "text": "Here are three concrete bugs identified in the provided code:\n\n### 1. Missing `break` statement in `create_memory` (LLM_ARCH_DFLASH)\n**File:** `llama-model.cpp` (inferred from context)\n**Location:** `llama_model::create_memory`, inside `case LLM_ARCH_DFLASH:`\n**Issue:** The code uses a `break` statement inside an `if` block, but there is no `break` at the end of the `case` block if the `if` condition is false. This causes an implicit fallthrough to the `default` case.\n",
+     "wall": 25.334,
+     "ttft": 2.605,
+     "prompt_n": 32028,
+     "cache_n": 0,
+     "prefill_tps": 12293.4,
+     "gen_n": 128,
+     "decode_tps": 5.6,
+     "gen_ms": 22706.5
+    },
+    {
+     "text": "# Data Flow Through the KV Cache and Graph Components\n\n## High-Level Architecture\n\nThe code implements a **Key-Value (KV) cache** system for transformer inference, along with the **computation graph** that consumes cached data. The flow spans three major phases: **batch preparation**, **cache update**, and **graph execution**.\n\n---\n\n## Phase 1: Batch Preparation (`init_batch` \u2192 `prepare` \u2192 `find_slot` \u2192 `apply_ubatch`)\n\n### Step 1 \u2014 Split the batch into micro-batches\n`init_batch` receives a `llama_batch_allocr` and splits the full batch",
+     "wall": 25.332,
+     "ttft": 4.739,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 6756.6,
+     "gen_n": 128,
+     "decode_tps": 16.3,
+     "gen_ms": 7839.6
+    },
+    {
+     "text": "Based on the code provided, here are three concrete bugs identified through file-level reasoning:\n\n### 1. Incorrect Tensor Dimension Assertion in `llm_graph_input_cls::set_input`\n\n**Location:** `llm_graph_input_cls::set_input` function, inside the `if (!spans.empty())` block.\n\n**Code Snippet:**\n```cpp\n        const auto spans = llm_graph_pooling_spans(cparams, *ubatch);\n        if (!spans.empty()) {\n            GGML_ASSERT((int64_t) spans.size() <= cls->ne[0]); // <--- BUG",
+     "wall": 25.332,
+     "ttft": 2.568,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12471.4,
+     "gen_n": 128,
+     "decode_tps": 51.1,
+     "gen_ms": 2506.9
+    },
+    {
+     "text": "# Data Flow: Model Loading and Tensor Splitting in llama.cpp\n\nThis code implements the **model loading pipeline** for llama.cpp, covering tensor splitting for multi-device inference, model initialization, and weight loading. Here's the step-by-step data flow:\n\n---\n\n## 1. Entry Point: `llama_model::llama_model()`\n\n```\nUser params \u2192 llama_model constructor\n```\n\n- Stores `tensor_split` (per-device memory fractions) in owned memory\n- Records whether tensor buffer overrides are requested\n\n---\n\n## 2. Hyperparameter Loading: `load_hparams()`\n\n```\nGGUF file",
+     "wall": 25.332,
+     "ttft": 2.495,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12832.3,
+     "gen_n": 128,
+     "decode_tps": 10.2,
+     "gen_ms": 12588.1
+    },
+    {
+     "text": "Here is a summary of the design of this tokenizer module in 10 bullet points:\n\n- **Polymorphic Tokenizer Architecture**: The module uses a base `llm_tokenizer` interface with derived implementations for various algorithms (SPM, BPE, WPM, UGM, RWKV, PLaMo2, HybridDNA), each paired with a corresponding session struct to handle stateful tokenization.\n- **BPE Pre-tokenization via Regex**: The BPE tokenizer relies on a large, model-specific set of regular expressions (selected by `LLAMA_VOCAB_PRE_TYPE_*`) to split input text into",
+     "wall": 25.332,
+     "ttft": 2.643,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12116.2,
+     "gen_n": 128,
+     "decode_tps": 24.9,
+     "gen_ms": 5136.9
+    }
+   ]
+  }
+ ]
+}

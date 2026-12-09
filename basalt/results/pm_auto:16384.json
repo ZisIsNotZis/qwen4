@@ -1,0 +1,108 @@
+{
+ "label": "pm_auto:16384",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill auto:16384 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 400",
+ "vram": "15222 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 42.0,
+   "failed": 0,
+   "agg_tps": 12.19,
+   "prefill_agg": 12196.1,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 Thread-Unsafe and Cross-Instance State Leak\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama",
+     "wall": 42.0,
+     "ttft": 5.533,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 11572.6,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 36289.3
+    },
+    {
+     "text": "Looking at the code, I can identify several memory optimization opportunities. Let me trace through the key areas:\n\n1. **`output_reserve`** allocates `logits`, `probs`, `candidates` buffers sized `n_vocab * n_outputs_max` \u2014 these can be huge\n2. **`ll",
+     "wall": 41.998,
+     "ttft": 4.621,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 13857.0,
+     "gen_n": 64,
+     "decode_tps": 2.0,
+     "gen_ms": 31526.1
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the relevant components.\n\nThe data flow between these components can be explained step by step:\n\n## 1. **Batch Preparation & Slot Allocation**\n\nThe flow begins with `llama_kv_cache::init",
+     "wall": 41.995,
+     "ttft": 4.672,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13702.6,
+     "gen_n": 64,
+     "decode_tps": 3.8,
+     "gen_ms": 16878.3
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean weight assignment\n\n**Location:** `llm_graph_input_mean::set_input`, the `spans` branch.\n\n```cpp\nfor (size_t s = 0; s",
+     "wall": 41.993,
+     "ttft": 4.909,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13042.7,
+     "gen_n": 64,
+     "decode_tps": 2.4,
+     "gen_ms": 26491.0
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 41.993,
+     "ttft": 4.643,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 13790.4,
+     "gen_n": 64,
+     "decode_tps": 2.9,
+     "gen_ms": 21707.6
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code.\n\nThe key area to examine is the `llama_memory_hybrid_idx` class and its `init_batch` method, specifically how the indexer cache (`mem_idx`) is prepared.\n\nLet me trace the data",
+     "wall": 41.993,
+     "ttft": 4.626,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13840.9,
+     "gen_n": 64,
+     "decode_tps": 9.3,
+     "gen_ms": 6904.1
+    },
+    {
+     "text": "Looking at the code, I can identify three concrete bugs. Let me trace through each one carefully.\n\n## Bug 1: Missing `break` in `LLM_ARCH_DFLASH` case \u2014 fall-through to `default`\n\nIn `create_memory`, the `LLM_ARCH_DFLASH` case has an `",
+     "wall": 41.952,
+     "ttft": 5.039,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12706.2,
+     "gen_n": 64,
+     "decode_tps": 5.5,
+     "gen_ms": 11650.1
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `llm_tokenizer_plamo2` class, which stores a full copy of every token's text in `tokens_` \u2014 a vector that is **never read** after `build()` completes. The `token_to_id` map already provides all",
+     "wall": 41.988,
+     "ttft": 5.216,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12286.0,
+     "gen_n": 64,
+     "decode_tps": 40.2,
+     "gen_ms": 1591.2
+    }
+   ]
+  }
+ ]
+}

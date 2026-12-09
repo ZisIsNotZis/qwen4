@@ -1,0 +1,208 @@
+{
+ "label": "bs_8x32k_def",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --ple-io direct --prefill 8192 --vram-reserve-mib 700 --ram-reserve-mib 2048 --checkpoint-pool-mib 4096 --max-context 32768 --max-running 8",
+ "vram": "15191 MiB",
+ "rows": [
+  {
+   "scenario": "c8_short",
+   "n": 8,
+   "wall": 7.16,
+   "failed": 0,
+   "agg_tps": 285.9,
+   "prefill_agg": 597.2,
+   "prompt_tokens": 4278,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Code Review: Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: Missing `#include <map>` \u2014 Undefined `std::map`\n\n```cpp\nstd::map<const ggml_tensor *, bool> lookups; // get_rows results of latent tables\n```\n\nThe file uses `std::map` but never includes `<map>`. The include block has `<unordered_map>` but not `<map>`. This will fail to compile on any standard-conforming toolchain. The fix is to add:\n\n```cpp\n#include <map>\n```\n\n---\n\n## Bug 2: `forward` is computed but never used\n\nThe function builds a `forward` map that is supposed to propagate Hadamard rotation types to MoE expert weight copies:\n\n```cpp\nllama_hadamard_rotations forward = rotations;\nfor (const auto & [w, t] : rotations) {\n    if (const ggml_tensor * cached = moe_cache ? moe_cache->get_experts(w) : nullptr) {\n        forward.emplace(cached, t);\n    }\n}\n```\n\nHowever, the rest of the function body (visible portion) never references `forward`. The verification logic",
+     "wall": 7.162,
+     "ttft": 0.239,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2233.8,
+     "gen_n": 256,
+     "decode_tps": 45.7,
+     "gen_ms": 5603.6
+    },
+    {
+     "text": "# Unit Test: `batch_inp` Validation Failures\n\nBelow is a unit test that exercises each error path in the shown code block. It constructs minimal `batch_inp` structures that trigger the early-return conditions and verifies the expected `-1` return values.\n\n```cpp\n#include <gtest/gtest.h>\n#include <gmock/gmock.h>\n\n#include \"llama-impl.h\"\n#include \"llama-graph.h\"\n#include \"llama-batch.h\"\n#include \"llama-kv-cache.h\"\n#include \"llama-model.h\"\n#include \"llama-context.h\"\n\n// ---------------------------------------------------------------------------\n// Helper: build a minimal model + context so we can call the batch function\n// under test.  The exact function name is inferred from the code snippet;\n// adjust `func_under_test` accordingly (e.g. llama_context::decode or\n// llama_context::encode).\n// ---------------------------------------------------------------------------\n\nnamespace {\n\n// A thin wrapper that exposes the function under test with a stable name.\n// Replace the body with the real call site once the function name is known.\nint run_batch_func(llama_context & ctx,\n                   llama_batch   & batch_inp,\n                   llama_sampler & sampling) {\n   ",
+     "wall": 7.159,
+     "ttft": 0.396,
+     "prompt_n": 534,
+     "cache_n": 0,
+     "prefill_tps": 1347.5,
+     "gen_n": 256,
+     "decode_tps": 43.6,
+     "gen_ms": 5866.2
+    },
+    {
+     "text": "Here is a summary of the design of this module in 10 bullet points:\n\n- **Context-aware batching**: Tokens are processed in chunks of `n_batch` size, iterating over the full context window (`n_ctx`) in a sliding-window fashion.\n- **Hierarchical size constraints**: Batch sizes are clamped via `std::min` to respect both the model's training context length and the configured `n_batch` / `n_ubatch` limits, ensuring no overflow.\n- **Memory lifecycle management**: The module explicitly clears memory (`memory->clear(true)`) before processing and initializes per-batch memory contexts (`memory->init_batch`), giving it control over KV-cache state.\n- **Token position tracking**: Each token is assigned an absolute position (`pos_ctx + pos_batch`) within the context, enabling correct positional encoding across batches.\n- **Output selection per token**: The `set_output(idx, true)` flag marks which tokens should produce output, giving the caller fine-grained control over which positions generate results.\n- **Backend allocation abstraction**: A `balloc` (backend allocator) object handles low-level tensor allocation and initialization, decoupling memory layout from the batching logic.\n- **Micro-batch inner loop**: A",
+     "wall": 7.099,
+     "ttft": 0.785,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 681.4,
+     "gen_n": 256,
+     "decode_tps": 40.8,
+     "gen_ms": 6276.7
+    },
+    {
+     "text": "## Proposed Patch: Free `k_idxs` after `cpy_k`\n\nThe most impactful minimal change is to **free the `k_idxs` tensor** immediately after it is consumed by `ggml_set_rows` in `cpy_k`. In long-context inference, `k_idxs` can be a large index tensor (up to `n_kv` elements). Without an explicit free, it remains allocated in the graph context until the entire graph is freed \u2014 even though it is no longer needed after `cpy_k`.\n\n```diff\n--- a/src/llama-kv-cache.cpp\n+++ b/src/llama-kv-cache.cpp\n@@ -XX,6 +XX,10 @@\n     // store the current K values into the cache\n-    return ggml_set_rows(ctx, k, k_cur, k_idxs);\n+    ggml_tensor * set_result = ggml_set_rows(ctx, k, k_cur, k_idxs);\n+\n+    // free the index tensor \u2014 no longer needed after set_rows\n+    ggml_free(ctx, k_idxs);\n+\n+    return set_result;\n }\n```\n\n### Why this works\n\n| Aspect | Detail |\n|---|---|\n| **What `",
+     "wall": 7.16,
+     "ttft": 0.212,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2521.2,
+     "gen_n": 256,
+     "decode_tps": 47.7,
+     "gen_ms": 5370.4
+    },
+    {
+     "text": "# Data Flow Explanation: `llm_graph_input_cls::set_input`\n\nThis function computes a **normalization/weighting matrix** for a classification (CLS) pooling task in llama.cpp. It distributes weight across tokens so that each sequence's tokens sum to 1.0. Here's the step-by-step flow:\n\n---\n\n## Step 1: Input Parameters\n\n```cpp\nvoid llm_graph_input_cls::set_input(const llama_ubatch * ubatch) {\n    const int64_t n_tokens = ubatch->n_tokens;\n    const int64_t n_seq_tokens = ubatch->n_seq_tokens;\n    const int64_t n_seqs = ubatch->n_seqs;\n```\n\n- **`ubatch`** \u2014 the micro-batch containing token-to-sequence mapping\n- **`n_tokens`** \u2014 total tokens in the batch\n- **`n_seq_tokens`** \u2014 tokens per sequence (uniform in this batch)\n- **`n_seqs`** \u2014 number of sequences\n\n---\n\n## Step 2: Allocate Output Buffer\n\n```cpp\n    float * data = (float *) ggml_backend_tensor_get(mean);\n    std::fill_n(data, n_seqs * n",
+     "wall": 7.161,
+     "ttft": 0.206,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2598.3,
+     "gen_n": 256,
+     "decode_tps": 49.8,
+     "gen_ms": 5142.6
+    },
+    {
+     "text": "Looking at this code, I need to search for the relevant function and context to identify the faulty branch.\n\n**Tool Call:**\n\n```json\n{\"name\": \"search\", \"arguments\": {\"query\": \"build_lora_mm_id gate_up_exps ffn_moe_gate_up separate gate up path\"}}\n```\n\nSince I don't have access to an actual search tool, let me analyze the code directly:\n\n---\n\n## Analysis of the Faulty Branch\n\nThe **faulty branch** is the `else` block (the \"separate gate and up path\"). Here's the issue:\n\n```cpp\n} else {\n    // separate gate and up path\n    up = build_lora_mm_id(up_exps, cur, ids, mm_ids, cached);\n    cb(up, \"ffn_moe_up\", il);\n\n    if (up_exps_b) {\n        up = ggml_add_id(ctx0, up, up_exps_b, ids);\n        cb(up, \"ffn_moe_up_biased\", il);\n    }\n\n    if (gate_exps) {\n        cur = build_lora_mm_id(gate_exps, cur, ids, mm_ids, cached);\n",
+     "wall": 7.127,
+     "ttft": 0.225,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2377.8,
+     "gen_n": 256,
+     "decode_tps": 52.6,
+     "gen_ms": 4868.0
+    },
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\n## Bug 1: Missing Null Check Before `ggml_build_forward_expand` in `build_layer_inp_dev`\n\n```cpp\nggml_tensor * src = res->t_layer_inp[il];\nGGML_ASSERT(src != nullptr && \"layer input tensor is null\");\nGGML_ASSERT(src->ne[0] == n_embd);\n\nggml_tensor * dst = ggml_view_2d(ctx0, layer_inp_dev, ...);\nggml_build_forward_expand(gf, ggml_set_rows(ctx0, dst, ggml_reshape_2d(ctx0, src, ...), inp->idxs));\n```\n\nThe `ggml_set_rows` result is passed **directly** into `ggml_build_forward_expand` without being stored in a named variable. Compare this to `build_logits`, which carefully checks `if (res->t_logits != nullptr)` before expanding. Here, if `ggml_set_rows` or `ggml_reshape_2d` returns `nullptr` (e.g., due to an allocation failure or invalid shape), the code will pass a null pointer into `ggml_build_forward_expand`, causing a crash. The result should be captured and null",
+     "wall": 7.158,
+     "ttft": 0.219,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2445.2,
+     "gen_n": 256,
+     "decode_tps": 54.7,
+     "gen_ms": 4676.4
+    },
+    {
+     "text": "# Unit Test Reproducing the Failure\n\nThe failure occurs when `ggml_backend_split_buffer_type_fn` returns `nullptr` (e.g., the backend doesn't support split buffers), causing the code to throw a `std::runtime_error` even though the code below it is designed to gracefully fall back to the default buffer type.\n\n## Test\n\n```cpp\n#include <gtest/gtest.h>\n#include \"llama.cpp/src/llama-buffer-test-support.h\" // or appropriate test header\n\n// Mock backend that does NOT support split buffers\n// (i.e., ggml_backend_reg_get_proc_address returns nullptr for \"ggml_backend_split_buffer_type\")\nstruct mock_backend_no_split {\n    // Simulates a backend registration that lacks the split buffer type function\n};\n\nTEST(MakeGpuBuftListTest, ThrowsWhenSplitBufferTypeNotSupported) {\n    // Arrange: Create a mock device whose backend does not provide\n    // \"ggml_backend_split_buffer_type\" via ggml_backend_reg_get_proc_address.\n    // This simulates a GPU backend that doesn't implement split buffers.\n    ggml_backend_dev_t mock_dev = create_mock_device_without_split_support();\n\n    // Act & Assert:\n    // The",
+     "wall": 7.158,
+     "ttft": 0.21,
+     "prompt_n": 534,
+     "cache_n": 0,
+     "prefill_tps": 2546.5,
+     "gen_n": 256,
+     "decode_tps": 57.3,
+     "gen_ms": 4466.1
+    }
+   ]
+  },
+  {
+   "scenario": "c8_32k",
+   "n": 8,
+   "wall": 26.96,
+   "failed": 0,
+   "agg_tps": 37.98,
+   "prefill_agg": 9504.8,
+   "prompt_tokens": 256261,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Unit Test Reproducing the `build_attn_mha` Stream-Splitting Bug\n\n## Bug Analysis\n\nIn `build_attn_mha`, the stream-splitting `view_4d` for `q` uses `q->nb[2]*(q->ne[2]/n_stream)` as the dim-3 stride. The inline comment explicitly warns:\n\n> *\"q->nb[3]/n_stream only equals that for a contiguous q; nope-only MLA (glm5-next) passes a permuted q_absorbed where nb[3] != ne[2]*nb[2], so using nb[",
+     "wall": 25.904,
+     "ttft": 2.561,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12502.7,
+     "gen_n": 128,
+     "decode_tps": 8.5,
+     "gen_ms": 15012.5
+    },
+    {
+     "text": "Looking at this code, the most impactful memory reduction comes from the `cache_token_to_piece` vector in `llama_vocab::impl`, which pre-computes and stores the string representation of **every** token in the vocabulary. For large vocabularies (100k+ tokens), this can consume tens of megabytes.\n\nThe cache is built eagerly in `load()` and used in `token_to_piece()`. We can make it **lazy** \u2014 only populate it on first use, and allow it to be cleared when not needed.\n\nHere's the minimal patch:\n\n```diff\n--- a/src/ll",
+     "wall": 25.905,
+     "ttft": 2.693,
+     "prompt_n": 32084,
+     "cache_n": 0,
+     "prefill_tps": 11912.1,
+     "gen_n": 128,
+     "decode_tps": 7.3,
+     "gen_ms": 17648.2
+    },
+    {
+     "text": "Looking at the code, the most impactful minimal memory reduction is to **avoid allocating the padded logits tensor** (`ggml_pad`) when no sequence actually needs padding. The padding row is only needed when some sequences have no output rows in the current ubatch.\n\nHere's the diff:\n\n```diff\n--- a/src/llama-graph.cpp\n+++ b/src/llama-graph.cpp\n@@ -XXX,XX +XXX,XX @@\n     // res->t_logits will contain logits for all tokens that want the logits calculated (logits=1 or output=1)\n     GGML_ASSERT(res->t_logits !=",
+     "wall": 21.779,
+     "ttft": 2.659,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12043.7,
+     "gen_n": 128,
+     "decode_tps": 6.7,
+     "gen_ms": 19034.6
+    },
+    {
+     "text": "Looking at the provided code, I can identify three concrete bugs:\n\n## Bug 1: Missing `break` before `[[fallthrough]]` in `create_memory` (llama-model.cpp)\n\nIn the `LLM_ARCH_DFLASH` case:\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {\n        if (hparams.dsv4_hc_mult > 0 || hparams.n_lora_kv > 0) {\n            GGML_ASSERT(hparams.swa_type != LLAMA_SWA_TYPE_NONE);\n            res = new llama_kv_cache_iswa(...);\n            break;",
+     "wall": 25.903,
+     "ttft": 2.52,
+     "prompt_n": 32028,
+     "cache_n": 0,
+     "prefill_tps": 12709.0,
+     "gen_n": 128,
+     "decode_tps": 10.3,
+     "gen_ms": 12394.4
+    },
+    {
+     "text": "# Data Flow Through the KV Cache and Graph Components\n\n## High-Level Architecture\n\nThe system manages a **Key-Value (KV) cache** for transformer attention, orchestrating how token embeddings are stored, retrieved, and used during inference. The data flows through several layers:\n\n---\n\n## Step 1: Batch Preparation (`init_batch`)\n\n```\nllama_batch_allocr \u2192 split into ubatches \u2192 prepare() \u2192 slot_info_vec_t\n```\n\n1. A `llama_batch_allocr` splits the full batch into **micro-batches** (`llama_ubatch`) using one of three strategies:\n   -",
+     "wall": 25.882,
+     "ttft": 2.624,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12202.5,
+     "gen_n": 128,
+     "decode_tps": 6.3,
+     "gen_ms": 20399.1
+    },
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\n## Bug 1: Incorrect `n_outputs` in `llm_graph_input_out_ids::set_input`\n\n**Location:** `llm_graph_input_out_ids::set_input`\n\n```cpp\nvoid llm_graph_input_out_ids::set_input(const llama_ubatch * ubatch) {\n    GGML_ASSERT(out_ids);\n\n    const int64_t n_tokens = ubatch->n_tokens;\n\n    GGML_ASSERT(ggml_backend_buffer_is_host(out_ids->buffer));\n    int32_t * data = (int32_t *) out_ids->data",
+     "wall": 25.902,
+     "ttft": 2.676,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 11969.9,
+     "gen_n": 128,
+     "decode_tps": 13.3,
+     "gen_ms": 9624.4
+    },
+    {
+     "text": "# Data Flow: Model Loading and Tensor Distribution in llama.cpp\n\nThis code implements the **model loading pipeline** for llama.cpp, handling how model weights are read from disk, distributed across devices, and prepared for inference. Here's the step-by-step data flow:\n\n---\n\n## 1. Entry Point: `llama_model::load_tensors()`\n\nThe main orchestration function that drives the entire loading process.\n\n```\nUser params \u2192 load_tensors() \u2192 buffers allocated \u2192 data loaded \u2192 model ready\n```\n\n---\n\n## 2. Device Assignment Phase\n\n### 2a. Buffer Type Lists Construction\n\n```\nmake",
+     "wall": 25.901,
+     "ttft": 2.622,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12211.3,
+     "gen_n": 128,
+     "decode_tps": 18.5,
+     "gen_ms": 6925.5
+    },
+    {
+     "text": "Here is a summary of the design of this tokenizer module in 10 bullet points:\n\n- **Polymorphic Tokenizer Architecture**: The module uses a base `llm_tokenizer` interface with derived implementations for various algorithms (SPM, BPE, WPM, UGM, RWKV, PLaMo2, HybridDNA), each paired with a corresponding session class to handle stateful tokenization.\n- **Session-Based Tokenization**: Tokenization is performed via session objects (e.g., `llm_tokenizer_bpe_session`) that hold references to the vocabulary and tokenizer configuration, separating the immutable tokenizer definition from",
+     "wall": 26.953,
+     "ttft": 2.704,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 11845.0,
+     "gen_n": 128,
+     "decode_tps": 116.3,
+     "gen_ms": 1100.3
+    }
+   ]
+  }
+ ]
+}

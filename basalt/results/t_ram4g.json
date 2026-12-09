@@ -1,0 +1,31 @@
+{
+ "label": "t_ram4g",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 32768 --max-running 1 --prefill 8192 --ram-reserve-mib 4096",
+ "vram": "15370 MiB",
+ "rows": [
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 1.42,
+   "failed": 0,
+   "agg_tps": 179.96,
+   "prefill_agg": 376.1,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Code Review: Three Concrete Bugs\n\n## Bug 1: Missing `#include <map>` \u2014 Undefined `std::map`\n\n```cpp\nstd::map<const ggml_tensor *, bool> lookups; // get_rows results of latent tables\n```\n\nThe file uses `std::map` but never includes `<map>`. The include list has `<unordered_map>` but not `<map>`. This will fail to compile on any standard-conforming toolchain.\n\n---\n\n## Bug 2: `forward` is computed but never used\n\n```cpp\nllama_hadamard_rotations forward = rotations;\nfor (const auto & [w, t] : rotations) {\n    if (const ggml_tensor * cached = moe_cache ? moe_cache->get_experts(w) : nullptr) {\n        forward.emplace(cached, t);\n    }\n}\n```\n\nThe function builds an augmented `forward` map (original rotations + cached-expert copies), but the rest of the function body never references `forward`. The MoE-cache propagation logic is dead code \u2014 the verification will silently miss checking that cached expert weight copies received their Hadamard transform, defeating the stated purpose of the function.\n\n---\n\n",
+     "wall": 1.419,
+     "ttft": 0.344,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 1557.0,
+     "gen_n": 256,
+     "decode_tps": 241.5,
+     "gen_ms": 1060.2
+    }
+   ]
+  }
+ ]
+}

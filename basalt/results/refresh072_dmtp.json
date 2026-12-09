@@ -1,0 +1,9 @@
+{
+ "label": "refresh072_dmtp",
+ "build": "v0.7.2",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 400 --drafter dmtp",
+ "vram": "",
+ "rows": [],
+ "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+}

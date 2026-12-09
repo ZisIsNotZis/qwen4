@@ -1,0 +1,212 @@
+{
+ "label": "cp1024_8x64k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024",
+ "vram": "15198 MiB",
+ "rows": [
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 46.91,
+   "failed": 0,
+   "agg_tps": 10.91,
+   "prefill_agg": 10920.4,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama_sampler * sampler) {",
+     "wall": 46.244,
+     "ttft": 5.202,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12308.6,
+     "gen_n": 64,
+     "decode_tps": 1.8,
+     "gen_ms": 35332.2
+    },
+    {
+     "text": "Looking at this code, I can identify several memory optimization opportunities. Let me trace through the key areas:\n\n1. **`output_reserve`** allocates sampling buffers (logits, probs, candidates) that are `n_vocab * n_outputs_max` in size \u2014 potentially huge.\n2. **`ll",
+     "wall": 45.281,
+     "ttft": 5.361,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 11944.6,
+     "gen_n": 64,
+     "decode_tps": 1.6,
+     "gen_ms": 39770.2
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.\n\nThe data flow between these components can be explained step by step:\n\n## 1. **Batch Preparation \u2192 Slot Finding**\n\nThe flow begins with `init_batch()`, which",
+     "wall": 46.237,
+     "ttft": 4.923,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13004.5,
+     "gen_n": 64,
+     "decode_tps": 2.1,
+     "gen_ms": 30272.4
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean weight assignment\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\ndata[s*n_tokens + i] = 1.0",
+     "wall": 46.235,
+     "ttft": 4.956,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12918.2,
+     "gen_n": 64,
+     "decode_tps": 2.5,
+     "gen_ms": 25194.2
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 46.233,
+     "ttft": 4.928,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 12992.8,
+     "gen_n": 64,
+     "decode_tps": 3.2,
+     "gen_ms": 20109.5
+    },
+    {
+     "text": "Looking at the code, I need to find the faulty branch. Let me search for the relevant code sections.\n\nThe code is from llama.cpp's model loading and memory management system. Let me trace through the key components:\n\n1. **`llama_model_base::load_tensors`** - loads model weights into",
+     "wall": 46.19,
+     "ttft": 4.937,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12967.9,
+     "gen_n": 64,
+     "decode_tps": 4.3,
+     "gen_ms": 14938.3
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` \u2014 Fall-through in `LLM_ARCH_DFLASH` case (`llama-model.cpp`)\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {\n        if (hparams.dsv4_hc_mult > 0 || hparams",
+     "wall": 46.893,
+     "ttft": 5.294,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12094.4,
+     "gen_n": 64,
+     "decode_tps": 6.3,
+     "gen_ms": 10185.5
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the BPE tokenizer's `llm_tokenizer_bpe_session::tokenize()`, which allocates a fresh `std::vector<llm_symbol>` for every word in the input. For long inputs with many words, this causes repeated heap allocations. The",
+     "wall": 46.226,
+     "ttft": 5.457,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 11743.2,
+     "gen_n": 64,
+     "decode_tps": 20.0,
+     "gen_ms": 3206.3
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn1",
+   "n": 4,
+   "wall": 13.33,
+   "failed": 0,
+   "agg_tps": 38.4,
+   "prefill_agg": 9607.0,
+   "prompt_tokens": 128096,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 13.333,
+     "ttft": 2.516,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12729.6,
+     "gen_n": 128,
+     "decode_tps": 54.2,
+     "gen_ms": 2362.4
+    },
+    {
+     "wall": 13.301,
+     "ttft": 2.773,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 11549.0,
+     "gen_n": 128,
+     "decode_tps": 12.2,
+     "gen_ms": 10451.0
+    },
+    {
+     "wall": 13.197,
+     "ttft": 2.617,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12235.6,
+     "gen_n": 128,
+     "decode_tps": 26.9,
+     "gen_ms": 4752.6
+    },
+    {
+     "wall": 13.194,
+     "ttft": 2.932,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 10922.3,
+     "gen_n": 128,
+     "decode_tps": 17.4,
+     "gen_ms": 7374.5
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn2",
+   "n": 4,
+   "wall": 2.79,
+   "failed": 0,
+   "agg_tps": 158.14,
+   "prefill_agg": 57.4,
+   "prompt_tokens": 160,
+   "cached_tokens": 128604,
+   "reqs": [
+    {
+     "wall": 2.669,
+     "ttft": 0.158,
+     "prompt_n": 40,
+     "cache_n": 32156,
+     "prefill_tps": 253.6,
+     "gen_n": 128,
+     "decode_tps": 51.2,
+     "gen_ms": 2500.4
+    },
+    {
+     "wall": 2.724,
+     "ttft": 0.229,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 175.1,
+     "gen_n": 128,
+     "decode_tps": 55.1,
+     "gen_ms": 2322.7
+    },
+    {
+     "wall": 2.787,
+     "ttft": 0.209,
+     "prompt_n": 40,
+     "cache_n": 32150,
+     "prefill_tps": 191.8,
+     "gen_n": 128,
+     "decode_tps": 64.9,
+     "gen_ms": 1972.7
+    },
+    {
+     "wall": 1.807,
+     "ttft": 0.191,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 209.1,
+     "gen_n": 57,
+     "decode_tps": 47.3,
+     "gen_ms": 1206.2
+    }
+   ]
+  }
+ ]
+}

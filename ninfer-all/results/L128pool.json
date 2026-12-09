@@ -1,0 +1,28 @@
+{
+ "label": "L128pool",
+ "flags": "--max-context 131072 --max-concurrency 8 --kv-capacity 524288 --kv-dtype rk8v4 --kv-resident 8192 --prefill-chunk 2048 --expert-residency disk --host-cache-mib 2048 --fast-prefill-kernel --spec mtp --draft-tokens 2 --adaptive-mtp",
+ "vram": "15757 MiB",
+ "rows": [
+  {
+   "scenario": "c1_128k",
+   "n": 1,
+   "wall": 41.85,
+   "agg_tps": 1.53,
+   "prefill_agg": 3059.3,
+   "prompt_tokens": 128035,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 41.851,
+     "ttft": 40.788,
+     "prompt_n": 128035,
+     "cache_n": 0,
+     "prefill_tps": 3139.044,
+     "gen_n": 64,
+     "decode_tps": 75.284,
+     "gen_ms": 836.835
+    }
+   ]
+  }
+ ]
+}

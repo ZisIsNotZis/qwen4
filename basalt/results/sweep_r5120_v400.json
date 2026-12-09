@@ -1,0 +1,177 @@
+{
+ "label": "sweep_r5120_v400",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 5120 --vram-reserve-mib 400",
+ "vram": "15234 MiB",
+ "rows": [
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 3.41,
+   "failed": 0,
+   "agg_tps": 37.57,
+   "prefill_agg": 9401.5,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` return value inconsistency \u2014 returns 0 on failure but callers expect `n_outputs_max`\n\nIn `output_reserve`, when buffer allocation fails, the function returns `0`:\n\n```cpp\nbuf_output.reset(ggml_backend_buft_alloc_buffer(buft, new_size));\nif (buf_output == nullptr) {\n    LLAMA_LOG_ERROR(\"%s: failed to allocate output buffer of size %.2f MiB\\n\", __func__, new_size / (102",
+     "wall": 3.406,
+     "ttft": 2.795,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 11459.8,
+     "gen_n": 128,
+     "decode_tps": 237.4,
+     "gen_ms": 539.1
+    }
+   ]
+  },
+  {
+   "scenario": "copy1",
+   "n": 1,
+   "wall": 0.88,
+   "failed": 0,
+   "agg_tps": 339.73,
+   "prefill_agg": 844.8,
+   "prompt_tokens": 746,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "```cpp\ntotal   = std::max<int32_t>(1, result.total);\n    result.per_seq = std::max<int32_t>(1, result.per_seq);\n    return result;\n}\n\n// a checkpoint restore dropped tokens the target had accepted - re-accept them rather than verify again\nstatic std::vector<llama_token> server_accept_replay(\n        common_sampler * smpl,\n        llama_context * ctx,\n        const std::vector<int32_t> & idxs,\n        const llama_tokens & draft) {\n    GGML_ASSERT(idxs.size() == draft.size() + 1);\n\n    std::vector<llama_token> result;\n    result.reserve(idxs.size());\n\n    for (size_t i = 0; i < draft.size(); ++i) {\n        // the token is discarded - the call is what advances the sampler over this position\n        common_sampler_sample(smpl, ctx, idxs[i]);\n        common_sampler_accept(smpl, draft[i], true);\n        result.push_back(draft[i]);\n    }\n\n    const llama_token id = common_sampler_sample(smpl, ctx, idxs[draft.size()]);\n    common_sampler_accept(smpl, id, true);\n    result.push_back(id);\n\n    return result;\n}\n\n// synthetic draft verification for benchmarking - accept draft tokens at random instead of by match with the",
+     "wall": 0.882,
+     "ttft": 0.247,
+     "prompt_n": 746,
+     "cache_n": 0,
+     "prefill_tps": 3021.5,
+     "gen_n": 300,
+     "decode_tps": 489.0,
+     "gen_ms": 613.5
+    }
+   ]
+  },
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 1.25,
+   "failed": 0,
+   "agg_tps": 205.25,
+   "prefill_agg": 428.9,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Code Review: Three Concrete Bugs in `llama_verify_hadamard_graph`\n\n## Bug 1: Missing `#include <map>`\n\nThe function declares:\n```cpp\nstd::map<const ggml_tensor *, bool> lookups;\n```\nbut the file's include block has no `#include <map>`. The file includes `<unordered_map>` but not `<map>`. This will fail to compile unless `<map>` is transitively pulled in by one of the project headers \u2014 which is fragile and non-portable.\n\n---\n\n## Bug 2: `unwrap` lambda is defined but never used\n\nThe lambda:\n```cpp\nauto unwrap = [](const ggml_tensor * t) {\n    while (t && (t->op == GGML_OP_RESHAPE || t->op == GGML_OP_VIEW)) {\n        t = t->src[0];\n    }\n    return t;\n};\n```\nis clearly intended to normalize tensor pointers before comparing them against the `forward` map (since a weight tensor may be referenced through a reshape/view). However, it is never called anywhere in the visible code. This means tensor lookups will fail to match when the graph references a weight",
+     "wall": 1.247,
+     "ttft": 0.191,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2804.0,
+     "gen_n": 256,
+     "decode_tps": 247.7,
+     "gen_ms": 1033.4
+    }
+   ]
+  },
+  {
+   "scenario": "c8_64k_x",
+   "n": 8,
+   "wall": 41.95,
+   "failed": 0,
+   "agg_tps": 12.21,
+   "prefill_agg": 12211.8,
+   "prompt_tokens": 512276,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "# Three Concrete Bugs in `llama-context.cpp`\n\n## Bug 1: `static bool warned` in `set_sampler` \u2014 shared across all instances\n\n**Location:** `set_sampler()` method\n\n```cpp\nbool llama_context::set_sampler(llama_seq_id seq_id, llama_sampler * sampler) {",
+     "wall": 41.879,
+     "ttft": 4.658,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13746.4,
+     "gen_n": 64,
+     "decode_tps": 1.7,
+     "gen_ms": 37067.4
+    },
+    {
+     "text": "Looking at the code, I can identify several memory optimization opportunities. Let me trace through the key areas:\n\n1. **`output_reserve`** allocates `logits`, `probs`, `sampled`, and `candidates` buffers \u2014 the `candidates` buffer is `n_vocab * n_outputs_max`",
+     "wall": 41.945,
+     "ttft": 4.686,
+     "prompt_n": 64029,
+     "cache_n": 0,
+     "prefill_tps": 13662.7,
+     "gen_n": 64,
+     "decode_tps": 2.9,
+     "gen_ms": 21921.7
+    },
+    {
+     "text": "Looking at the code, I need to trace the data flow through the KV cache system. Let me search for the key components involved.\n\nThe data flow between these components can be explained step by step:\n\n## 1. **Batch Preparation \u2192 Slot Allocation**\n\nThe entry point is `init_batch()`, which",
+     "wall": 41.945,
+     "ttft": 4.991,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 12828.4,
+     "gen_n": 64,
+     "decode_tps": 2.0,
+     "gen_ms": 31972.0
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: `llm_graph_input_mean::set_input` \u2014 Wrong stride in span-based mean weight assignment\n\n**Location:** `llm_graph_input_mean::set_input`, the span-based branch.\n\n```cpp\nfor (size_t s = 0; s < spans",
+     "wall": 41.945,
+     "ttft": 4.854,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 13189.7,
+     "gen_n": 64,
+     "decode_tps": 9.2,
+     "gen_ms": 6919.3
+    },
+    {
+     "text": "Looking at the code, the most impactful memory reduction comes from the `build_sampling()` function, which unconditionally builds `n_outputs_max_per_seq` sampler chains per sequence even when only one output is needed. Each inactive chain still allocates graph nodes and intermediate tensors.\n\nHere's a minimal patch that skips building inactive",
+     "wall": 41.943,
+     "ttft": 4.87,
+     "prompt_n": 64030,
+     "cache_n": 0,
+     "prefill_tps": 13147.3,
+     "gen_n": 64,
+     "decode_tps": 5.4,
+     "gen_ms": 11881.8
+    },
+    {
+     "text": "Looking at this code, I need to find the faulty branch. Let me search for the relevant code patterns.\n\nThe key area to examine is the tensor split logic for hybrid/recurrent architectures, specifically the `get_split_segments` and `get_split_granularity` lambdas, and the `create_memory` function",
+     "wall": 41.941,
+     "ttft": 4.888,
+     "prompt_n": 64024,
+     "cache_n": 0,
+     "prefill_tps": 13097.7,
+     "gen_n": 64,
+     "decode_tps": 3.8,
+     "gen_ms": 16885.2
+    },
+    {
+     "text": "# Three Concrete Bugs\n\n## Bug 1: Missing `break` \u2014 Fall-through in `LLM_ARCH_DFLASH` case (`llama-model.cpp`)\n\n```cpp\ncase LLM_ARCH_DFLASH:\n    {\n        if (hparams.dsv4_hc_mult > 0 || hparams",
+     "wall": 41.909,
+     "ttft": 5.158,
+     "prompt_n": 64028,
+     "cache_n": 0,
+     "prefill_tps": 12413.3,
+     "gen_n": 64,
+     "decode_tps": 2.4,
+     "gen_ms": 26649.3
+    },
+    {
+     "text": "Looking at this code, the biggest memory waste is in `llm_tokenizer_plamo2::table_` \u2014 a `vector<vector<int32_t>>` where each inner vector is a separate heap allocation (24 bytes overhead + 16 bytes data = 40 bytes per row). For large",
+     "wall": 41.941,
+     "ttft": 5.19,
+     "prompt_n": 64085,
+     "cache_n": 0,
+     "prefill_tps": 12347.8,
+     "gen_n": 64,
+     "decode_tps": 38.5,
+     "gen_ms": 1663.1
+    }
+   ]
+  }
+ ]
+}

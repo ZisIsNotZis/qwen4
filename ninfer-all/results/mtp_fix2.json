@@ -1,0 +1,71 @@
+{
+ "label": "mtp_fix2",
+ "model": "/home/z/ninfer-all/models/Qwen4-35B-A3B-UD-IQ1_S-ninfer-v3.ninfer",
+ "flags": "--max-context 65536 --max-concurrency 8 --kv-capacity 524288 --kv-dtype rk8v4 --kv-resident 8192\n   --prefill-chunk 2048 --expert-residency disk --host-cache-mib 512 --ngram-io buffered\n   --fast-prefill-kernel --spec mtp --draft-tokens 2",
+ "vram": "15060 MiB",
+ "rows": [
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 2.56,
+   "agg_tps": 100.07,
+   "prefill_agg": 209.1,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 2.558,
+     "ttft": 0.593,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 902.022,
+     "gen_n": 256,
+     "decode_tps": 129.96,
+     "gen_ms": 1962.144
+    }
+   ]
+  },
+  {
+   "scenario": "copy1",
+   "n": 1,
+   "wall": 2.17,
+   "agg_tps": 138.48,
+   "prefill_agg": 344.4,
+   "prompt_tokens": 746,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 2.166,
+     "ttft": 0.238,
+     "prompt_n": 746,
+     "cache_n": 0,
+     "prefill_tps": 3132.16,
+     "gen_n": 300,
+     "decode_tps": 155.27,
+     "gen_ms": 1925.683
+    }
+   ]
+  },
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 9.4,
+   "agg_tps": 13.62,
+   "prefill_agg": 3407.8,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 9.398,
+     "ttft": 8.378,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 3823.188,
+     "gen_n": 128,
+     "decode_tps": 125.732,
+     "gen_ms": 1010.086
+    }
+   ]
+  }
+ ]
+}

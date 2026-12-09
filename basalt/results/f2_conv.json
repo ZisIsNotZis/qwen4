@@ -1,0 +1,146 @@
+{
+ "label": "f2_conv",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 400",
+ "vram": "15474 MiB",
+ "rows": [
+  {
+   "scenario": "conv4t_turn1",
+   "n": 4,
+   "wall": 12.15,
+   "failed": 0,
+   "agg_tps": 42.15,
+   "prefill_agg": 10545.9,
+   "prompt_tokens": 128096,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 12.146,
+     "ttft": 2.552,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12549.6,
+     "gen_n": 128,
+     "decode_tps": 19.3,
+     "gen_ms": 6624.9
+    },
+    {
+     "wall": 12.119,
+     "ttft": 2.744,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 11669.4,
+     "gen_n": 128,
+     "decode_tps": 13.8,
+     "gen_ms": 9295.0
+    },
+    {
+     "wall": 12.087,
+     "ttft": 2.428,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 13187.4,
+     "gen_n": 128,
+     "decode_tps": 31.5,
+     "gen_ms": 4069.4
+    },
+    {
+     "wall": 12.087,
+     "ttft": 2.481,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12907.4,
+     "gen_n": 128,
+     "decode_tps": 85.2,
+     "gen_ms": 1501.5
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn2",
+   "n": 4,
+   "wall": 1.89,
+   "failed": 0,
+   "agg_tps": 229.49,
+   "prefill_agg": 84.6,
+   "prompt_tokens": 160,
+   "cached_tokens": 128604,
+   "reqs": [
+    {
+     "wall": 1.586,
+     "ttft": 0.101,
+     "prompt_n": 40,
+     "cache_n": 32156,
+     "prefill_tps": 395.6,
+     "gen_n": 128,
+     "decode_tps": 87.1,
+     "gen_ms": 1468.8
+    },
+    {
+     "wall": 1.888,
+     "ttft": 0.132,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 302.6,
+     "gen_n": 128,
+     "decode_tps": 87.6,
+     "gen_ms": 1461.2
+    },
+    {
+     "wall": 1.816,
+     "ttft": 0.183,
+     "prompt_n": 40,
+     "cache_n": 32150,
+     "prefill_tps": 218.1,
+     "gen_n": 128,
+     "decode_tps": 106.3,
+     "gen_ms": 1204.4
+    },
+    {
+     "wall": 1.28,
+     "ttft": 0.141,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 283.5,
+     "gen_n": 50,
+     "decode_tps": 50.7,
+     "gen_ms": 987.0
+    }
+   ]
+  },
+  {
+   "scenario": "resume",
+   "n": 2,
+   "wall": 9.46,
+   "failed": 0,
+   "agg_tps": 13.52,
+   "prefill_agg": 3384.7,
+   "prompt_tokens": 32034,
+   "cached_tokens": 32024,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` return value inconsistency on failure\n\nIn `output_reserve`, when `n_outputs_max` is passed as a value smaller than `n_seq_max()`, the function returns",
+     "wall": 3.083,
+     "ttft": 2.633,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12163.5,
+     "gen_n": 64,
+     "decode_tps": 191.4,
+     "gen_ms": 334.3
+    },
+    {
+     "text": "After reviewing the provided C++ code for `llama-context.cpp`, I have identified three concrete bugs. These range from logical errors in memory management to potential undefined behavior and resource leaks.\n\n### 1. Logic Bug: Incorrect Buffer Size Calculation for Unmasked NextN Embeddings\n\n**Location:** `llama_context",
+     "wall": 0.381,
+     "ttft": 0.025,
+     "prompt_n": 5,
+     "cache_n": 32024,
+     "prefill_tps": 200.0,
+     "gen_n": 64,
+     "decode_tps": 185.7,
+     "gen_ms": 344.7
+    }
+   ]
+  }
+ ]
+}

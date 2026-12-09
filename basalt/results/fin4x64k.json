@@ -1,0 +1,64 @@
+{
+ "label": "fin4x64k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024",
+ "vram": "15190 MiB",
+ "rows": [
+  {
+   "scenario": "c4_64k",
+   "n": 4,
+   "wall": 20.95,
+   "failed": 0,
+   "agg_tps": 12.22,
+   "prefill_agg": 11463.7,
+   "prompt_tokens": 240147,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "text": "Here is a summary of the design of this module in 10 bullet points:\n\n- **Model loading pipeline**: The module implements a multi-stage model loading process \u2014 hyperparameter extraction from GGUF metadata, vocabulary loading, tensor creation with device assignment, buffer allocation (mmap or explicit), and data population \u2014 all",
+     "wall": 20.903,
+     "ttft": 5.159,
+     "prompt_n": 60023,
+     "cache_n": 0,
+     "prefill_tps": 11633.9,
+     "gen_n": 64,
+     "decode_tps": 4.1,
+     "gen_ms": 15599.6
+    },
+    {
+     "text": "Looking at the code, the main memory hog is in `build_qsa_sel`: it allocates a full `[n_kv + n_sel, n_tokens]` mask tensor (filled with `-INFINITY`) just to scatter zeros into selected cells. For large contexts this is enormous.\n\nThe fix: replace the dense",
+     "wall": 20.889,
+     "ttft": 4.831,
+     "prompt_n": 60078,
+     "cache_n": 0,
+     "prefill_tps": 12434.9,
+     "gen_n": 64,
+     "decode_tps": 6.0,
+     "gen_ms": 10599.7
+    },
+    {
+     "text": "# Data Flow Between Components in llama.cpp\n\n## High-Level Architecture\n\nThe system is built around a central `llama_context` that orchestrates model inference. Data flows through several major subsystems:\n\n```\nUser Input (llama_batch_ext)\n    \u2192 llama_context (encode/decode)\n        \u2192",
+     "wall": 20.922,
+     "ttft": 4.764,
+     "prompt_n": 60023,
+     "cache_n": 0,
+     "prefill_tps": 12600.3,
+     "gen_n": 64,
+     "decode_tps": 58.1,
+     "gen_ms": 1102.0
+    },
+    {
+     "text": "Here is a summary of the design of this module in 10 bullet points:\n\n- **Model loading pipeline**: The module implements a multi-stage model loading process \u2014 hyperparameter extraction from GGUF metadata, vocabulary loading, tensor creation with device assignment, buffer allocation, and weight data loading \u2014 all orchestrated through `ll",
+     "wall": 20.945,
+     "ttft": 4.537,
+     "prompt_n": 60023,
+     "cache_n": 0,
+     "prefill_tps": 13229.7,
+     "gen_n": 64,
+     "decode_tps": 10.7,
+     "gen_ms": 6002.8
+    }
+   ]
+  }
+ ]
+}

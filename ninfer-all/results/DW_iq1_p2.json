@@ -1,0 +1,29 @@
+{
+ "label": "DW_iq1_p2",
+ "model": "/home/z/ninfer-all/models/Qwen4-35B-A3B-UD-IQ1_S-ninfer-v3.ninfer",
+ "flags": "--max-context 65536 --max-concurrency 8 --kv-dtype rk4v4 --prefill-chunk 1024 --kv-resident 8192 --expert-residency disk --spec mtp --draft-tokens 3",
+ "vram": "15128 MiB",
+ "rows": [
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 2.12,
+   "agg_tps": 60.39,
+   "prefill_agg": 3.3,
+   "prompt_tokens": 7,
+   "cached_tokens": 32022,
+   "reqs": [
+    {
+     "wall": 2.118,
+     "ttft": 0.073,
+     "prompt_n": 7,
+     "cache_n": 32022,
+     "prefill_tps": 96.415,
+     "gen_n": 128,
+     "decode_tps": 85.013,
+     "gen_ms": 1493.883
+    }
+   ]
+  }
+ ]
+}

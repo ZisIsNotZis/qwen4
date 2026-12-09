@@ -1,0 +1,49 @@
+{
+ "label": "H_k8v4",
+ "flags": "--max-context 65536 --max-concurrency 8 --kv-dtype k8v4 --prefill-chunk 1024 --kv-resident 8192 --expert-residency disk --host-cache-mib 2048",
+ "vram": "15490 MiB",
+ "rows": [
+  {
+   "scenario": "c1_32k",
+   "n": 1,
+   "wall": 16.71,
+   "agg_tps": 7.66,
+   "prefill_agg": 1916.5,
+   "prompt_tokens": 32029,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 16.711,
+     "ttft": 14.134,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 2266.056,
+     "gen_n": 128,
+     "decode_tps": 52.787,
+     "gen_ms": 2405.896
+    }
+   ]
+  },
+  {
+   "scenario": "c1_short",
+   "n": 1,
+   "wall": 5.4,
+   "agg_tps": 47.43,
+   "prefill_agg": 99.1,
+   "prompt_tokens": 535,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 5.397,
+     "ttft": 0.98,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 545.82,
+     "gen_n": 256,
+     "decode_tps": 57.787,
+     "gen_ms": 4412.753
+    }
+   ]
+  }
+ ]
+}

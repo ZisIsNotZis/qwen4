@@ -1,0 +1,1148 @@
+[
+  {
+    "phase": "seed",
+    "wall": 37.38189438999689,
+    "requests": [
+      {
+        "new_image_sha256": "b6fffd712c69e4ef4e0ac49390839c019919d082ebdb084c108050a9a5425d52",
+        "elapsed": 37.36666315399634,
+        "result": {
+          "id": "chatcmpl-0ff72ba983c94cd9ae8e5ecd",
+          "object": "chat.completion",
+          "created": 1796814888,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Looking at the image, I can see a simple graphic: a white rectangle positioned on the left side of the frame, set against a dark maroon/burg",
+                "reasoning_content": "The user wants me to describe the rectangle and background colors in one short sentence.\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "length"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32617,
+            "completion_tokens": 64,
+            "total_tokens": 32681,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32617,
+            "prompt_ms": 2771.2,
+            "prompt_per_token_ms": 0.085,
+            "prompt_per_second": 11770.0,
+            "predicted_n": 64,
+            "predicted_ms": 19448.9,
+            "predicted_per_token_ms": 405.185,
+            "predicted_per_second": 2.5,
+            "decode_windows": 25,
+            "decode_window_tokens": 48,
+            "draft_n": 22,
+            "draft_n_accepted": 13
+          }
+        }
+      },
+      {
+        "new_image_sha256": "9ea6bfadac1449f614f077b585ce0252b9089f8cc5820bc4a20e7770b38a3dbb",
+        "elapsed": 37.164994828999625,
+        "result": {
+          "id": "chatcmpl-84d8a681055b40c9a2c194a7",
+          "object": "chat.completion",
+          "created": 1796814888,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The image shows a plain white vertical rectangle centered on a solid muted purple (mauve) background.",
+                "reasoning_content": "The user wants a unit test reproducing a failure, but the actual task at\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32610,
+            "completion_tokens": 53,
+            "total_tokens": 32663,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32610,
+            "prompt_ms": 2358.3,
+            "prompt_per_token_ms": 0.072,
+            "prompt_per_second": 13827.8,
+            "predicted_n": 53,
+            "predicted_ms": 8925.9,
+            "predicted_per_token_ms": 241.241,
+            "predicted_per_second": 4.1,
+            "decode_windows": 17,
+            "decode_window_tokens": 37,
+            "draft_n": 20,
+            "draft_n_accepted": 13
+          }
+        }
+      },
+      {
+        "new_image_sha256": "8555ff7e7384adbca263e300e6c1f63863d7eac4632af1982115b55ce794870d",
+        "elapsed": 37.0239581700007,
+        "result": {
+          "id": "chatcmpl-f752f320a42245ce850cac05",
+          "object": "chat.completion",
+          "created": 1796814888,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The image features a white rectangle on a light blue background.",
+                "reasoning_content": "The user wants two things: a 10-bullet summary of the code\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32610,
+            "completion_tokens": 45,
+            "total_tokens": 32655,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32610,
+            "prompt_ms": 2517.5,
+            "prompt_per_token_ms": 0.077,
+            "prompt_per_second": 12953.3,
+            "predicted_n": 45,
+            "predicted_ms": 6182.2,
+            "predicted_per_token_ms": 213.179,
+            "predicted_per_second": 4.7,
+            "decode_windows": 13,
+            "decode_window_tokens": 29,
+            "draft_n": 10,
+            "draft_n_accepted": 6
+          }
+        }
+      },
+      {
+        "new_image_sha256": "3f5fceda42181827f7596327dea2fd589839963942909dc17ff6a03ebef7e319",
+        "elapsed": 37.35158267900988,
+        "result": {
+          "id": "chatcmpl-581e18fe32cf47039f04fb0f",
+          "object": "chat.completion",
+          "created": 1796814888,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The image shows a white rectangle centered on a solid reddish-brown (terracotta) background.\n\n---\n\nRegarding your coding task: I can see",
+                "reasoning_content": "The user asks two things: a coding task (propose a minimal patch reducing\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "length"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32617,
+            "completion_tokens": 64,
+            "total_tokens": 32681,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32617,
+            "prompt_ms": 2555.7,
+            "prompt_per_token_ms": 0.078,
+            "prompt_per_second": 12762.5,
+            "predicted_n": 64,
+            "predicted_ms": 16641.9,
+            "predicted_per_token_ms": 346.706,
+            "predicted_per_second": 2.9,
+            "decode_windows": 24,
+            "decode_window_tokens": 48,
+            "draft_n": 22,
+            "draft_n_accepted": 16
+          }
+        }
+      },
+      {
+        "new_image_sha256": "559a1e150b6123d1fc6f553a47595ace4906c52ecc734bfc8c03a5f08d73326c",
+        "elapsed": 37.23413600800268,
+        "result": {
+          "id": "chatcmpl-e881959c1cb94c839986978d",
+          "object": "chat.completion",
+          "created": 1796814889,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The image shows a plain white vertical rectangle centered on a solid muted khaki/tan background.",
+                "reasoning_content": "The user wants two things: an explanation of the data flow between components in the\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32611,
+            "completion_tokens": 52,
+            "total_tokens": 32663,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32611,
+            "prompt_ms": 2533.3,
+            "prompt_per_token_ms": 0.078,
+            "prompt_per_second": 12872.9,
+            "predicted_n": 52,
+            "predicted_ms": 940.5,
+            "predicted_per_token_ms": 26.125,
+            "predicted_per_second": 38.3,
+            "decode_windows": 20,
+            "decode_window_tokens": 36,
+            "draft_n": 14,
+            "draft_n_accepted": 8
+          }
+        }
+      },
+      {
+        "new_image_sha256": "5a5e915eec6a7b53c12287e6b53829ac881a12e48fbf3451ac97808be1d9f22b",
+        "elapsed": 37.18974540499039,
+        "result": {
+          "id": "chatcmpl-be4068cc07684489bfb5ba57",
+          "object": "chat.completion",
+          "created": 1796814888,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The image shows a solid white vertical rectangle positioned on the left side against a bright magenta (pink) background.",
+                "reasoning_content": "The user wants a search tool call to locate the faulty branch, but the actual\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32611,
+            "completion_tokens": 56,
+            "total_tokens": 32667,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32611,
+            "prompt_ms": 2689.5,
+            "prompt_per_token_ms": 0.082,
+            "prompt_per_second": 12125.3,
+            "predicted_n": 56,
+            "predicted_ms": 3513.6,
+            "predicted_per_token_ms": 87.84,
+            "predicted_per_second": 11.4,
+            "decode_windows": 18,
+            "decode_window_tokens": 40,
+            "draft_n": 20,
+            "draft_n_accepted": 13
+          }
+        }
+      },
+      {
+        "new_image_sha256": "e03e101bb346e055bd204552e9a30e0a4f17c5901fade98c4bed00c2ca619c98",
+        "elapsed": 36.91484255800606,
+        "result": {
+          "id": "chatcmpl-edb4c4065ba848a9b9903d7e",
+          "object": "chat.completion",
+          "created": 1796814888,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a solid green background.",
+                "reasoning_content": "The user wants me to review the code and identify three concrete bugs. Let me\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32617,
+            "completion_tokens": 43,
+            "total_tokens": 32660,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32617,
+            "prompt_ms": 2477.0,
+            "prompt_per_token_ms": 0.076,
+            "prompt_per_second": 13167.9,
+            "predicted_n": 43,
+            "predicted_ms": 11109.5,
+            "predicted_per_token_ms": 411.463,
+            "predicted_per_second": 2.4,
+            "decode_windows": 10,
+            "decode_window_tokens": 27,
+            "draft_n": 8,
+            "draft_n_accepted": 7
+          }
+        }
+      },
+      {
+        "new_image_sha256": "9593adc2ec9b01856c79622d714cee94c0151a0c30a369aa36f24d219e4c08af",
+        "elapsed": 37.18748952700116,
+        "result": {
+          "id": "chatcmpl-96bb904856de4a7ea4ae386b",
+          "object": "chat.completion",
+          "created": 1796814888,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The rectangle is white, set against a solid dark blue (navy/indigo) background.",
+                "reasoning_content": "The user wants two things: a unit test reproducing \"the failure described above\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32610,
+            "completion_tokens": 53,
+            "total_tokens": 32663,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32610,
+            "prompt_ms": 2578.2,
+            "prompt_per_token_ms": 0.079,
+            "prompt_per_second": 12648.4,
+            "predicted_n": 53,
+            "predicted_ms": 13875.0,
+            "predicted_per_token_ms": 375.0,
+            "predicted_per_second": 2.7,
+            "decode_windows": 19,
+            "decode_window_tokens": 37,
+            "draft_n": 26,
+            "draft_n_accepted": 10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "phase": "reuse",
+    "wall": 2.1534060840058373,
+    "requests": [
+      {
+        "new_image_sha256": null,
+        "elapsed": 2.141879485992831,
+        "result": {
+          "id": "chatcmpl-62e16f9e54014ce180bb797d",
+          "object": "chat.completion",
+          "created": 1796814911,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A plain white rectangle sits on the left side of a dark maroon (burgundy) background.",
+                "reasoning_content": "The user asked me to describe the rectangle and background colors in one short sentence.\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32675,
+            "completion_tokens": 53,
+            "total_tokens": 32728,
+            "prompt_tokens_details": {
+              "cached_tokens": 32599
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32599,
+            "prompt_n": 76,
+            "prompt_ms": 142.7,
+            "prompt_per_token_ms": 1.878,
+            "prompt_per_second": 532.6,
+            "predicted_n": 53,
+            "predicted_ms": 1652.0,
+            "predicted_per_token_ms": 44.649,
+            "predicted_per_second": 22.4,
+            "decode_windows": 14,
+            "decode_window_tokens": 37,
+            "draft_n": 22,
+            "draft_n_accepted": 15
+          }
+        }
+      },
+      {
+        "new_image_sha256": null,
+        "elapsed": 2.140430561004905,
+        "result": {
+          "id": "chatcmpl-e7ebdc583c5147ae81791a96",
+          "object": "chat.completion",
+          "created": 1796814911,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A plain white vertical rectangle sits centered on a solid muted purple (mauve) background.",
+                "reasoning_content": "The user wants me to repeat my previous description in one short sentence. My previous\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32656,
+            "completion_tokens": 51,
+            "total_tokens": 32707,
+            "prompt_tokens_details": {
+              "cached_tokens": 32592
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32592,
+            "prompt_n": 64,
+            "prompt_ms": 126.2,
+            "prompt_per_token_ms": 1.972,
+            "prompt_per_second": 507.1,
+            "predicted_n": 51,
+            "predicted_ms": 1071.0,
+            "predicted_per_token_ms": 30.6,
+            "predicted_per_second": 32.7,
+            "decode_windows": 13,
+            "decode_window_tokens": 35,
+            "draft_n": 19,
+            "draft_n_accepted": 14
+          }
+        }
+      },
+      {
+        "new_image_sha256": null,
+        "elapsed": 2.0754000970046036,
+        "result": {
+          "id": "chatcmpl-d07e14fb6e3740a7a6118e76",
+          "object": "chat.completion",
+          "created": 1796814911,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A plain white rectangle sits on a solid light blue background.",
+                "reasoning_content": "The user wants me to repeat my previous description in one short sentence. My previous\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32648,
+            "completion_tokens": 45,
+            "total_tokens": 32693,
+            "prompt_tokens_details": {
+              "cached_tokens": 32592
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32592,
+            "prompt_n": 56,
+            "prompt_ms": 112.4,
+            "prompt_per_token_ms": 2.007,
+            "prompt_per_second": 498.2,
+            "predicted_n": 45,
+            "predicted_ms": 767.6,
+            "predicted_per_token_ms": 26.469,
+            "predicted_per_second": 37.8,
+            "decode_windows": 12,
+            "decode_window_tokens": 29,
+            "draft_n": 10,
+            "draft_n_accepted": 8
+          }
+        }
+      },
+      {
+        "new_image_sha256": null,
+        "elapsed": 2.141090671007987,
+        "result": {
+          "id": "chatcmpl-a07240b1eaba4eacaddbf880",
+          "object": "chat.completion",
+          "created": 1796814911,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A plain white rectangle sits centered on a solid terracotta (reddish-brown) background.",
+                "reasoning_content": "The user asked me to repeat my previous description in one short sentence, without using\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32675,
+            "completion_tokens": 53,
+            "total_tokens": 32728,
+            "prompt_tokens_details": {
+              "cached_tokens": 32599
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32599,
+            "prompt_n": 76,
+            "prompt_ms": 98.6,
+            "prompt_per_token_ms": 1.297,
+            "prompt_per_second": 770.8,
+            "predicted_n": 53,
+            "predicted_ms": 879.9,
+            "predicted_per_token_ms": 23.781,
+            "predicted_per_second": 42.1,
+            "decode_windows": 13,
+            "decode_window_tokens": 37,
+            "draft_n": 21,
+            "draft_n_accepted": 16
+          }
+        }
+      },
+      {
+        "new_image_sha256": null,
+        "elapsed": 2.1425143889937317,
+        "result": {
+          "id": "chatcmpl-fa486521817843c3a1fce3ee",
+          "object": "chat.completion",
+          "created": 1796814911,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A plain white vertical rectangle sits centered on a solid muted khaki-tan background.",
+                "reasoning_content": "The user wants me to repeat my previous description in one short sentence. My previous\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32656,
+            "completion_tokens": 50,
+            "total_tokens": 32706,
+            "prompt_tokens_details": {
+              "cached_tokens": 32607
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32607,
+            "prompt_n": 49,
+            "prompt_ms": 100.8,
+            "prompt_per_token_ms": 2.057,
+            "prompt_per_second": 486.1,
+            "predicted_n": 50,
+            "predicted_ms": 1164.7,
+            "predicted_per_token_ms": 34.256,
+            "predicted_per_second": 29.2,
+            "decode_windows": 13,
+            "decode_window_tokens": 34,
+            "draft_n": 17,
+            "draft_n_accepted": 13
+          }
+        }
+      },
+      {
+        "new_image_sha256": null,
+        "elapsed": 2.138930312998127,
+        "result": {
+          "id": "chatcmpl-212c31beb10749f7b89aab53",
+          "object": "chat.completion",
+          "created": 1796814911,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A solid white vertical rectangle sits on the left side of a bright magenta (pink) background.",
+                "reasoning_content": "The user wants me to repeat my previous description in one short sentence, without using\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32660,
+            "completion_tokens": 53,
+            "total_tokens": 32713,
+            "prompt_tokens_details": {
+              "cached_tokens": 32607
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32607,
+            "prompt_n": 53,
+            "prompt_ms": 109.5,
+            "prompt_per_token_ms": 2.066,
+            "prompt_per_second": 484.0,
+            "predicted_n": 53,
+            "predicted_ms": 1111.1,
+            "predicted_per_token_ms": 30.03,
+            "predicted_per_second": 33.3,
+            "decode_windows": 12,
+            "decode_window_tokens": 37,
+            "draft_n": 19,
+            "draft_n_accepted": 15
+          }
+        }
+      },
+      {
+        "new_image_sha256": null,
+        "elapsed": 2.049418238006183,
+        "result": {
+          "id": "chatcmpl-3a09e0ba85a14821982ac391",
+          "object": "chat.completion",
+          "created": 1796814911,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a solid green background.",
+                "reasoning_content": "The user wants me to repeat my previous description in one short sentence, without using\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32653,
+            "completion_tokens": 43,
+            "total_tokens": 32696,
+            "prompt_tokens_details": {
+              "cached_tokens": 32613
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32613,
+            "prompt_n": 40,
+            "prompt_ms": 88.8,
+            "prompt_per_token_ms": 2.22,
+            "prompt_per_second": 450.5,
+            "predicted_n": 43,
+            "predicted_ms": 1321.1,
+            "predicted_per_token_ms": 48.93,
+            "predicted_per_second": 20.4,
+            "decode_windows": 10,
+            "decode_window_tokens": 27,
+            "draft_n": 8,
+            "draft_n_accepted": 8
+          }
+        }
+      },
+      {
+        "new_image_sha256": null,
+        "elapsed": 2.104404097000952,
+        "result": {
+          "id": "chatcmpl-f8dd0f627a7b4a7691bf15d1",
+          "object": "chat.completion",
+          "created": 1796814911,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white vertical rectangle sits on the left side of a solid dark blue background.",
+                "reasoning_content": "The user wants me to repeat my previous description in one short sentence. My previous\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 32656,
+            "completion_tokens": 49,
+            "total_tokens": 32705,
+            "prompt_tokens_details": {
+              "cached_tokens": 32592
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32592,
+            "prompt_n": 64,
+            "prompt_ms": 112.8,
+            "prompt_per_token_ms": 1.762,
+            "prompt_per_second": 567.4,
+            "predicted_n": 49,
+            "predicted_ms": 622.2,
+            "predicted_per_token_ms": 18.855,
+            "predicted_per_second": 53.0,
+            "decode_windows": 12,
+            "decode_window_tokens": 33,
+            "draft_n": 13,
+            "draft_n_accepted": 12
+          }
+        }
+      }
+    ]
+  },
+  {
+    "phase": "append_image",
+    "wall": 4.548724432999734,
+    "requests": [
+      {
+        "new_image_sha256": "c9b8223b98e28ef1f82405422d2640f458131976941b289d297bb94ed317e9ca",
+        "elapsed": 4.241777960996842,
+        "result": {
+          "id": "chatcmpl-41d4e91fd7dc4d4297fc8519",
+          "object": "chat.completion",
+          "created": 1796814913,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on the left side of a solid blue background.",
+                "reasoning_content": "The user is showing an image with a white rectangle on a blue background. They\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 33296,
+            "completion_tokens": 47,
+            "total_tokens": 33343,
+            "prompt_tokens_details": {
+              "cached_tokens": 32599
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32599,
+            "prompt_n": 697,
+            "prompt_ms": 351.6,
+            "prompt_per_token_ms": 0.504,
+            "prompt_per_second": 1982.4,
+            "predicted_n": 47,
+            "predicted_ms": 2846.3,
+            "predicted_per_token_ms": 91.816,
+            "predicted_per_second": 10.9,
+            "decode_windows": 11,
+            "decode_window_tokens": 31,
+            "draft_n": 14,
+            "draft_n_accepted": 9
+          }
+        }
+      },
+      {
+        "new_image_sha256": "0a87ddc2f5b88625db1ea70514a770581cc1edbc87caaaafb03ad6300054aefb",
+        "elapsed": 4.537358091009082,
+        "result": {
+          "id": "chatcmpl-8b9373eb6df9449e883de09d",
+          "object": "chat.completion",
+          "created": 1796814914,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A plain white vertical rectangle is positioned on the left side of a solid dark maroon (burgundy) background.",
+                "reasoning_content": "The user wants me to describe the rectangle and background colors in one short sentence.\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 33275,
+            "completion_tokens": 56,
+            "total_tokens": 33331,
+            "prompt_tokens_details": {
+              "cached_tokens": 32592
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32592,
+            "prompt_n": 683,
+            "prompt_ms": 334.4,
+            "prompt_per_token_ms": 0.49,
+            "prompt_per_second": 2042.5,
+            "predicted_n": 56,
+            "predicted_ms": 662.7,
+            "predicted_per_token_ms": 16.568,
+            "predicted_per_second": 60.4,
+            "decode_windows": 16,
+            "decode_window_tokens": 40,
+            "draft_n": 29,
+            "draft_n_accepted": 16
+          }
+        }
+      },
+      {
+        "new_image_sha256": "e07928151359acb28816e29e8b930b08e9885f60c0006a6a027f0931bf7d426a",
+        "elapsed": 4.399638180999318,
+        "result": {
+          "id": "chatcmpl-cbe49bd065e44481ae274ab6",
+          "object": "chat.completion",
+          "created": 1796814914,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a muted slate-blue background.",
+                "reasoning_content": "The user is asking me to describe the colors of the rectangle and the background in\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 33261,
+            "completion_tokens": 44,
+            "total_tokens": 33305,
+            "prompt_tokens_details": {
+              "cached_tokens": 32592
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32592,
+            "prompt_n": 669,
+            "prompt_ms": 316.5,
+            "prompt_per_token_ms": 0.473,
+            "prompt_per_second": 2113.7,
+            "predicted_n": 44,
+            "predicted_ms": 1259.1,
+            "predicted_per_token_ms": 44.968,
+            "predicted_per_second": 22.2,
+            "decode_windows": 13,
+            "decode_window_tokens": 28,
+            "draft_n": 14,
+            "draft_n_accepted": 8
+          }
+        }
+      },
+      {
+        "new_image_sha256": "cb3a953a436f4db4e37d7a4aaae312c988e4bb4d2d180417bf198d6ebaaab55c",
+        "elapsed": 4.402075388992671,
+        "result": {
+          "id": "chatcmpl-4191ea1a88f44c70afe552ad",
+          "object": "chat.completion",
+          "created": 1796814914,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a light turquoise (mint green) background.",
+                "reasoning_content": "The user is asking for a description of the rectangle and background colors in a single\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 33296,
+            "completion_tokens": 47,
+            "total_tokens": 33343,
+            "prompt_tokens_details": {
+              "cached_tokens": 32599
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32599,
+            "prompt_n": 697,
+            "prompt_ms": 330.6,
+            "prompt_per_token_ms": 0.474,
+            "prompt_per_second": 2108.3,
+            "predicted_n": 47,
+            "predicted_ms": 1546.6,
+            "predicted_per_token_ms": 49.89,
+            "predicted_per_second": 20.0,
+            "decode_windows": 13,
+            "decode_window_tokens": 31,
+            "draft_n": 12,
+            "draft_n_accepted": 10
+          }
+        }
+      },
+      {
+        "new_image_sha256": "0aa50d3fb7ddcca0b59052f167755e206023186f0892f33e492012ddf4f5b95c",
+        "elapsed": 4.396882332992391,
+        "result": {
+          "id": "chatcmpl-b3c64e64c82f47e785db75e2",
+          "object": "chat.completion",
+          "created": 1796814914,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white vertical rectangle sits on a solid brown background.",
+                "reasoning_content": "The user wants a one-sentence description of the rectangle and background colors in the\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 33274,
+            "completion_tokens": 44,
+            "total_tokens": 33318,
+            "prompt_tokens_details": {
+              "cached_tokens": 32593
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32593,
+            "prompt_n": 681,
+            "prompt_ms": 322.9,
+            "prompt_per_token_ms": 0.474,
+            "prompt_per_second": 2109.0,
+            "predicted_n": 44,
+            "predicted_ms": 1979.1,
+            "predicted_per_token_ms": 70.682,
+            "predicted_per_second": 14.1,
+            "decode_windows": 12,
+            "decode_window_tokens": 28,
+            "draft_n": 9,
+            "draft_n_accepted": 8
+          }
+        }
+      },
+      {
+        "new_image_sha256": "615d1c7d3792969dddf999284d80b5d58ae31a955a246406258776d5fb73d582",
+        "elapsed": 4.443229940006859,
+        "result": {
+          "id": "chatcmpl-c601319baf73412c85c62766",
+          "object": "chat.completion",
+          "created": 1796814913,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A solid white vertical rectangle sits on the left side of a muted sage-green background.",
+                "reasoning_content": "The user wants a one-sentence description of the rectangle and background colors in the\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 33281,
+            "completion_tokens": 50,
+            "total_tokens": 33331,
+            "prompt_tokens_details": {
+              "cached_tokens": 32593
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32593,
+            "prompt_n": 688,
+            "prompt_ms": 338.4,
+            "prompt_per_token_ms": 0.492,
+            "prompt_per_second": 2033.1,
+            "predicted_n": 50,
+            "predicted_ms": 963.8,
+            "predicted_per_token_ms": 28.347,
+            "predicted_per_second": 35.3,
+            "decode_windows": 14,
+            "decode_window_tokens": 34,
+            "draft_n": 21,
+            "draft_n_accepted": 12
+          }
+        }
+      },
+      {
+        "new_image_sha256": "1818efec75e946b05fbd3dda5a39dd55d13afcf3c3d3c78a45ddd414c067c387",
+        "elapsed": 4.356639595003799,
+        "result": {
+          "id": "chatcmpl-b20ab06858264b2db29a728f",
+          "object": "chat.completion",
+          "created": 1796814914,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white rectangle sits on a solid purple (magenta) background.",
+                "reasoning_content": "The image shows a white rectangle on a purple/magenta background."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 33264,
+            "completion_tokens": 29,
+            "total_tokens": 33293,
+            "prompt_tokens_details": {
+              "cached_tokens": 32599
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 14
+            }
+          },
+          "timings": {
+            "cache_n": 32599,
+            "prompt_n": 665,
+            "prompt_ms": 315.3,
+            "prompt_per_token_ms": 0.474,
+            "prompt_per_second": 2109.1,
+            "predicted_n": 29,
+            "predicted_ms": 2308.1,
+            "predicted_per_token_ms": 79.59,
+            "predicted_per_second": 12.6,
+            "decode_windows": 11,
+            "decode_window_tokens": 29,
+            "draft_n": 19,
+            "draft_n_accepted": 10
+          }
+        }
+      },
+      {
+        "new_image_sha256": "c7b5c737a9e71c1a128d46470ed004144fb789c3b69ea5a3dc17dfe0b43d9e28",
+        "elapsed": 4.4222372679942055,
+        "result": {
+          "id": "chatcmpl-5dfff4e152864568b6817fc2",
+          "object": "chat.completion",
+          "created": 1796814914,
+          "model": "Qwen4-35B-A3B",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "A white vertical rectangle sits on the left side of a solid golden-yellow (mustard) background.",
+                "reasoning_content": "The user is asking me to describe the colors of the rectangle and the background in\n\nI have thought about this long enough; time to give my answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 33273,
+            "completion_tokens": 53,
+            "total_tokens": 33326,
+            "prompt_tokens_details": {
+              "cached_tokens": 32652
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            }
+          },
+          "timings": {
+            "cache_n": 32652,
+            "prompt_n": 621,
+            "prompt_ms": 298.4,
+            "prompt_per_token_ms": 0.481,
+            "prompt_per_second": 2081.1,
+            "predicted_n": 53,
+            "predicted_ms": 2559.2,
+            "predicted_per_token_ms": 69.168,
+            "predicted_per_second": 14.5,
+            "decode_windows": 15,
+            "decode_window_tokens": 37,
+            "draft_n": 17,
+            "draft_n_accepted": 16
+          }
+        }
+      }
+    ]
+  }
+]

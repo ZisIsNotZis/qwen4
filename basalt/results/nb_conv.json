@@ -1,0 +1,146 @@
+{
+ "label": "nb_conv",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 65536 --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096",
+ "vram": "15174 MiB",
+ "rows": [
+  {
+   "scenario": "conv4t_turn1",
+   "n": 4,
+   "wall": 11.96,
+   "failed": 0,
+   "agg_tps": 42.82,
+   "prefill_agg": 10713.4,
+   "prompt_tokens": 128096,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 11.956,
+     "ttft": 2.244,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 14273.2,
+     "gen_n": 128,
+     "decode_tps": 30.8,
+     "gen_ms": 4157.0
+    },
+    {
+     "wall": 11.818,
+     "ttft": 2.717,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 11784.9,
+     "gen_n": 128,
+     "decode_tps": 14.2,
+     "gen_ms": 9011.4
+    },
+    {
+     "wall": 11.916,
+     "ttft": 2.499,
+     "prompt_n": 32023,
+     "cache_n": 0,
+     "prefill_tps": 12813.8,
+     "gen_n": 128,
+     "decode_tps": 83.0,
+     "gen_ms": 1541.9
+    },
+    {
+     "wall": 11.952,
+     "ttft": 2.545,
+     "prompt_n": 32022,
+     "cache_n": 0,
+     "prefill_tps": 12584.3,
+     "gen_n": 128,
+     "decode_tps": 19.8,
+     "gen_ms": 6476.8
+    }
+   ]
+  },
+  {
+   "scenario": "conv4t_turn2",
+   "n": 4,
+   "wall": 2.24,
+   "failed": 0,
+   "agg_tps": 217.69,
+   "prefill_agg": 71.5,
+   "prompt_tokens": 160,
+   "cached_tokens": 128604,
+   "reqs": [
+    {
+     "wall": 2.132,
+     "ttft": 0.126,
+     "prompt_n": 40,
+     "cache_n": 32156,
+     "prefill_tps": 317.2,
+     "gen_n": 128,
+     "decode_tps": 68.5,
+     "gen_ms": 1868.4
+    },
+    {
+     "wall": 2.096,
+     "ttft": 0.093,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 431.0,
+     "gen_n": 128,
+     "decode_tps": 64.3,
+     "gen_ms": 1992.0
+    },
+    {
+     "wall": 2.236,
+     "ttft": 0.118,
+     "prompt_n": 40,
+     "cache_n": 32150,
+     "prefill_tps": 338.7,
+     "gen_n": 128,
+     "decode_tps": 74.7,
+     "gen_ms": 1714.5
+    },
+    {
+     "wall": 2.069,
+     "ttft": 0.137,
+     "prompt_n": 40,
+     "cache_n": 32149,
+     "prefill_tps": 292.2,
+     "gen_n": 103,
+     "decode_tps": 61.8,
+     "gen_ms": 1667.2
+    }
+   ]
+  },
+  {
+   "scenario": "resume",
+   "n": 2,
+   "wall": 9.33,
+   "failed": 0,
+   "agg_tps": 13.72,
+   "prefill_agg": 3432.8,
+   "prompt_tokens": 32034,
+   "cached_tokens": 32024,
+   "reqs": [
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` uses `n_seq_max()` instead of `cparams.n_seq_max` for `n_outputs_max`\n\nIn `output_reserve()`:\n\n```cpp\nconst",
+     "wall": 3.041,
+     "ttft": 2.609,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "prefill_tps": 12277.3,
+     "gen_n": 64,
+     "decode_tps": 211.1,
+     "gen_ms": 303.2
+    },
+    {
+     "text": "Looking at this code, I need to identify three concrete bugs. Let me trace through the logic carefully.\n\n## Bug 1: `output_reserve` uses `n_seq_max()` instead of `cparams.n_seq_max` for `n_outputs_max`\n\nIn `output_reserve()`:\n\n```cpp\nconst",
+     "wall": 0.291,
+     "ttft": 0.031,
+     "prompt_n": 5,
+     "cache_n": 32024,
+     "prefill_tps": 161.8,
+     "gen_n": 64,
+     "decode_tps": 260.0,
+     "gen_ms": 246.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+.review/
+.pi/
+__pycache__/
+*.pyc
+**/models/
+**/logs/
+**/prompts.json
+llama.cpp/p32k.txt
+llama.cpp/ppl_text.txt
+*.gguf
+*.ninfer
+*.basalt
+.env
+.env.*

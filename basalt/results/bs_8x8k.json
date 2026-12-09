@@ -1,0 +1,100 @@
+{
+ "label": "bs_8x8k",
+ "model": "/home/z/.cache/huggingface/hub/models--jesdga--Qwen4-35B-A3B-Basalt/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d/Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": "--kv int8 --max-context 8192 --max-running 8",
+ "vram": "15206 MiB",
+ "rows": [
+  {
+   "scenario": "c8_short",
+   "n": 8,
+   "wall": 6.99,
+   "failed": 0,
+   "agg_tps": 293.04,
+   "prefill_agg": 612.1,
+   "prompt_tokens": 4278,
+   "cached_tokens": 0,
+   "reqs": [
+    {
+     "wall": 6.98,
+     "ttft": 0.249,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2146.9,
+     "gen_n": 256,
+     "decode_tps": 40.7,
+     "gen_ms": 6295.7
+    },
+    {
+     "wall": 6.868,
+     "ttft": 0.335,
+     "prompt_n": 534,
+     "cache_n": 0,
+     "prefill_tps": 1595.5,
+     "gen_n": 256,
+     "decode_tps": 39.4,
+     "gen_ms": 6501.9
+    },
+    {
+     "wall": 6.978,
+     "ttft": 0.237,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2261.2,
+     "gen_n": 256,
+     "decode_tps": 44.2,
+     "gen_ms": 5798.4
+    },
+    {
+     "wall": 6.98,
+     "ttft": 0.219,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2444.0,
+     "gen_n": 256,
+     "decode_tps": 42.3,
+     "gen_ms": 6055.3
+    },
+    {
+     "wall": 6.979,
+     "ttft": 0.209,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2561.0,
+     "gen_n": 256,
+     "decode_tps": 46.0,
+     "gen_ms": 5561.7
+    },
+    {
+     "wall": 6.942,
+     "ttft": 0.212,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2518.8,
+     "gen_n": 256,
+     "decode_tps": 48.2,
+     "gen_ms": 5307.3
+    },
+    {
+     "wall": 6.974,
+     "ttft": 0.234,
+     "prompt_n": 535,
+     "cache_n": 0,
+     "prefill_tps": 2291.2,
+     "gen_n": 256,
+     "decode_tps": 50.2,
+     "gen_ms": 5103.4
+    },
+    {
+     "wall": 6.974,
+     "ttft": 0.245,
+     "prompt_n": 534,
+     "cache_n": 0,
+     "prefill_tps": 2176.9,
+     "gen_n": 256,
+     "decode_tps": 52.7,
+     "gen_ms": 4857.4
+    }
+   ]
+  }
+ ]
+}
