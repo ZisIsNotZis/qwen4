@@ -1,4 +1,30 @@
-# Basalt：本机唯一的性能事实来源
+# Basalt 实测
+
+### Win11 桌面 RTX 5080：32 槽与 1M
+
+桌面原生 Basalt `c696074aa1` 起初在 Windows 加载器报 `0xC0000135`。按 PE 导入表补入 NVIDIA cuBLAS 13 的两个 DLL，并在项目目录内安装 Python 和锁定依赖后，引擎和 HTTP 服务均可启动。模型工件为桌面 `qwen4_35b_a3b`，引擎识别为 NVFP4。
+
+| 启动形态 | 最后一次 `elastic_kv_ceiling` | 结果 |
+|---|---:|---|
+| 8 槽、64K、int8 | 524288 | [启动 JSON](results/win11_s8_ctx65536_int8.json) |
+| 32 槽、1M、int8 | 905728 | [启动 JSON](results/win11_s32_ctx1048576_int8.json) |
+| 32 槽、1M、q4_0 | 1505536 | [启动 JSON](results/win11_s32_ctx1048576_q4_0.json) |
+
+三组都到达 `READY`。32 槽 int8 虽宣告单请求上限 1M，但共享池小于一条满长请求，也小于 32 条独立 32K 历史的总需求。q4_0 的启动容量可覆盖其中任一形态，运行中随其他显存分配变化。增长的 KV 会借用 GPU 专家缓存，容量天花板由此高于能维持高吞吐的容量。使用 [win11-capacity.ps1](experiments/win11-capacity.ps1) 复现，三个配置的参数见各 JSON。
+
+32 槽、1M、q4_0 使用相同实例依次发 1 / 8 / 32 条独立的约 32K 历史，各做冷读与续聊两轮。结果来自 [HTTP JSON](results/win11_agent_s32_ctx1048576_q4_0.json) 的 `scenarios[].wall`、`.agg_tps`、`.reqs[].timings`、`.console_done`。已有启动读盘和三条短请求预热，此轮未另行顺读整个工件。各场景首轮 `cache_n=0`。
+
+| 同时到达请求 | 冷轮墙钟 | 续聊墙钟 | 续聊聚合 tok/s | 续聊每流 decode 中位数 tok/s |
+|---:|---:|---:|---:|---:|
+| 1 | 2.95 s | 0.44 s | 287.78 | 329.5 |
+| 8 | 21.68 s | 3.47 s | 294.95 | 63.7 |
+| 32 | 87.97 s | 17.48 s | 234.33 | 8.25 |
+
+32 路冷读的服务端 TTFT 范围为 2.8–87.5 s。续聊 32 条全有长前缀命中，专家命中率为 47.6%，8 路续聊的中位数为 92.4%。两组用了相同的 32 槽启动形态，差异发生在实际活跃负载和历史驻留上。32 路可作为请求到达与会话保留容量，常态活跃并发应低于该值。复现用 `runtime\python.exe win11-agent.py prompts.json --slots 32 --context 1048576 --kv q4_0`。
+
+同配置独立启动、顺读工件后，请求 1048400 个冷前缀 token，生成 16 token，墙钟 104.52 s。KV 扩张向专家缓存借出 7104 MiB，GPU 专家槽由 6515 降到 2276。见 [近 1M JSON](results/win11_agent_s32_ctx1048576_q4_0_long.json) 的 `scenarios[0].usage`、`.wall`、`.console_done` 和 `.console_kv_growth`。复现给上述命令追加 `--long-only --warm-pack`。接近 1M 的单请求已跑通，与多路并发混跑的尾延迟尚未实测。
+
+日用形态独立启动后顺读工件，各测同一套 1 路、8 路两轮输入。8 槽 int8 / 64K 的 8 路冷读、续聊墙钟分别为 17.25 s、2.52 s。8 槽 q4_0 / 1M 报 1530880 格，8 路同场景为 21.96 s、2.32 s。两种配置分别用于优先冷读和保留 1M 上限，续聊差值仅单次观测。复现给脚本传 `--slots 8 --counts 1 8 --warm-pack`，另按 [int8 JSON](results/win11_agent_s8_ctx65536_int8.json) 或 [q4_0 JSON](results/win11_agent_s8_ctx1048576_q4_0.json) 的 `flags` 选择上下文与 KV 格式。
 
 ### v0.7.2 更新回归
 
@@ -327,6 +353,39 @@ basalt batch: a read lends cache slots for a part of 32024 tokens (chunk 8192): 
 **Basalt 快 1.39×（每流中位数）/ 1.48×（墙钟）**，三次重复的区间不重叠。
 由此撤回"Basalt 8 路 decode 只有 NInfer 的 1/9.5"——那是冷提示下 prefill 切碎 decode 造成的假象。
 
+### 5.8 上限清单：引擎硬限、本机默认、物理边界
+
+`start.sh` 里的 `CTX=65536` / `LANES=8` **不是引擎限制**，是本机实测过的点。引擎侧（源码/文档为证）：
+
+| 项 | 值 | 来源 | 性质 |
+|---|---|---|---|
+| `--max-context` | 默认 8192，文档范围 8192..1048576（模型原生 1M） | `~/basalt/docs/models/qwen4-35b-a3b.md`；解析器只拒 ≥2^31（`src/models/qwen4exp/cli/options.cpp:94`），适配器不按 pack 的 `context_length` 拒绝 | 参数层几乎无硬限；1M 是模型/文档的范围，不是引擎强制 |
+| `--max-running` | 1..64 | `serve/config.py:21`（RUNNING_MAX）、`include/basalt/models/qwen4exp/kernels/verify_kernels.hpp:33`（kMaxBatchSlots=64） | 硬限 64 槽，server 与引擎同一个数 |
+| `--prefill` | 默认 `auto`，ceiling 65536 | `src/models/qwen4exp/cli/options.cpp:40` | 只影响一次读的暂存；`auto` 按 chunk 要缓冲，本机必须给 8192（§5.2） |
+| `--max-payload-mib` | 默认 256，无上限 | `serve/config.py:701` | 与上下文无关：100K token 的提示约 0.4 MB 文本；只有大图 data URL 才接近 |
+| `--fit-max-tokens` | 默认关 | `serve/config.py:677` | 关 = 超上下文的请求回 400 并报出长度，不静默截断 |
+| `--penalty-last-n` | ≤4096 | `serve/config.py:411` | 内核惩罚窗口 |
+| `--video-max-tokens` | 默认 12288，≤262144 | `docs/models/qwen4-35b-a3b.md` | 视频预算 |
+| MTP 草稿表 | 按 `min(ctx,262144)` 分配 | `src/models/qwen4exp/load/sessions.cpp:505`、`load/decode.cpp:232` | 只用 `--drafter mtp` 时相关；DFlash2 的环按 `--spec` 窗口、与 ctx 无关 |
+| 多卡 prompt 分块区 | 按 131072 格规划 | `src/models/qwen4exp/load/prompt_split.cpp:149` | 单卡不受影响 |
+| 弹性 KV 底仓 | 每槽 4096 格（单槽 32768） | `include/basalt/core/elastic_kv.hpp:14-15` | 启动时 K/V 只占这些格，剩下的按需从专家缓存借 |
+
+**真正限制长度的是乘积，不是参数**：int8 每位置约 12.6 KiB（方程与系数在 `../MODEL.md` §1.1），本机池的
+`ceiling=` 行实测 `524288` 格（`logs/ab_new.log`、`logs/edge64_b_default.log`），恰好等于 8×64K；1 槽 128K 的
+那次是 `ceiling=131072`（`logs/f2_1lane.log`）。引擎把 ceiling 钳在 `N × ctx`，所以该行既是池的物理上限，
+也是这次配置想用的总位置数。各长度需要多少、在别的卡上怎么算 `LANES`：`../MODEL.md` §1.1 的池天花板不等式。
+
+实测到的边界：1×128K 起得来（`fin128k`）；8×128K 起不来；8×64K 正好把池填满（§3）。`CTX` 抬到超过
+「池 ÷ LANES」不会为各槽预留完整 K/V。实际准入要看共享池剩余空间，单条满长也要校验最终的
+`elastic_kv_ceiling`（见 Win11 一节）。但这一条不能当成
+「高 CTX 启动一定没事」——见下面的 8×131072。
+
+**8×131072 起不来的实测**（`logs/edge_ctx131072_b.log`）：权重放完后 `kv 0.1GiB cuda0 slots=8x131072`，
+随后 `error: reading the model: copy to device 0: out of memory`——失败发生在 load 的读入后的分配/拷贝步
+（`core::place_start`），不是参数被拒。因池底仓只有 0.1 GiB，这不是「KV 预留」引起；具体是 `late_b` 里哪一项
+估少了**未定位**。下次用单变量试：`SPEC=0`（关草稿环）、`CPOOL=2048`、`LANES=4 CTX=131072`。
+在定位前，>64K 的用法取 `LANES=1..4`。复现脚本：`experiments/longctx.sh`（SPEC=0 / 无检查点池 / 4 槽 / 96K 四个单变量）。
+
 ## 6. `basalt-probe`（引擎自带，只打印不落 JSON）
 
 ```
@@ -374,3 +433,6 @@ suggested: --pool-workers 16；--adapt-swaps 160 (+3%)
 6. `--spec` 已扫 4/8/12/16（§3.1）；`--suffix-draft` 宽度与 `--relaxed-drafting` 未测。
 7. `--expert-profile-save`（跨重启学习放置）、`--vram-elastic`、`--conversation-cache-disk-mib` 未测。
 8. 单次运行；同配置 `c1_short` 见过 227–236 tok/s（跨 run 10–15 %），`c8_64k_x` 见过 45.5–46.9 s。
+9. **>128K 与 >16 槽未测**：引擎给出 `--max-context` 到 1,048,576、`--max-running` 到 64，本机只验证了
+   1×128K、8×64K、16×32K。8×131072 的一次失败见 §5.8（环节未定位）。
+10. `--mtp-window`（默认 32768）与 `--drafter mtp` 在 >32K 上下文上的取舍未测；DFlash2 不受它影响。

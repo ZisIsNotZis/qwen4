@@ -60,6 +60,25 @@ ckpt_pool     = checkpoints_per_slot × lanes × ~64 MiB        # 本机一个 3
   真需要时才置换。所以 `--max-context` 是**上限**，不是预留；容量判断要用"最坏同时占用"。
   这也是为什么 `--checkpoint-pool-mib 4096` 会在 8×64K 上直接 OOM（§1.1 的 ckpt_pool 项）。
 
+**池天花板与长上下文的选型**：
+
+```
+pool_ceiling ≈ (VRAM_usable − VRAM_weights − reserve − ckpt_pool) / 12.6 KiB
+             ≈ 524288 格                      # 本机启动行：kv 0.1/6.3GiB cuda0 elastic slots=8 ceiling=524288
+lanes_promise = floor(pool_ceiling / ctx)      # 能“每槽同时都到 ctx”的槽数
+```
+
+- 引擎把这个 ceiling 钳在 `lanes × ctx`（8×64K 与 1×128K 两次启动分别报 `524288` / `131072`，均等于乘积），
+  所以启动行里的 `ceiling=` 同时告诉你池的物理上限和"这次配置想用多少位置"；两者相等就说明池刚好填满。
+- **`ctx` 是逐槽逻辑上限**：弹性池只随实际会话增长。单条全 `ctx` 的可行性也要校验最终的
+  `elastic_kv_ceiling`，Win11 实测有低于 `ctx` 仍到达 `READY` 的配置（见 `basalt/FINDINGS.md` 的 Win11 一节）。
+  要让 `lanes` 个槽随时都能到 `ctx`，需要
+  `lanes ≤ floor(ceiling/ctx)`。本机 `ceiling≈524288`，所以"8 路"与"每路 100K+"不能同时要；要 128K+ 就把
+  `--max-running` 降到 1–4。（启动便宜不等于必能启动：8×131072 在建池前的加载阶段报设备 OOM，底仓只有
+  0.1 GiB，失败环节尚未定位，`basalt/FINDINGS.md` §5.8。）
+- 一条会话的 int8 K/V = `ctx × 12.6 KiB`：64K 0.79 GiB、128K 1.58、256K 3.15、512K 6.3、1M 12.6。
+  这只算 K/V（含 GDN 状态与索引），不含权重与检查点。
+
 ### 1.2 主机内存（本机真正的天花板）
 
 ```

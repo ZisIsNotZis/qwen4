@@ -1,0 +1,147 @@
+{
+  "label": "win11_agent_s32_ctx1048576_q4_0_long",
+  "model": "C:\\Users\\Administrator\\Desktop\\qwen4_35b_a3b",
+  "model_bytes": 34384266513,
+  "flags": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18097",
+    "--alias",
+    "qwen4",
+    "--max-running",
+    "32",
+    "--max-context",
+    "1048576",
+    "--kv",
+    "q4_0",
+    "--prefill",
+    "8192",
+    "--checkpoint-pool-mib",
+    "1024",
+    "--spec",
+    "8",
+    "--drafter",
+    "dflash2"
+  ],
+  "scenarios": [
+    {
+      "scenario": "near_1m_solo",
+      "wall": 104.52041230000032,
+      "usage": {
+        "prompt_tokens": 1048400,
+        "completion_tokens": 16,
+        "total_tokens": 1048416
+      },
+      "timings": null,
+      "finish_reason": "length",
+      "console_done": "[server] s4 done  pp=1048400/0c 103.8s 10104t/s  tg=16 96.7t/s acc=89% dl=5.3  ttft=104.4s  end=length  hit=28.2%  pcie=0.0%",
+      "console_kv_growth": "12-10 02:17:28 basalt serve: elastic KV: 1048568 cells backed (+7104 MiB), the expert cache 6515 -> 2276 slots, in 421.7 ms"
+    }
+  ],
+  "explicit_pack_warmup": true,
+  "status_before": {
+    "service": "basalt",
+    "model": "qwen4",
+    "loaded": true,
+    "loading": false,
+    "load": null,
+    "asleep": false,
+    "auto_load": true,
+    "external_sleep": false,
+    "structured_output": {
+      "formats": [
+        "json_object",
+        "json_schema"
+      ],
+      "method": "grammar",
+      "constrained_decoding": true,
+      "stream_buffered": false
+    },
+    "engine": "0.7.2",
+    "started": 1796897829,
+    "uptime_s": 15,
+    "cache_max_tokens": 1048576,
+    "context": {
+      "native": 1048576,
+      "max_positions": 1048576,
+      "elastic_kv_ceiling": 1505536
+    },
+    "concurrency": {
+      "serving": 32,
+      "requested": 32,
+      "running": 0,
+      "queued": 0,
+      "preempted": 0,
+      "preemptions": 0
+    },
+    "dialects": [
+      "/v1/chat/completions",
+      "/v1/messages",
+      "/v1/responses"
+    ],
+    "vision": {
+      "enabled": false,
+      "available": false,
+      "error": null
+    },
+    "activity": {
+      "requests": 0,
+      "in_flight": 0,
+      "last_request_at": 1796897830
+    },
+    "last_timings": null,
+    "vram": {
+      "elastic": false,
+      "pending": null,
+      "applied": null,
+      "error": null
+    },
+    "machine": {
+      "at": 1796897845,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5080",
+        "used_mib": 15179,
+        "total_mib": 16303,
+        "util_pct": 4,
+        "temp_c": 39,
+        "power_w": 182.923
+      },
+      "ram": {
+        "used_gib": 29.3,
+        "total_gib": 125.3
+      }
+    },
+    "models": [
+      {
+        "id": "qwen4",
+        "object": "model",
+        "created": 1796897829,
+        "owned_by": "basalt",
+        "source": "preset",
+        "status": {
+          "value": "loaded"
+        },
+        "asleep": false,
+        "meta": {
+          "n_ctx": 1048576
+        },
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      }
+    ],
+    "swap": null,
+    "startup": {
+      "state": "ready",
+      "total": 1,
+      "checked": 1,
+      "failed": []
+    }
+  }
+}
