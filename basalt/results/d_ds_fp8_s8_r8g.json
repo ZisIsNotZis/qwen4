@@ -1,0 +1,320 @@
+{
+ "label": "ds_fp8_s8_r8g",
+ "pack": "D:\\DeepSeek-V4.1-Flash-1017-UD-IQ1_M.basalt",
+ "pack_bytes": 259973824987,
+ "flags": [
+  "--max-running",
+  "8",
+  "--max-context",
+  "1048576",
+  "--kv",
+  "fp8",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--ram-reserve-mib",
+  "8192",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8082"
+ ],
+ "scen": "short8,p1,hot1",
+ "gen": 128,
+ "rows": [
+  {
+   "scenario": "short8",
+   "n": 8,
+   "wall": 89.59,
+   "agg_tps": 20.67,
+   "prompt_tokens": 4147,
+   "cached_tokens": 0,
+   "ttft_ms": [
+    5315.5,
+    3368.3,
+    3423.2,
+    3320.1,
+    3114.0,
+    3355.3,
+    3347.9,
+    3346.3
+   ],
+   "decode_median": 3.6,
+   "decode_min": 1.9,
+   "decode_sum": 27.4,
+   "reqs": [
+    {
+     "text": "# Code Review: `llama-context.cpp`\n\nI can only review the fragment shown (the file is truncated mid-function inside `llama_verify_hadamard_graph`), so my findings are limited to what's visible. Here are three concrete bugs with file-level reasoning:\n\n---\n\n## Bug 1: `forward` map is built from `rotations` but the loop iterates `rotations` while mutating `forward` \u2014 and the `moe_cache` copy is keyed on the *source* weight, not the cached tensor\n\n```cpp\nllama_hadamard_rotations forward = rotations;\nfor (const auto & [w, t] : rotations) {\n    if (const ggml_tensor * cached = moe_cache ? moe_cache->get_experts(w) : nullptr) {\n        forward.emplace(cached, t);\n    }\n}\n```\n\n**Reasoning:** The intent (per the comment) is that \"the MoE cache gives the matmul a copy of the expert weights, so the copy also needs the transform of its source.\" That is correct in spirit, but the code has two problems:\n\n1. **`forward` is a copy of `rotations`, and the loop iterates",
+     "wall": 87.484,
+     "prompt_n": 501,
+     "cache_n": 0,
+     "ttft_ms": 5315.5,
+     "prefill_tps": 94.3,
+     "gen_n": 256,
+     "decode_tps": 3.1,
+     "finish": "length"
+    },
+    {
+     "text": "Looking at this code, I need to understand what's happening. This appears to be from llama.cpp's `llama_context` batch processing logic. The code validates batch inputs and has several failure conditions:\n\n1. Empty tokens \u2192 error\n2. `n_embd` mismatch with `n_embd_inp` \u2192 error\n3. `embd_row` set but context doesn't support it \u2192 error\n4. `state_row` set but context doesn't support it \u2192 error\n\nThe task asks for a unit test that reproduces \"the failure described above.\" The most concrete, testable failure is the `n_embd` mismatch check, since it's a pure validation that doesn't require a full model/context setup with DFlash/DSpark decoders or MTP contexts.\n\nLet me write a focused unit test. Since I don't have the full header definitions, I'll write a test that exercises the validation logic. The cleanest approach is to test the validation function in isolation, or to construct a minimal `llama_batch` and call the relevant validation.\n\nGiven the ambiguity, I'll write a test targeting the most reproducible failure: the `n_embd` mismatch. I'll structure it as a standalone test that",
+     "wall": 89.593,
+     "prompt_n": 531,
+     "cache_n": 0,
+     "ttft_ms": 3368.3,
+     "prefill_tps": 157.6,
+     "gen_n": 256,
+     "decode_tps": 3.3,
+     "finish": "length"
+    },
+    {
+     "text": "Here's a concise summary of the module's design based on the code:\n\n1. **Context setup** \u2014 Calls `SERT(opt_ctx)` to set the active context, then derives `n_ctx` from the model's training context and clamps `n_batch`/`n_ubatch` to it.\n\n2. **Memory reset** \u2014 Clears the memory pool (`memory->clear(true)`) before processing, ensuring a clean state for the new batch.\n\n2. **Chunked batching** \u2014 Iterates over the full context in `n_batch`-sized chunks (`pos_ctx += n_batch`), processing the token stream in manageable pieces.\n\n3. **Batch construction** \u2014 For each chunk, builds a `batch` by adding tokens one by one, setting token IDs, positions (`pos_ctx + pos_batch`), and marking each as an output.\n\n4. **Batch allocator init** \u2014 Initializes `balloc` with the batch and vocab, then queries `n_tokens_all` and accumulates `n_queued_tokens`.\n\n5. **Memory context init** \u2014 Creates an `mctx` via `memory->init_batch(*balloc, cparams.n_",
+     "wall": 87.988,
+     "prompt_n": 518,
+     "cache_n": 0,
+     "ttft_ms": 3423.2,
+     "prefill_tps": 151.3,
+     "gen_n": 256,
+     "decode_tps": 3.2,
+     "finish": "length"
+    },
+    {
+     "text": "Looking at this code, I can see a potential optimization opportunity in `cpy_k`. The current implementation creates a view of `k_cur` and then potentially reshapes the cache tensor `k` when there are multiple streams. \n\nThe key observation: when `n_stream > 1`, the code reshapes `k` from a 3D tensor `[n_embd_gqa, kv_size, n_stream]` into a 2D tensor `[n_embd_gqa, kv_size*n_stream]`. This reshape is a view operation (no memory allocation), so that's fine.\n\nHowever, the more impactful optimization is in `cpy_k`: the `ggml_view_2d` call on `k_cur` is unnecessary when `n_stream == 1` and the tensor is already contiguous in the right layout. But more importantly, looking at the actual memory reduction opportunity:\n\nThe `k_cur` view merges dims 0 and 1. But `ggml_set_rows` needs `k_cur` to be 2D with shape `[n_embd_gqa, n_tokens]`. If `k_cur` is already contiguous with `nb[2] == n_emb",
+     "wall": 87.988,
+     "prompt_n": 524,
+     "cache_n": 0,
+     "ttft_ms": 3320.1,
+     "prefill_tps": 157.8,
+     "gen_n": 256,
+     "decode_tps": 4.1,
+     "finish": "length"
+    },
+    {
+     "text": "Looking at this code, I can see it's part of a llama.cpp graph input handler for classification/embedding tasks. Let me trace the data flow step by step.\n\n## Context\n\nThis is `llm_graph_input_cls::set_input()`, which populates a `data` buffer (the `mean` tensor) used for pooling token embeddings into sequence-level representations. The function has two distinct paths depending on whether **spans** are provided.\n\n## Path 1: Span-based pooling (early return)\n\nWhen `spans` is non-empty:\n\n1. **Guard check**: `GGML_ASSERT((int64_t) spans.size() <= mean->ne[1])` \u2014 ensures the number of spans doesn't exceed the number of sequences the `mean` tensor can hold.\n\n2. **Per-span loop** (`s` over spans):\n   - For each span, iterate token positions `i` from `spans[s].start` to `spans[s].end`.\n   - Write `1.0f / (span length)` into `data[s*n_tokens + i]`.\n   - **Effect**: Each token in span `s` gets an equal weight `1/L_s`, so summing the weighted embeddings across the span",
+     "wall": 89.379,
+     "prompt_n": 486,
+     "cache_n": 0,
+     "ttft_ms": 3114.0,
+     "prefill_tps": 156.1,
+     "gen_n": 256,
+     "decode_tps": 3.6,
+     "finish": "length"
+    },
+    {
+     "text": "I'll search for the relevant code context to understand the issue.\n\n<tool_call>\n{\"name\": \"search\", \"arguments\": {\"query\": \"build_lora_mm_id gate_up_exps ggml_view_3d ffn_moe_gate_up\"}}\n</tool_call>",
+     "wall": 46.854,
+     "prompt_n": 515,
+     "cache_n": 0,
+     "ttft_ms": 3355.3,
+     "prefill_tps": 153.5,
+     "gen_n": 60,
+     "decode_tps": 1.9,
+     "finish": "stop"
+    },
+    {
+     "text": "Looking at this code, I can identify several issues. Here are three concrete bugs:\n\n## 1. `build_logits()` \u2014 `res->t_logits` is never expanded for pooled-embedding contexts, but the early-return logic is inverted\n\n```cpp\nif (cparams.embeddings && pooling_type != LLAMA_POOLING_TYPE_NONE) {\n    res->t_logits = nullptr;\n}\n\nif (res->t_logits != nullptr) {\n    ggml_build_forward_expand(gf, res->t_logits);\n}\n```\n\nThe comment says \"the models declare t_logits without expanding it, so the LM head is computed only when it is expanded here.\" But the function only expands `t_logits` when it is non-null. For a pooled-embedding context, `t_logits` is set to `nullptr` and never expanded \u2014 which is intended. However, the real bug is the **ordering/ownership problem**: `res->t_logits` is a member of the shared `llm_graph_result` object. Setting it to `nullptr` here mutates shared state that other code (e.g., `llm_graph_result::get_logits()`, or",
+     "wall": 87.482,
+     "prompt_n": 533,
+     "cache_n": 0,
+     "ttft_ms": 3347.9,
+     "prefill_tps": 159.2,
+     "gen_n": 256,
+     "decode_tps": 4.4,
+     "finish": "length"
+    },
+    {
+     "text": "Looking at this code, I can see the issue: in `make_gpu_buft_list`, when `split_mode == LLAMA_SPLIT_MODE_ROW`, the code calls `ggml_backend_split_buffer_type_fn(dev_index, tensor_split)`. If this function returns `nullptr`, the code silently skips adding the split buffer type and falls through to add the default buffer type. However, the `else` branch throws an exception when the function pointer is missing entirely.\n\nThe failure mode described is likely: when `ggml_backend_split_buffer_type_fn` returns `nullptr` (e.g., when `tensor_split` is invalid or the split isn't supported for that configuration), the code doesn't throw an error \u2014 it silently falls back to the default buffer type. This means the user requested row-split mode but silently got a non-split buffer, which can cause incorrect behavior (e.g., OOM or wrong memory distribution) without any diagnostic.\n\nHere's a unit test that reproduces this failure:\n\n```cpp\n#include <gtest/gtest.h>\n#include <stdexcept>\n#include <vector>\n#include <string>\n\n// Minimal stubs/mocks for the ggml backend API used by make_gpu_b",
+     "wall": 88.873,
+     "prompt_n": 539,
+     "cache_n": 0,
+     "ttft_ms": 3346.3,
+     "prefill_tps": 161.1,
+     "gen_n": 256,
+     "decode_tps": 3.8,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "scenario": "p1",
+   "n": 1,
+   "wall": 34.84,
+   "agg_tps": 3.67,
+   "prompt_tokens": 32483,
+   "cached_tokens": 0,
+   "ttft_ms": [
+    29260.6
+   ],
+   "decode_median": 23.2,
+   "decode_min": 23.2,
+   "decode_sum": 23.2,
+   "reqs": [
+    {
+     "text": "Looking at this code, I'll identify three concrete bugs with file-level reasoning.\n\n## Bug 1: `llama_verify_hadamard_graph` \u2014 `lookups` map keyed by `node` but `unwrap` applied inconsistently\n\nIn `llama_verify_hadamard_graph` (top of file), the `lookups` map is populated with `node` (the `GET_ROWS` result tensor) as the key:\n\n```cpp\nif (node->op == GGML_OP_GET_ROWS && inverses.count(node->src[0])) {\n    lookups.emplace(node,",
+     "wall": 34.836,
+     "prompt_n": 32483,
+     "cache_n": 0,
+     "ttft_ms": 29260.6,
+     "prefill_tps": 1110.1,
+     "gen_n": 128,
+     "decode_tps": 23.2,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "scenario": "hot1",
+   "n": 1,
+   "wall": 4.41,
+   "agg_tps": 28.99,
+   "prompt_tokens": 1,
+   "cached_tokens": 32482,
+   "ttft_ms": [
+    0.5
+   ],
+   "decode_median": 29.2,
+   "decode_min": 29.2,
+   "decode_sum": 29.2,
+   "reqs": [
+    {
+     "text": "I'll review the code carefully to identify concrete bugs.\n\n## Bug 1: `llama_verify_hadamard_graph` \u2014 `lookups` map keyed by `node` but `unwrap` applied inconsistently\n\nIn the verification loop, `lookups` is keyed by the raw `node` pointer (the `GET_ROWS` result), but when checking `MUL_MAT` consumers, the code does:\n\n```cpp\nconst auto lk = lookups.find(unwrap(node->src[1]));\n```\n\n`unwrap` strips `RESHAPE`/`VIEW` ops. However, the `",
+     "wall": 4.415,
+     "prompt_n": 1,
+     "cache_n": 32482,
+     "ttft_ms": 0.5,
+     "prefill_tps": 2000.0,
+     "gen_n": 128,
+     "decode_tps": 29.2,
+     "finish": "length"
+    }
+   ]
+  }
+ ],
+ "boot_seconds": 45.0,
+ "startup": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] auto     ram-experts=74.7GB pool=15",
+  "[server] warning: 6680 experts on SSD (53.6 GiB) \u00b7 free 53.6 GiB RAM, or --gpu 0,1 --gpu-mode peer",
+  "[server] placed   cuda0 8.8GiB 1.8s",
+  "[server] placed   ram 69.6GiB 14.2s",
+  "[server] kv       0.0/1.0GiB cuda0 elastic ceiling=1048576",
+  "[server] slots    slots 8 \u00d7 up to 1048576 ctx, others queue"
+ ],
+ "status": {
+  "service": "basalt",
+  "model": "DeepSeek-V4.1-Flash-1017 UD-IQ1_M",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.7.2",
+  "started": 1797222154,
+  "uptime_s": 44,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": null
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": false,
+   "available": false,
+   "error": null
+  },
+  "activity": {
+   "requests": 0,
+   "in_flight": 0,
+   "last_request_at": 1797222154
+  },
+  "last_timings": null,
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797222198,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 14151.0,
+    "total_mib": 16303.0,
+    "util_pct": 0,
+    "temp_c": 31,
+    "power_w": 26.619
+   },
+   "ram": {
+    "used_gib": 82.3,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "DeepSeek-V4.1-Flash-1017 UD-IQ1_M",
+    "object": "model",
+    "created": 1797222154,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    }
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "done_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] s1 done  pp=18/0c 1.5s  tg=128 21.5t/s acc=67% dl=1.8  ttft=1.7s  end=length  hit=30.3%  pcie=0.0%  ssd=0.2%",
+  "[server] s2 done  pp=18/0c 0.7s  tg=128 33.7t/s acc=73% dl=1.9  ttft=0.8s  end=length  hit=43.3%  pcie=0.0%",
+  "[server] s3 done  pp=18/0c 0.9s  tg=128 29.8t/s acc=68% dl=1.8  ttft=0.9s  end=length  hit=40.5%  pcie=0.0%",
+  "[server] s7 done  pp=515/0c 3.4s 154t/s  tg=60 1.9t/s acc=61% dl=2.1  ttft=29.2s  end=stop  hit=1.0%  pcie=0.0%",
+  "[server] s3 done  pp=533/0c 3.3s 159t/s  tg=256 4.4t/s acc=74% dl=2.6  ttft=29.2s  end=length  hit=9.0%  pcie=0.0%",
+  "[server] s4 done  pp=501/0c 5.3s  tg=256 3.1t/s acc=73% dl=2.6  ttft=29.2s  end=length  hit=9.0%  pcie=0.0%",
+  "[server] s2 done  pp=524/0c 3.3s 158t/s  tg=256 4.1t/s acc=73% dl=2.6  ttft=29.2s  end=length  hit=9.1%  pcie=0.0%",
+  "[server] s5 done  pp=518/0c 3.4s 151t/s  tg=256 3.2t/s acc=73% dl=2.6  ttft=29.2s  end=length  hit=9.1%  pcie=0.0%",
+  "[server] s1 done  pp=539/0c 3.3s 161t/s  tg=256 3.8t/s acc=70% dl=2.5  ttft=22.3s  end=length  hit=9.3%  pcie=0.0%  ssd=0.0%",
+  "[server] s8 done  pp=486/0c 3.1s  tg=256 3.6t/s acc=67% dl=2.4  ttft=29.2s  end=length  hit=9.4%  pcie=0.0%",
+  "[server] s6 done  pp=531/0c 3.4s 158t/s  tg=256 3.3t/s acc=63% dl=2.3  ttft=29.2s  end=length  hit=9.7%  pcie=0.0%",
+  "[server] s7 done  pp=32483/0c 29.3s 1110t/s  tg=128 23.2t/s acc=91% dl=2.7  ttft=29.4s  end=length  hit=14.9%  pcie=0.0%",
+  "[server] s7 done  pp=32483/32482c 0.0s  tg=128 29.2t/s acc=79% dl=1.9  ttft=0.1s  end=length  hit=36.9%  pcie=0.0%"
+ ]
+}

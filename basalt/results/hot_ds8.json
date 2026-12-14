@@ -1,0 +1,314 @@
+{
+ "label": "hot_ds8",
+ "pack": "D:\\DeepSeek-V4.1-Flash-1017-UD-IQ1_M.basalt",
+ "pack_bytes": 259973824987,
+ "flags": [
+  "--max-running",
+  "8",
+  "--max-context",
+  "1048576",
+  "--kv",
+  "fp8",
+  "--ram-reserve-mib",
+  "8192",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "18098"
+ ],
+ "scen": "probe4x4x1,probe4x4x1,probe4x1x32,probe4x4x32",
+ "gen": 128,
+ "rows": [
+  {
+   "scenario": "probe4x4x1",
+   "n": 4,
+   "wall": 84.98,
+   "agg_tps": 0.05,
+   "prompt_tokens": 128346,
+   "cached_tokens": 0,
+   "ttft_ms": [
+    21367.9,
+    21943.7,
+    20474.0,
+    20858.0
+   ],
+   "decode_median": 15.9,
+   "decode_min": 0.3,
+   "decode_sum": 33.0,
+   "reqs": [
+    {
+     "wall": 67.24,
+     "prompt_n": 32498,
+     "cache_n": 0,
+     "ttft_ms": 21367.9,
+     "prefill_tps": 1520.9,
+     "gen_n": 1,
+     "decode_tps": 0.4,
+     "finish": "length"
+    },
+    {
+     "wall": 22.068,
+     "prompt_n": 32320,
+     "cache_n": 0,
+     "ttft_ms": 21943.7,
+     "prefill_tps": 1472.9,
+     "gen_n": 1,
+     "decode_tps": 15.9,
+     "finish": "length"
+    },
+    {
+     "wall": 84.98,
+     "prompt_n": 31841,
+     "cache_n": 0,
+     "ttft_ms": 20474.0,
+     "prefill_tps": 1555.2,
+     "gen_n": 1,
+     "decode_tps": 16.4,
+     "finish": "length"
+    },
+    {
+     "wall": 46.103,
+     "prompt_n": 31687,
+     "cache_n": 0,
+     "ttft_ms": 20858.0,
+     "prefill_tps": 1519.2,
+     "gen_n": 1,
+     "decode_tps": 0.3,
+     "finish": "length"
+    }
+   ],
+   "errors": [],
+   "rps": 0.04706863584486512,
+   "conversation": {}
+  },
+  {
+   "scenario": "probe4x4x1",
+   "n": 4,
+   "wall": 81.57,
+   "agg_tps": 0.05,
+   "prompt_tokens": 128346,
+   "cached_tokens": 0,
+   "ttft_ms": [
+    20801.4,
+    20238.8,
+    19980.4,
+    20295.7
+   ],
+   "decode_median": 0.4,
+   "decode_min": 0.3,
+   "decode_sum": 21.0,
+   "reqs": [
+    {
+     "wall": 23.685,
+     "prompt_n": 32498,
+     "cache_n": 0,
+     "ttft_ms": 20801.4,
+     "prefill_tps": 1562.3,
+     "gen_n": 1,
+     "decode_tps": 0.4,
+     "finish": "length"
+    },
+    {
+     "wall": 43.957,
+     "prompt_n": 32320,
+     "cache_n": 0,
+     "ttft_ms": 20238.8,
+     "prefill_tps": 1596.9,
+     "gen_n": 1,
+     "decode_tps": 0.4,
+     "finish": "length"
+    },
+    {
+     "wall": 64.087,
+     "prompt_n": 31841,
+     "cache_n": 0,
+     "ttft_ms": 19980.4,
+     "prefill_tps": 1593.6,
+     "gen_n": 1,
+     "decode_tps": 0.3,
+     "finish": "length"
+    },
+    {
+     "wall": 81.568,
+     "prompt_n": 31687,
+     "cache_n": 0,
+     "ttft_ms": 20295.7,
+     "prefill_tps": 1561.3,
+     "gen_n": 1,
+     "decode_tps": 19.9,
+     "finish": "length"
+    }
+   ],
+   "errors": [],
+   "rps": 0.049037679249557535,
+   "conversation": {}
+  },
+  {
+   "scenario": "probe4x1x32",
+   "n": 0,
+   "wall": 6.32,
+   "agg_tps": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "ttft_ms": [],
+   "decode_median": 0,
+   "decode_min": 0,
+   "decode_sum": 0,
+   "reqs": [],
+   "errors": [
+    {
+     "error": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+     "detail": "",
+     "wall": 0.25237750000087544
+    },
+    {
+     "error": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+     "detail": "",
+     "wall": 2.0292603000016243
+    },
+    {
+     "error": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+     "detail": "",
+     "wall": 2.0183231000009982
+    },
+    {
+     "error": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+     "detail": "",
+     "wall": 2.0149070999977994
+    }
+   ],
+   "rps": 0.0
+  }
+ ],
+ "boot_seconds": 54.8,
+ "startup": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] auto     ram-experts=105.4GB pool=15",
+  "[server] warning: 3120 experts on SSD (25.0 GiB) \u00b7 free 25.0 GiB RAM, or --gpu 0,1 --gpu-mode peer",
+  "[server] placed   cuda0 8.8GiB 1.8s",
+  "[server] placed   ram 98.1GiB 19.0s",
+  "[server] warning: RAM expert tier: 3 of 40 layers not pinned, locked: none (kept pageable)",
+  "[server] kv       0.0/1.0GiB cuda0 elastic ceiling=1048576",
+  "[server] slots    slots 8 \u00d7 up to 1048576 ctx, others queue"
+ ],
+ "status": {
+  "service": "basalt",
+  "model": "DeepSeek-V4.1-Flash-1017 UD-IQ1_M",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.7.2",
+  "started": 1797239278,
+  "uptime_s": 54,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": null
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": false,
+   "available": false,
+   "error": null
+  },
+  "activity": {
+   "requests": 0,
+   "in_flight": 0,
+   "last_request_at": 1797239278
+  },
+  "last_timings": null,
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797239332,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 14151.0,
+    "total_mib": 16303.0,
+    "util_pct": 0,
+    "temp_c": 25,
+    "power_w": 27.042
+   },
+   "ram": {
+    "used_gib": 111.6,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "DeepSeek-V4.1-Flash-1017 UD-IQ1_M",
+    "object": "model",
+    "created": 1797239278,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    }
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "done_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] s1 done  pp=18/0c 1.0s  tg=128 28.9t/s acc=70% dl=2.0  ttft=1.0s  end=length  hit=29.2%  pcie=0.0%  ssd=0.0%",
+  "[server] s2 done  pp=18/0c 0.6s  tg=128 36.9t/s acc=76% dl=1.9  ttft=0.6s  end=length  hit=42.1%  pcie=0.0%",
+  "[server] s3 done  pp=18/0c 0.7s  tg=128 36.3t/s acc=74% dl=1.9  ttft=0.7s  end=length  hit=41.2%  pcie=0.0%",
+  "[server] s4 done  pp=32320/0c 21.9s 1473t/s  tg=1 15.9t/s  ttft=22.1s  end=length  hit=0.0%  pcie=0.0%",
+  "[server] s5 done  pp=31687/0c 20.9s 1519t/s  tg=1 0.3t/s  ttft=46.1s  end=length  hit=0.0%  pcie=0.0%",
+  "[server] s6 done  pp=32498/0c 21.4s 1521t/s  tg=1 0.4t/s  ttft=67.2s  end=length  hit=0.0%  pcie=0.0%",
+  "[server] s7 done  pp=31841/0c 20.5s 1555t/s  tg=1 16.4t/s  ttft=85.0s  end=length  hit=0.0%  pcie=0.0%",
+  "[server] s8 done  pp=32498/0c 20.8s 1562t/s  tg=1 0.4t/s  ttft=23.7s  end=length  hit=0.0%  pcie=0.0%",
+  "[server] s4 done  pp=32320/0c 20.2s 1597t/s  tg=1 0.4t/s  ttft=44.0s  end=length  hit=0.0%  pcie=0.0%",
+  "[server] s7 done  pp=31841/0c 20.0s 1594t/s  tg=1 0.3t/s  ttft=64.1s  end=length  hit=0.0%  pcie=0.0%",
+  "[server] s5 done  pp=31687/0c 20.3s 1561t/s  tg=1 19.9t/s  ttft=81.6s  end=length  hit=0.0%  pcie=0.0%"
+ ]
+}

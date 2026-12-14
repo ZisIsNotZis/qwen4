@@ -17,7 +17,8 @@ AGENTS.md          任务书 + 本机操作规矩 + 环境事实     ← 根，�
 │
 ├─ basalt/         Basalt 赛道
 │   ├─ README.md      怎么跑（脚本、命令、目录）
-│   └─ FINDINGS.md    唯一的性能事实来源：配置、实测、被推翻的假设、限制
+│   ├─ FINDINGS.md    唯一的性能事实来源：配置、实测、被推翻的假设、限制
+│   └─ RUNS.md        Win11 台的 run 索引：每行只记"问什么/结果"，flags 在 JSON
 ├─ ninfer-all/     NInfer 赛道
 │   ├─ README.md      怎么跑
 │   └─ REPORT.md      唯一的性能事实来源

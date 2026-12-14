@@ -1,0 +1,153 @@
+{
+ "label": "ds_fp8_s32",
+ "pack": "D:\\DeepSeek-V4.1-Flash-1017-UD-IQ1_M.basalt",
+ "pack_bytes": 259973824987,
+ "flags": [
+  "--max-running",
+  "32",
+  "--max-context",
+  "1048576",
+  "--kv",
+  "fp8",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8082"
+ ],
+ "scen": "short1,short8,p1,p8,hot8",
+ "gen": 128,
+ "rows": [],
+ "boot_seconds": 67.0,
+ "startup": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] auto     ram-experts=111.2GB pool=15",
+  "[server] warning: 2440 experts on SSD (19.6 GiB) \u00b7 free 19.6 GiB RAM, or --gpu 0,1 --gpu-mode peer",
+  "[server] placed   cuda0 8.8GiB 1.8s",
+  "[server] placed   ram 103.6GiB 20.0s",
+  "[server] warning: RAM expert tier: 5 of 40 layers not pinned, locked: none (kept pageable)",
+  "[server] kv       0.0/1.0GiB cuda0 elastic ceiling=1048576",
+  "[server] slots    slots 32 \u00d7 up to 1048576 ctx, others queue"
+ ],
+ "status": {
+  "service": "basalt",
+  "model": "DeepSeek-V4.1-Flash-1017 UD-IQ1_M",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.7.2",
+  "started": 1797221931,
+  "uptime_s": 66,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": null
+  },
+  "concurrency": {
+   "serving": 32,
+   "requested": 32,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": false,
+   "available": false,
+   "error": null
+  },
+  "activity": {
+   "requests": 0,
+   "in_flight": 0,
+   "last_request_at": 1797221931
+  },
+  "last_timings": null,
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797221998,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 14173.0,
+    "total_mib": 16303.0,
+    "util_pct": 0,
+    "temp_c": 28,
+    "power_w": 30.106
+   },
+   "ram": {
+    "used_gib": 117.7,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "DeepSeek-V4.1-Flash-1017 UD-IQ1_M",
+    "object": "model",
+    "created": 1797221931,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    }
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "done_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] s1 done  pp=18/0c 2.4s  tg=128 29.8t/s acc=73% dl=2.0  ttft=2.5s  end=length  hit=29.3%  pcie=0.0%  ssd=0.0%",
+  "[server] s2 done  pp=18/0c 0.6s  tg=128 37.6t/s acc=82% dl=2.0  ttft=0.7s  end=length  hit=42.3%  pcie=0.0%",
+  "[server] s3 done  pp=18/0c 0.6s  tg=128 37.2t/s acc=72% dl=1.8  ttft=0.7s  end=length  hit=42.6%  pcie=0.0%",
+  "[server] s4 done  pp=501/0c 3.2s  tg=256 28.3t/s acc=79% dl=2.1  ttft=3.3s  end=length  hit=25.0%  pcie=0.0%",
+  "[server] s7 done  pp=515/0c 2.9s 179t/s  tg=50 1.8t/s acc=48% dl=2.1  ttft=23.6s  end=stop  hit=0.0%  pcie=0.0%",
+  "[server] s10 done  pp=486/0c 2.7s  tg=256 4.1t/s acc=65% dl=3.0  ttft=23.6s  end=length  hit=3.7%  pcie=0.0%",
+  "[server] s8 done  pp=531/0c 2.9s 185t/s  tg=256 3.7t/s acc=63% dl=2.9  ttft=23.6s  end=length  hit=3.6%  pcie=0.0%",
+  "[server] s9 done  pp=518/0c 2.8s 186t/s  tg=256 3.7t/s acc=56% dl=2.7  ttft=23.6s  end=length  hit=4.1%  pcie=0.0%",
+  "[server] s6 done  pp=524/0c 2.9s 182t/s  tg=256 3.3t/s acc=56% dl=2.7  ttft=23.6s  end=length  hit=4.1%  pcie=0.0%",
+  "[server] s11 done  pp=539/0c 2.8s 191t/s  tg=256 4.0t/s acc=54% dl=2.6  ttft=23.6s  end=length  hit=4.2%  pcie=0.0%",
+  "[server] s12 done  pp=533/0c 2.8s 188t/s  tg=256 4.2t/s acc=59% dl=2.6  ttft=23.6s  end=length  hit=4.1%  pcie=0.0%",
+  "[server] s5 done  pp=501/0c 3.3s  tg=256 3.1t/s acc=60% dl=2.6  ttft=23.6s  end=length  hit=4.2%  pcie=0.0%",
+  "[server] s13 done  pp=32483/0c  tg=0  end=error"
+ ]
+}

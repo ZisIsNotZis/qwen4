@@ -1,48 +1,6 @@
 # Basalt 实测
 
-### Win11 桌面 RTX 5080：32 槽与 1M
-
-桌面原生 Basalt `c696074aa1` 起初在 Windows 加载器报 `0xC0000135`。按 PE 导入表补入 NVIDIA cuBLAS 13 的两个 DLL，并在项目目录内安装 Python 和锁定依赖后，引擎和 HTTP 服务均可启动。模型工件为桌面 `qwen4_35b_a3b`，引擎识别为 NVFP4。
-
-| 启动形态 | 最后一次 `elastic_kv_ceiling` | 结果 |
-|---|---:|---|
-| 8 槽、64K、int8 | 524288 | [启动 JSON](results/win11_s8_ctx65536_int8.json) |
-| 32 槽、1M、int8 | 905728 | [启动 JSON](results/win11_s32_ctx1048576_int8.json) |
-| 32 槽、1M、q4_0 | 1505536 | [启动 JSON](results/win11_s32_ctx1048576_q4_0.json) |
-
-三组都到达 `READY`。32 槽 int8 虽宣告单请求上限 1M，但共享池小于一条满长请求，也小于 32 条独立 32K 历史的总需求。q4_0 的启动容量可覆盖其中任一形态，运行中随其他显存分配变化。增长的 KV 会借用 GPU 专家缓存，容量天花板由此高于能维持高吞吐的容量。使用 [win11-capacity.ps1](experiments/win11-capacity.ps1) 复现，三个配置的参数见各 JSON。
-
-32 槽、1M、q4_0 使用相同实例依次发 1 / 8 / 32 条独立的约 32K 历史，各做冷读与续聊两轮。结果来自 [HTTP JSON](results/win11_agent_s32_ctx1048576_q4_0.json) 的 `scenarios[].wall`、`.agg_tps`、`.reqs[].timings`、`.console_done`。已有启动读盘和三条短请求预热，此轮未另行顺读整个工件。各场景首轮 `cache_n=0`。
-
-| 同时到达请求 | 冷轮墙钟 | 续聊墙钟 | 续聊聚合 tok/s | 续聊每流 decode 中位数 tok/s |
-|---:|---:|---:|---:|---:|
-| 1 | 2.95 s | 0.44 s | 287.78 | 329.5 |
-| 8 | 21.68 s | 3.47 s | 294.95 | 63.7 |
-| 32 | 87.97 s | 17.48 s | 234.33 | 8.25 |
-
-32 路冷读的服务端 TTFT 范围为 2.8–87.5 s。续聊 32 条全有长前缀命中，专家命中率为 47.6%，8 路续聊的中位数为 92.4%。两组用了相同的 32 槽启动形态，差异发生在实际活跃负载和历史驻留上。32 路可作为请求到达与会话保留容量，常态活跃并发应低于该值。复现用 `runtime\python.exe win11-agent.py prompts.json --slots 32 --context 1048576 --kv q4_0`。
-
-同配置独立启动、顺读工件后，请求 1048400 个冷前缀 token，生成 16 token，墙钟 104.52 s。KV 扩张向专家缓存借出 7104 MiB，GPU 专家槽由 6515 降到 2276。见 [近 1M JSON](results/win11_agent_s32_ctx1048576_q4_0_long.json) 的 `scenarios[0].usage`、`.wall`、`.console_done` 和 `.console_kv_growth`。复现给上述命令追加 `--long-only --warm-pack`。接近 1M 的单请求已跑通，与多路并发混跑的尾延迟尚未实测。
-
-日用形态独立启动后顺读工件，各测同一套 1 路、8 路两轮输入。8 槽 int8 / 64K 的 8 路冷读、续聊墙钟分别为 17.25 s、2.52 s。8 槽 q4_0 / 1M 报 1530880 格，8 路同场景为 21.96 s、2.32 s。两种配置分别用于优先冷读和保留 1M 上限，续聊差值仅单次观测。复现给脚本传 `--slots 8 --counts 1 8 --warm-pack`，另按 [int8 JSON](results/win11_agent_s8_ctx65536_int8.json) 或 [q4_0 JSON](results/win11_agent_s8_ctx1048576_q4_0.json) 的 `flags` 选择上下文与 KV 格式。
-
-### v0.7.2 更新回归
-
-测试二进制由 `36ce9ad` 构建；工作树 `3a05eb2` 只多两份社区结果。`results/refresh072_typical.json`：独立启动后 `conv8` 热轮 8.98 s / 113.99 tok/s，命中 192916，重读 64619 token；`refresh072_dflash2.json` 按 `c1_short,conv8,conv8_64k` 顺序热 32K 也有缺失，但热 64K 命中 513292、整批 219.99 tok/s（单次、同实例后测，不作跨版胜负）。将 checkpoint 池单独提高到 1536 MiB（`refresh072_cp1536.json`），32K 热轮反而只命中 96455，17.12 s；**不改默认 1024，不推断池越大越差**。两种预算均有重读，不能拿热轮墙钟落差当纯 decode 回退。复现用本页扩展复核命令、`--drafter dflash2` 和 `--scen conv8`；池大小以 JSON 的 flags 为准。DMTP 在现有 pack 启动报 `has no dmtp section`，未测其性能。
-
-`results/vision_agent8_v072.json` 同下述视觉脚本，三轮为 37.38 / 2.15 / 4.55 s，旧前缀最低命中量不变；两版媒体计时没有一致改善，不能归因于 embedding 复用补丁。
-
-### Vision：dynamic
-
-**典型长会话**：同启动方式，用 `vision_probe.py 18084 8 results/vision_agent8.json --agent`。八条约 32K 历史，各带一图建会话、仅续文字、追加新图，整批墙钟分别 44.13 / 2.56 / 4.64 s（444 / 399 / 367 输出 token）；两轮续聊仍保留约 32.6K/流的旧前缀，见 JSON 的 `usage.prompt_tokens_details`。一次观测，不用于判定纯 decode 排名。
-
-`PORT=18084 EXTRA='--vision dynamic' ./start.sh` 配合 `../tools/vision_probe.py`。`results/vision8_clean.json`：8 张不同 768×768 图首批 30.90 s / 367 输出 token，原样重放 2.45 s / 352。`logs/vision8_clean.log` 中重放既有零前缀命中也有约 600 token 命中；重放 media 计时显著短，不能把整批差异都归给 Vision 编码。早先的 `vision8_dynamic` 是内存竞争下 SSD 专家路径超时，不作为性能对照。
-
-### 扩展复核：8 路长历史与配置上限
-
-`results/edge64_b_{default,paired}.json` 的 `conv8_64k` 用八条不同历史和真实两轮 messages。首轮冷读墙钟 47.19 / 49.41 s；第二轮均命中 513292 token，只读入 319 token，整批墙钟生成吞吐 118.06 / 122.79 tok/s。各运行 64K 第二轮均完整生成 1024 token。`paired` 随后测 `conv8`，尽管第一轮 `cached_tokens=0`，其第二轮只有 100.07 tok/s；独立启动的 `edge_ctx65536_b.json` 同场景为 274.91 tok/s（实际生成量见 `rows[].reqs[].gen_n`，可提前 EOS）。不能把两者之差归因于长度，场景先后不是等价状态。
-
-同 flags 仅将 `--max-context` 改成 131072、保留 8 槽：`results/edge_ctx131072_b.json` 无有效场景，`logs/edge_ctx131072_b.log` 在首请求加载时 `copy to device 0: out of memory`。不是可用的宽上限配置，也不能据此断定原因是 KV 或排除其他放置方案。单槽长上下文已测见下文。复现：`./bench.py --label LABEL --flags '--kv int8 --max-context CTX --max-running 8 --prefill 8192 --checkpoint-pool-mib 1024 --ram-reserve-mib 4096 --vram-reserve-mib 400' --scen SCEN`，`SCEN` 分别为 `conv8_64k`、`conv8_64k,conv8`、`conv8`、`conv8,c1_128k`；按 JSON 对应的 CTX，每组独立启动，外层限时。
+## A. 本机（WSL2 / 26 GB RAM / 5080 Laptop）：Qwen4-35B-A3B
 
 > **本文回答**：Basalt 在本机跑多快、哪套配置、哪些形态起不来、为什么、什么被推翻了。
 > **本文不回答**：资源方程与系数（`../MODEL.md` §1）、质量（`../QUALITY.md` §3）、选型（`../SELECT.md`）。
@@ -241,7 +199,8 @@ bin/basalt-bench --model <pack> -t conv,struct,prose -p 16384,65536 -r 2 -- \
   （每次停泊要拷快照），两轮总墙钟 113.5 s 对 113.4 s——**净零**。
 - 停泊的真实上限是主机 RAM 的地板线：`parking refused ... host free 2921 MiB < required 3049 MiB
   (need 489 MiB + floor 2560 MiB)`。本机只装得下约 5 条 32K 会话的快照。
-- 结论：**保持默认关闭**。收益与代价抵消，而它引入两个参数和一条 RAM 压力路径。
+- 结论：**在这台 26 GB 的机器上保持默认关闭**：收益与代价抵消，而它引入两个参数和一条 RAM 压力路径。
+  换机器时这条会变：125 GB 那台的单价见 B.2 的“会话保留”表（机制相同，快照上限不同）。
 
 ## 5. 容量：边界在哪里（每条都是单变量）
 
@@ -429,10 +388,188 @@ suggested: --pool-workers 16；--adapt-swaps 160 (+3%)
    实测成功）；auto chunk 失败是因为暂存缓冲按 chunk 线性放大，撞的是内存总量与显存。
 3. **没有跨槽前缀共享**（§4.1）；停泊（§4.2）是唯一跨槽保留机制，且是净零。
 4. `--ple-io ram`（把 11 GiB 表锁进 RAM）在 26 GB 里装不下，未测；WSL 把 NVMe 报成 rotational 是误报。
-5. `--kv` 的其他值（`q4_0`、`k8v5`、`fp16`）未测；`k8v5` 需要 `kv-resident` 之外的路径，收益方向同 §5.3。
+5. **本机** `--kv` 的 `q4_0`、`k8v5`、`fp16` 未测（q4_0 在 Win11 上测过，见 B.2）；`k8v5` 需要 `kv-resident` 之外的路径，收益方向同 §5.3。
 6. `--spec` 已扫 4/8/12/16（§3.1）；`--suffix-draft` 宽度与 `--relaxed-drafting` 未测。
-7. `--expert-profile-save`（跨重启学习放置）、`--vram-elastic`、`--conversation-cache-disk-mib` 未测。
+7. **本机** `--expert-profile-save`、`--vram-elastic`、`--conversation-cache-disk-mib` 未测（磁盘层在 Win11 上测过，见 B.2）。
 8. 单次运行；同配置 `c1_short` 见过 227–236 tok/s（跨 run 10–15 %），`c8_64k_x` 见过 45.5–46.9 s。
 9. **>128K 与 >16 槽未测**：引擎给出 `--max-context` 到 1,048,576、`--max-running` 到 64，本机只验证了
    1×128K、8×64K、16×32K。8×131072 的一次失败见 §5.8（环节未定位）。
 10. `--mtp-window`（默认 32768）与 `--drafter mtp` 在 >32K 上下文上的取舍未测；DFlash2 不受它影响。
+
+---
+
+### WSL2 回归补充
+
+**0.7.2 回归**（36ce9ad 构建）：`refresh072_typical` conv8 热轮 8.98 s / 113.99 tok/s（命中 192,916，
+重读 64,619）；`refresh072_cp1536` 池抬到 1536 MiB 后反而只命中 96,455、17.12 s——**不据此推断池越大越差**，
+默认仍 1024；`refresh072_dflash2` 热 64K 命中 513,292、整批 219.99 tok/s（同实例后测，不作跨版胜负）。
+
+**Vision**：`vision_agent8` 三轮 44.13 / 2.56 / 4.64 s；`vision_agent8_v072` 37.38 / 2.15 / 4.55 s；
+`vision8_clean` 首批 30.90 s、原样重放 2.45 s（重放另有约 600 token 前缀命中，不能把差异全归给 Vision 编码）。
+
+**扩展复核**：`edge64_b_default` / `_paired` 的 `conv8_64k` 冷读 47.19 / 49.41 s，第二轮均命中 513,292、
+只读入 319 token、118.06 / 122.79 tok/s；`paired` 随后测 `conv8` 只有 100.07 tok/s（同实例先后，非等价状态），
+独立启动的 `edge_ctx65536_b` 同场景 274.91 tok/s。`edge_ctx131072_b`（8 槽 / 131072）首请求 `copy to device 0: out of memory`。
+
+## B. Win11 桌面（125 GB RAM / 桌面 5080 16 GB / `D:\basalt`）
+
+本节是这台机器上 Basalt 的唯一事实来源（三个模型：Qwen4-35B-A3B、Qwen3.8-Flash-Next、
+DeepSeek-V4.1-Flash）。标签 → 数据在 `results/<label>.json`；本机专用脚本
+`experiments/win11-run.py`（新增场景使用远端 p2/hot-probe.py，旧 roll 使用 p2/run.py），容量探针 `experiments/win11-capacity.ps1`。
+
+### B.0 机器、工件、放置
+
+| 项 | 值 |
+|---|---|
+| 机器 | Win11 IoT LTSC，Ryzen 9 9950X3D（win11_audit_dec14.cpu），**125.3 GB RAM**，RTX 5080 桌面 16 GB / 360 W，D: 剩 419 GB |
+| 引擎 | **0.7.2**（`D:\basalt\bin\basalt.exe`；桌面原生构建，需 cuBLAS 13 两个 DLL） |
+| Qwen4-35B-A3B | `Qwen4-35B-A3B-NVFP4.basalt` 32.02 GiB；专家 VRAM 13.2 + RAM 6.4 GiB |
+| Qwen3.8-Flash-Next | `Qwen3.8-FN-UD-IQ1_S.basalt` 65.57 GiB；48 层（36 GDN / 12 QSA）、512 专家 top-10；maxContext **262144**；专家全驻留（RAM 22.5 + VRAM 13.1 GiB，盘上 0）；启动 24.7 s |
+| DeepSeek-V4.1-Flash | `DeepSeek-V4.1-Flash-1017-UD-IQ1_M.basalt` 242.12 GiB；40 层、384 专家 top-6+1、128 窗口、top-512 indexer、Engram；maxContext **1048576**；装不进内存（盘上专家 19.6–53.6 GiB，取决于 `--ram-reserve-mib`）；启动 45–67 s |
+
+### B.1 Qwen4-35B-A3B（既有，唯一一份）
+
+**启动容量**（`win11-capacity.ps1`）：
+
+| 形态 | `elastic_kv_ceiling` | label |
+|---|---:|---|
+| 8 槽 / 64K / int8 | 524288 | `win11_s8_ctx65536_int8` |
+| 32 槽 / 1M / int8 | 905728 | `win11_s32_ctx1048576_int8` |
+| 32 槽 / 1M / q4_0 | 1505536 | `win11_s32_ctx1048576_q4_0` |
+
+**32 槽 / 1M / q4_0，1 / 8 / 32 条独立的约 32K 历史，各两轮**（`win11_agent_s32_ctx1048576_q4_0`）：
+
+| 同时到达 | 冷轮墙钟 | 续聊墙钟 | 续聊聚合 | 续聊每流 decode 中位 |
+|---:|---:|---:|---:|---:|
+| 1 | 2.95 s | 0.44 s | 287.78 | 329.5 |
+| 8 | 21.68 s | 3.47 s | 294.95 | 63.7 |
+| 32 | 87.97 s | 17.48 s | 234.33 | 8.25 |
+
+32 路冷读 TTFT 2.8–87.5 s；32 路续聊专家命中 47.6 %，8 路 92.4 %。
+近 1M 单条（`…_long`）：1,048,400 冷 token + 16 生成 = 104.52 s，KV 扩张借出 7104 MiB，专家槽 6515 → 2276。
+
+**日用两形态**（各 1、8 路两轮）：8 槽 64K int8 冷读/续聊 17.25 / 2.52 s（`win11_agent_s8_ctx65536_int8`）；
+8 槽 1M q4_0 报 1,530,880 格，同场景 21.96 / 2.32 s（`win11_agent_s8_ctx1048576_q4_0`）。
+该实例 c1 / c8 的 turn2.agg_tps 约 255 / 441。32 槽实例 c32 续聊复用 1,028,883 token，只新增 896；
+不能用 int8 的容量解释 q4_0 的降速。专家命中下降与吞吐下降同时发生，未隔离因果。
+
+**缓存压力**（分别 512 / 448 / 512 条，平均约 3377 token，再 recall 64 条，见 win11_audit_dec14.pressure；不可推断 32K；`win11_cache_pressure_*`，`--kv q4_0`、8 槽）：
+
+| RAM 缓存 | 灌满墙钟 | recall 墙钟 | recall 命中 中位 / 均值 |
+|---:|---:|---:|---:|
+| 64 GiB | 227.3 s | 12.4 s | 99.3 % / 71.4 % |
+| 70 GiB | 200.0 s | 9.0 s | 99.3 % / 88.4 % |
+| 96 GiB | 231.7 s | 11.7 s | 99.3 % / 74.5 % |
+
+`win11_cache_pressure_64g_branches`（320 条含分支）只跑到 canary，recall 未执行。
+
+**历史异常**（win11_audit_dec14，experiments/win11-audit.ps1）：12 月 10 日有三次原生 C++ 异常，其中两次发生于 prompt 读取。现场仍有 22–36 GiB 左右空闲 RAM。整份日志 12642 条 done 中 10 条 end=error，不能换算成 HTTP 500 率。桌面 serve/handler.py 将 EngineError 映射为 500，具体崩溃原因未定位。
+
+**待处理 prompt 丢失**（hot_q4_100.rows[1].errors）。100 条各约 32K，第一轮按 8 路补位全部成功；同时追加单 token 请求时 98 条成功，2 条 HTTP 500，均为 `the held prompt is gone`。conversation.evictions、refused 均为零。
+v0.7.2 的 src/program/serve/state.hpp 中 prompts_cap() = 64 + 4 × 槽数；prompt_handles.cpp 的 hold_prompt 在满时删除最旧句柄。
+serve/engine/process.py 的 generate_batched 在等待执行前就创建句柄，原 8 槽最多保有 96 个。此处与 KV、RAM 会话淘汰以及 12 月 10 日的进程崩溃是不同故障。
+[桌面修复](README.md#桌面并发修复与复现) 为每个引擎增加一个最多 64 份的 semaphore，等到有位置才发 PROMPT，直至清理 PFREE 才释放。超额请求等待，不限制会话总数。无新增常驻进程或配置开关。
+
+**修复后**（hot_q4_guard.rows，客户端 reqs[].wall 的 p95 取第 95 个顺序统计量）。
+100 条独立会话冷轮 3204469 新 token、226.72 s。保持 session_id 并追加真实回复，每次生成 1 token。
+
+| 客户端在途上限 | 成功 | 整批墙钟 s | 客户端 p95 s | 复用 token | 新读 token |
+|---:|---:|---:|---:|---:|---:|
+|100|100|11.44|11.417|3204469|2000|
+|8|100|9.54|0.919|3206469|2000|
+|100|100|6.87|6.864|3208469|2004|
+
+三轮均未发生会话淘汰或拒绝。P95 只计提交后时间，8 路补位未计尚未提交的等待。轮序影响明显，不能据此判定哪个宽度吞吐更高。
+随后 hot_q4_mix 的 mixed16x16x512 两轮共 32 个热请求全部成功，交替 1 和最多 512 token。单 token 客户端最慢 4.881 s，长生成实际 161–512 token。此次没有复现原生进程崩溃，不能证明长期消失。
+
+### B.2 Qwen3.8-Flash-Next
+
+口径同 `AGENTS.md`：`agg = Σgenerated/wall`（含 prefill 与排队）、每流取 `timings.predicted_per_second`、
+TTFT 取 `timings.prompt_ms`；命中率 = `cached/(cached+new)`。冷 prefill 只采信**独立启动的第一波**
+（早期"同一实例内递增 N"的 p8=30.75 s / p16=80.17 s 是前序小 N 预热后的读数，已废弃）。
+
+**冷轮：输入 token / 整轮墙钟，含生成，非纯 prefill**（32K 提示，每个并发数各自独立启动，取第一波）：
+
+| 并发 | int8 墙钟 | int8 聚合 / TTFT | q4_0 墙钟 | q4_0 聚合 |
+|---:|---:|---:|---:|---:|
+| 1 | 6.26 s | 5.11K tok/s / 5.44 s | — | — |
+| 8 | 51.29 s | 4.99K / 5.41–6.2 s | 55.96 s | 4.58K |
+| 16 | 104.13 s | 4.92K / 5.44 s | 112.29 s | 4.56K |
+| 32 | 206.53 s | 4.96K / 5.42–6.1 s | 226.03 s | 4.53K |
+
+**decode**：单流 32K 176.6–183.9 tok/s（`d_fn_smoke`）；8 路全命中合计 127–150（`d_fn_int8_s8` conv8 第二轮
+7.81 s / 131.2；`d_fn_int8_s32_hot` 7.03 s / 145.7；`d_fn_q40_s8` 6.84 s / 149.6）。短提示单流 179.6、8 路合计 152–207。
+
+**KV 容量**：`ceiling = min(显存允许量, 槽数 × max-context)`。
+
+| 配置 | ceiling 格 | 换算 | label |
+|---|---:|---:|---|
+| int8 / 8、16、32 槽 / ctx 262144 | 609,536 · 612,864 · 602,624 | ≈0.63 GB | `d_fn_int8_s8`、`_s16`、`_s32_hot` |
+| q4_0 / 8、16、32 槽 | 1,040,896 · 1,031,168 · 1,029,632 | ≈0.60 GB | `d_fn_q40_s8`、`_s16`、`_s32` |
+| fp16 / 8 槽 | 324,864 | ≈1.04 GB | `p_fp16_s8` |
+| int8 / 8 槽 / **ctx 32768** | **262,144 = 8 × 32,768** | 逻辑上限卡住 | `d_fn_seq16_ctx32k` |
+| int8 / 8 槽 / `--vram-reserve-mib 400` | 636,160（对默认 +4 %） | — | `p_int8_s8_r400` |
+
+固定 8 条 conv8_t2，int8 开 8 / 16 / 32 槽时墙钟聚合 131.16 / 125.88 / 126.66 tok/s（d_fn_int8_s8、d_fn_int8_s16、d_fn_int8_s32_hot）。前序请求不同，未分辨明显槽数损失。q4_0 开 8 / 16 槽对应 149.61 / 141.01，冷轮较慢。未据此判断质量等价。
+
+**会话保留的三层与"停泊管道"**（32 条互不相同的 32K，8 槽，每档独立启动，各两遍）：
+
+| 在手数 | 停泊预算 | 第二遍墙钟 | 命中 | `parked` / `evictions` | label |
+|---:|---:|---:|---:|---|---|
+| 串行（1） | 8 GiB + 磁盘 16 GiB | 46.8 s | 100 % | — | `d_fn_seq32_disk` |
+| 2 | 0 + 磁盘 12 GiB | 127.8 s | 50.0 % | 8 / 39 | `d_fn_roll32w2` |
+| 8 | 0 + 磁盘 12 GiB | 116.64 s | 56.2 % | 8 / 36 | `d_fn_roll32w8` |
+| 16 | 0 + 磁盘 12 GiB | 92.3 s | 68.7 % | 8 / 35 | `d_fn_roll32w16` |
+| 16 | 8 GiB + 磁盘 12 GiB | 98.7 s | 68.7 % | 12 / 46 | `d_fn_roll32w16_cbm8g` |
+| 16 | **32 GiB** + 磁盘 12 GiB | **37.7 s** | **100 %** | 27 / **0** | `d_fn_roll32w16_park32g` |
+| 16 | 0 + 磁盘 12 GiB（**100 条**会话） | 650.6 s | **0 %** | 8 / 187 | `d_fn_roll100w16` |
+| 16 | **60 GiB** + 磁盘 12 GiB（**100 条**） | **126.5 s** | **100 %** | 90 / 8 | `d_fn_roll100w16_park60g` |
+
+旧 roll 是按组等待的相同提示重放（远端 p2/run.py），非持续补位的多轮对话。表中 100% 为四舍五入。
+100 会话两配置首轮均有命中，同时改变 RAM、缓存槽数和空闲下限。成功组合有复用价值，不能推出最低预算、单次恢复均值或磁盘失效机制。
+d_fn_seq16_diskonly 在 RAM 预算为零时第二轮仍接近全命中。桌面 docs/running.md 说明磁盘有独立写入队列，Flash-Next 还支持分块读写。
+
+**追加对话与短决策**（hot_fn16.rows，16 槽 int8，16 条约 32K，持续补位）。
+单 token 冷轮 89.58 s，追加后 5.38 s，复用 512535 token，新增 352。
+后续将上限放宽到 64，但全部自然停止于 2 token。客户端宽度 8 → 16 → 8，整轮分别 4.42 / 8.22 / 3.27 s，
+每轮都保留长前缀。短请求不宜盲目增加实际在途数，未测出长输出的最优并发。没有比较两个最大槽数。
+
+### B.3 DeepSeek-V4.1-Flash
+
+- `d_ds_fp8_s32` 的 32 槽默认计划首个长请求失败，桌面 p2/results/ds_fp8_s32/server.log 有 RAM low。
+  `d_ds_fp8_s8_r8g` 同时减少槽数并显式留出 8192 MiB 后可用。两项变化无法分离因果。
+  后者的 p1 墙钟 34.84 s，hot1 原样重复 4.41 s、复用 32482 token。short8 墙钟聚合 20.67 tok/s。
+- `hot_ds8`，使用相同启动参数，启动时仍有 25 GiB 专家在 SSD，放置依可用 RAM 浮动。
+  前两行 probe4x4x1，四个独立约 32K，固定 session_id，每次只生成一个 token。
+  修改最后一段用户消息中的编号后，第二轮与首轮一样 cache_n 全零，墙钟 81.57 / 84.98 s（第二轮 / 首轮）。
+  不能以原样重放估计前缀被修改的成本。后续场景由操作者主动中止，连接错误不计入故障。
+  未证明 8 路饱和，也未验证 100 个会话可热恢复。
+
+### B.4 由本节导出的配置
+
+Qwen4 采用 [桌面计划任务](README.md#win11-桌面) 的 8 槽 q4_0、1M context、70 GiB 会话缓存上限、20 GiB 可用内存下限。
+保留 1M 单条能力是选择 q4_0 的理由。int8 的 32 槽启动容量低于单条满长，未做两种格式同配置 100 会话对照。
+客户端可提交更多会话，无需为排队或等工具的每条会话保留执行槽。
+
+```powershell
+# Qwen3.8-Flash-Next：100 个热会话的候选，8 个执行槽
+bin\basalt.exe serve D:\Qwen3.8-FN-UD-IQ1_S.basalt --python runtime\python.exe `
+  --max-running 8 --max-context 262144 --kv int8 --prefill 8192 --checkpoint-pool-mib 1024 `
+  --conversation-cache-mib 61440 --conversation-cache-slots 128 `
+  --conversation-cache-disk-mib 12288 --conversation-cache-min-free-mib 8192
+
+# DeepSeek-V4.1-Flash：8 槽，长上下文容量未验证
+bin\basalt.exe serve D:\DeepSeek-V4.1-Flash-1017-UD-IQ1_M.basalt --python runtime\python.exe `
+  --max-running 8 --max-context 1048576 --kv fp8 --checkpoint-pool-mib 1024 --ram-reserve-mib 8192
+```
+
+Qwen3.8 保留已验证过大规模轮转的组合。DeepSeek 的 fp8 和 RAM 余量沿用已成功的起点，单条 1M 是配置上限。不要向 DeepSeek 传 --prefill。
+预算是上限，给不同工件留出的会话空间需扣除实际专家占用，不能把 Flash-Next 预算直接套到 DeepSeek。
+
+### B.5 作废与未决
+
+**作废**（不再引用）：`d_fn_int8_s32`（跑挂无 rows）、`d_fn_seq16_ramonly_probe`（端口冲突连错实例）、
+`d_fn_wide32_int8_gap`（gap 未接在第二波之后）、`p_int8_s1` 与 `p_int8_s8_r2000` 与 `ds_ctx256k_s32`（未到 READY）、
+早期"递增 N"的 p8/p16 冷读数、DeepSeek 的 `--prefill` 尝试（参数不被接受）。
+
+另作废 `d_fn_roll100w8_park60g`（rows 为空），不能推断客户端 8 路和 16 路的差距。

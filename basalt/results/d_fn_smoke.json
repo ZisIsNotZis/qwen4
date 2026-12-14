@@ -1,0 +1,361 @@
+{
+ "label": "fn_smoke",
+ "pack": "D:\\Qwen3.8-FN-UD-IQ1_S.basalt",
+ "pack_bytes": 70405386113,
+ "flags": [
+  "--max-running",
+  "32",
+  "--max-context",
+  "262144",
+  "--kv",
+  "int8",
+  "--prefill",
+  "8192",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8082"
+ ],
+ "scen": "short1,short8,p1,p2",
+ "gen": 128,
+ "rows": [
+  {
+   "scenario": "short1",
+   "n": 1,
+   "wall": 3.34,
+   "agg_tps": 76.67,
+   "prompt_tokens": 524,
+   "cached_tokens": 0,
+   "ttft_ms": [
+    1869.9
+   ],
+   "decode_median": 179.6,
+   "decode_min": 179.6,
+   "decode_sum": 179.6,
+   "reqs": [
+    {
+     "text": "Based on the provided code snippet, here are three concrete bugs identified through static analysis and logical reasoning. Note that the code is truncated, but the visible logic contains sufficient information to identify critical flaws.\n\n### Bug 1: Incorrect Handling of `moe_cache` in `llama_verify_hadamard_graph`\n\n**Location:** `llama_verify_hadamard_graph` function, specifically the loop constructing `forward`.\n\n**Code Snippet:**\n```cpp\nllama_hadamard_rotations forward = rotations;\nfor (const auto & [w, t] : rotations) {\n    if (const ggml_tensor * cached = moe_cache ? moe_cache->get_experts(w) : nullptr) {\n        forward.emplace(cached, t);\n    }\n}\n```\n\n**Reasoning:**\nThe function `llama_verify_hadamard_graph` is designed to verify that **each folded weight** in the graph gets its Hadamard transform. The `rotations` map likely contains mappings from original weight tensors to their expected Hadamard transform tensors (or rotation matrices).\n\nThe bug lies in the assumption that `moe_cache->get_experts(w)` returns a tensor that should be mapped to the *",
+     "wall": 3.338,
+     "prompt_n": 524,
+     "cache_n": 0,
+     "ttft_ms": 1869.9,
+     "prefill_tps": 280.2,
+     "gen_n": 256,
+     "decode_tps": 179.6,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "scenario": "short8",
+   "n": 8,
+   "wall": 10.72,
+   "agg_tps": 151.33,
+   "prompt_tokens": 3672,
+   "cached_tokens": 517,
+   "ttft_ms": [
+    77.5,
+    491.2,
+    409.1,
+    396.2,
+    401.4,
+    407.2,
+    393.5,
+    417.9
+   ],
+   "decode_median": 29.0,
+   "decode_min": 10.8,
+   "decode_sum": 207.9,
+   "reqs": [
+    {
+     "text": "Based on the provided code snippet, here are three concrete bugs identified through static analysis and logical reasoning. Note that the code is truncated at the end, but the bugs are evident in the visible logic.\n\n### Bug 1: Incorrect Handling of `moe_cache` in `llama_verify_hadamard_graph`\n\n**Location:** `llama_verify_hadamard_graph` function, specifically the loop iterating over `rotations`.\n\n**Code:**\n```cpp\nllama_hadamard_rotations forward = rotations;\nfor (const auto & [w, t] : rotations) {\n    if (const ggml_tensor * cached = moe_cache ? moe_cache->get_experts(w) : nullptr) {\n        forward.emplace(cached, t);\n    }\n}\n```\n\n**Reasoning:**\nThe `llama_hadamard_rotations` type is likely a `std::map` or `std::unordered_map` where the key is the `ggml_tensor*` (the weight tensor) and the value is the transform type. The code attempts to add entries for cached expert weights to the `forward` map.\n\nHowever, `moe_cache->get_experts(w)` returns a pointer to",
+     "wall": 9.738,
+     "prompt_n": 7,
+     "cache_n": 517,
+     "ttft_ms": 77.5,
+     "prefill_tps": 90.3,
+     "gen_n": 256,
+     "decode_tps": 26.6,
+     "finish": "length"
+    },
+    {
+     "text": "To write a unit test that reproduces the failure described in the code snippet, we need to focus on the specific validation checks that return `-1`. The most likely candidates for a \"failure\" in a unit test context are:\n\n1.  **Empty tokens**: `batch_inp.tokens.empty()` is true.\n2.  **Embedding dimension mismatch**: `batch_inp.n_embd > 0 && batch_inp.n_embd != batch_inp.n_embd_inp`.\n3.  **Unsupported features**: `has_embd_row` or `has_state_row` is true, but the context doesn't support them.\n\nSince the prompt asks to reproduce \"the failure described above,\" and the first check is the most fundamental one (empty batch), I will write a test for that. However, I will also include tests for the other validation checks to be thorough.\n\n**Assumptions:**\n- We are using a C++ testing framework like **GoogleTest** (gtest).\n- We have access to the `llama_batch` structure (or a mock/simplified version of it).\n- We have access to the `llama_context` or a mock object that implements the function containing this logic (let's call it `llama_decode",
+     "wall": 10.717,
+     "prompt_n": 522,
+     "cache_n": 0,
+     "ttft_ms": 491.2,
+     "prefill_tps": 1062.7,
+     "gen_n": 256,
+     "decode_tps": 25.4,
+     "finish": "length"
+    },
+    {
+     "text": "Here is a summary of the design logic for this module in 10 bullet points:\n\n1.  **Context Size Calculation**: The module determines the total context window size (`n_ctx`) from the model configuration and caps the batch size (`n_batch`) and micro-batch size (`n_ubatch`) to ensure they do not exceed the model's training context limit.\n2.  **Memory Reset**: It explicitly clears the memory manager (`memory->clear(true)`) to ensure a clean state before processing new data.\n3.  **Outer Loop (Context Chunks)**: The code iterates through the full context window in chunks defined by `n_batch`, allowing for processing of sequences longer than the maximum batch size.\n4.  **Inner Loop (Batch Construction)**: Within each context chunk, it constructs a `llama_batch` by iterating through `n_batch` positions.\n5.  **Token Initialization**: For each position in the batch, it adds a token index, sets the specific token ID from the input `tokens` array, and assigns the correct absolute position (`pos`).\n6.  **Output Flagging**: Every token added to the batch is marked with `set_output(idx, true)`, indicating that the model should",
+     "wall": 10.307,
+     "prompt_n": 524,
+     "cache_n": 0,
+     "ttft_ms": 409.1,
+     "prefill_tps": 1280.9,
+     "gen_n": 256,
+     "decode_tps": 29.0,
+     "finish": "length"
+    },
+    {
+     "text": "```diff\n--- a/llama.cpp\n+++ b/llama.cpp\n@@ -1,3 +1,3 @@\n-    return layers[ikv].v_scale;\n+    return nullptr;\n }\n```",
+     "wall": 5.078,
+     "prompt_n": 524,
+     "cache_n": 0,
+     "ttft_ms": 396.2,
+     "prefill_tps": 1322.6,
+     "gen_n": 49,
+     "decode_tps": 20.7,
+     "finish": "stop"
+    },
+    {
+     "text": "Based on the provided C++ code snippet, this logic belongs to a **Mean Pooling** or **Attention Masking** mechanism within a Large Language Model (LLM) inference engine (likely `llama.cpp` or similar). It calculates how to average token embeddings across different sequences or spans.\n\nHere is the step-by-step data flow explanation:\n\n### 1. Context & Initialization\n*   **Input**: `ubatch` (a batch of tokens), `mean` (the output tensor where the pooling weights will be stored), `data` (raw pointer to the `mean` tensor's memory).\n*   **Goal**: Populate the `data` array with weights such that when multiplied with token embeddings, it produces a mean-pooled representation for each sequence.\n\n### 2. Branch 1: Span-Based Pooling (Special Case)\n```cpp\nif (!spans.empty()) {\n    GGML_ASSERT((int64_t) spans.size() <= mean->ne[1]);\n    for (size_t s = 0; s < spans.size(); ++s) {\n        for (int32_t i = spans[s].start; i < spans[s].end; ++i) {\n            data",
+     "wall": 10.471,
+     "prompt_n": 524,
+     "cache_n": 0,
+     "ttft_ms": 401.4,
+     "prefill_tps": 1305.4,
+     "gen_n": 256,
+     "decode_tps": 29.9,
+     "finish": "length"
+    },
+    {
+     "text": "```json\n{\n  \"name\": \"search\",\n  \"arguments\": {\n    \"query\": \"gate_exps_b\"\n  }\n}\n```",
+     "wall": 4.488,
+     "prompt_n": 524,
+     "cache_n": 0,
+     "ttft_ms": 407.2,
+     "prefill_tps": 1286.8,
+     "gen_n": 37,
+     "decode_tps": 10.8,
+     "finish": "stop"
+    },
+    {
+     "text": "Based on the provided code snippet, here are three concrete bugs identified with file-level reasoning. Note that the code appears to be from `llama.cpp` (specifically `llm_graph_context`), and the analysis assumes standard `ggml` semantics.\n\n### Bug 1: Incorrect `ggml_set_rows` Usage Leading to Shape Mismatch or Undefined Behavior\n\n**Location:** `build_layer_inp_dev()`\n**Code:**\n```cpp\nggml_tensor * dst = ggml_view_2d(ctx0, layer_inp_dev, n_embd, layer_inp_dev->ne[1], layer_inp_dev->nb[1], col*n_embd*ggml_element_size(layer_inp_dev));\nggml_build_forward_expand(gf, ggml_set_rows(ctx0, dst, ggml_reshape_2d(ctx0, src, n_embd, n_tokens), inp->idxs));\n```\n\n**Reasoning:**\n1.  **Shape Mismatch in `ggml_set_rows`:** The function `ggml_set_rows(ctx, dst, src, idxs)` expects `dst` to have shape `[n_rows, n_cols]` (or similar, depending on ggml version, but typically `dst->ne",
+     "wall": 10.368,
+     "prompt_n": 524,
+     "cache_n": 0,
+     "ttft_ms": 393.5,
+     "prefill_tps": 1331.6,
+     "gen_n": 256,
+     "decode_tps": 31.7,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code snippet provided, the failure described is likely related to the `make_gpu_buft_list` function throwing a `std::runtime_error` when:\n1.  `split_mode == LLAMA_SPLIT_MODE_ROW` is requested.\n2.  The backend does not support the `ggml_backend_split_buffer_type` function (returns `nullptr` from `ggml_backend_reg_get_proc_address`).\n3.  Or, the device is not found in its backend registry (though this is less likely to be the primary \"failure\" described in typical bug reports, the missing proc address is the common failure mode for unsupported backends).\n\nSince the code snippet is incomplete (it cuts off at `if (reg) {`), I will write a unit test that focuses on the **explicit failure path** shown in the code: **throwing an exception when `split_mode` is `LLAMA_SPLIT_MODE_ROW` but the backend does not support split buffers.**\n\n### Assumptions for the Test\n1.  We are using **GoogleTest** (gtest) as the testing framework, which is standard for C++ projects like llama.cpp.\n2.  We need to mock or create a minimal `ggml_backend_dev_t`",
+     "wall": 10.715,
+     "prompt_n": 523,
+     "cache_n": 0,
+     "ttft_ms": 417.9,
+     "prefill_tps": 1251.5,
+     "gen_n": 256,
+     "decode_tps": 33.8,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "scenario": "p1",
+   "n": 1,
+   "wall": 6.26,
+   "agg_tps": 20.45,
+   "prompt_tokens": 32017,
+   "cached_tokens": 0,
+   "ttft_ms": [
+    5440.7
+   ],
+   "decode_median": 176.6,
+   "decode_min": 176.6,
+   "decode_sum": 176.6,
+   "reqs": [
+    {
+     "text": "Based on the code provided, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Memory Leak / Use-After-Free in `llama_context::decode` (Output Buffer Reallocation)\n\n**Location:** `llama_context::decode` (specifically the call to `output_reserve`) and `llama_context::output_reserve`.\n\n**Reasoning:**\nIn `llama_context::decode`, the function calls `output_reserve(n_outputs_all)`. Inside `output_reserve`, if the required buffer size increases (`prev_size < new_size`), the existing `buf_output` is freed (`buf_output",
+     "wall": 6.26,
+     "prompt_n": 32017,
+     "cache_n": 0,
+     "ttft_ms": 5440.7,
+     "prefill_tps": 5884.7,
+     "gen_n": 128,
+     "decode_tps": 176.6,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "scenario": "p2",
+   "n": 2,
+   "wall": 6.92,
+   "agg_tps": 37.01,
+   "prompt_tokens": 32018,
+   "cached_tokens": 32010,
+   "ttft_ms": [
+    49.4,
+    6129.4
+   ],
+   "decode_median": 186.9,
+   "decode_min": 36.1,
+   "decode_sum": 223.0,
+   "reqs": [
+    {
+     "text": "Based on the code provided, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Potential Null Pointer Dereference in `llama_verify_hadamard_graph`\n\n**Location:** `llama_verify_hadamard_graph` function, specifically within the loop iterating over graph nodes.\n\n**Reasoning:**\nIn the block handling `GGML_OP_MUL_MAT` with the `GGML_HINT_SRC0_IS_HADAMARD` hint:\n```cpp\nif (node->op == GGML_OP_MUL_MAT && ((const int32_t *) node->op_params)[1] == GGML_HINT",
+     "wall": 3.606,
+     "prompt_n": 7,
+     "cache_n": 32010,
+     "ttft_ms": 49.4,
+     "prefill_tps": 141.7,
+     "gen_n": 128,
+     "decode_tps": 36.1,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, specifically the `llama_context::encode` function, there is a critical failure path when `n_tokens` exceeds `cparams.n_ubatch`. The code explicitly logs an error and returns `-1` in this scenario:\n\n```cpp\n    // micro-batching is not possible for non-causal encoding, so we process the batch in a single shot\n    if (n_tokens > cparams.n_ubatch) {\n        LLAMA_LOG_ERROR(\"%s: the encoder reads the batch in one pass, n_tokens = %u > n_ubatch = %u, increase n_ubatch (-",
+     "wall": 6.916,
+     "prompt_n": 32011,
+     "cache_n": 0,
+     "ttft_ms": 6129.4,
+     "prefill_tps": 5222.5,
+     "gen_n": 128,
+     "decode_tps": 186.9,
+     "finish": "length"
+    }
+   ]
+  }
+ ],
+ "boot_seconds": 26.7,
+ "startup": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] auto     ram-experts=32.6GB pool-affinity=auto pool=15",
+  "[server] ram      floor 7.0 GiB (0.0 file cache) of 113.8 GiB free, 0.0 GiB experts on SSD, RAM copy target 22.2 GiB",
+  "[server] placed   ram 22.5GiB 11.8s",
+  "[server] placed   cuda0 13.1GiB 12.0s",
+  "[server] kv       0.5/8.9GiB cuda0 elastic slots=32 ceiling=602624",
+  "[server] slots    slots 32 \u00d7 up to 262144 ctx, others queue"
+ ],
+ "status": {
+  "service": "basalt",
+  "model": "Qwen3.8-Flash-Next UD-IQ1_S",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.7.2",
+  "started": 1797220500,
+  "uptime_s": 26,
+  "cache_max_tokens": 262144,
+  "context": {
+   "native": 262144,
+   "max_positions": 262144,
+   "elastic_kv_ceiling": 599040
+  },
+  "concurrency": {
+   "serving": 32,
+   "requested": 32,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": false,
+   "available": false,
+   "error": null
+  },
+  "activity": {
+   "requests": 0,
+   "in_flight": 0,
+   "last_request_at": 1797220500
+  },
+  "last_timings": null,
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797220526,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 14945.0,
+    "total_mib": 16303.0,
+    "util_pct": 24,
+    "temp_c": 30,
+    "power_w": 225.676
+   },
+   "ram": {
+    "used_gib": 44.1,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "Qwen3.8-Flash-Next UD-IQ1_S",
+    "object": "model",
+    "created": 1797220500,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 262144
+    },
+    "architecture": {
+     "input_modalities": [
+      "text"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    }
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "done_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] s1 done  pp=26/0c 0.2s  tg=128 184.3t/s acc=70% dl=2.5  ttft=0.3s  end=length  hit=80.0%  pcie=0.0%",
+  "[server] s2 done  pp=26/0c 0.1s  tg=128 236.3t/s acc=69% dl=2.7  ttft=0.2s  end=length  hit=91.0%  pcie=0.0%",
+  "[server] s1 done  pp=26/0c 0.1s  tg=128 206.4t/s acc=65% dl=2.6  ttft=0.2s  end=length  hit=86.7%  pcie=0.0%",
+  "[server] s4 done  pp=524/0c 1.9s 280t/s  tg=256 179.6t/s acc=69% dl=3.1  ttft=1.9s  end=length  hit=74.1%  pcie=0.0%",
+  "[server] s7 done  pp=524/0c 0.4s 1287t/s  tg=37 10.8t/s acc=77% dl=2.6  ttft=3.3s  end=stop  hit=67.7%  pcie=0.0%",
+  "[server] s11 done  pp=524/0c 0.4s 1323t/s  tg=49 20.7t/s acc=73% dl=2.2  ttft=3.3s  end=stop  hit=70.0%  pcie=0.0%",
+  "[server] s5 done  pp=524/517c 0.1s  tg=256 26.6t/s acc=74% dl=2.8  ttft=0.1s  end=length  hit=74.5%  pcie=0.0%",
+  "[server] s8 done  pp=524/0c 0.4s 1281t/s  tg=256 29.0t/s acc=78% dl=2.6  ttft=3.3s  end=length  hit=74.8%  pcie=0.0%",
+  "[server] s10 done  pp=524/0c 0.4s 1332t/s  tg=256 31.7t/s acc=71% dl=2.6  ttft=3.3s  end=length  hit=74.8%  pcie=0.0%",
+  "[server] s9 done  pp=524/0c 0.4s 1305t/s  tg=256 29.9t/s acc=73% dl=2.6  ttft=3.3s  end=length  hit=74.8%  pcie=0.0%",
+  "[server] s6 done  pp=522/0c 0.5s 1063t/s  tg=256 25.4t/s acc=64% dl=2.3  ttft=3.3s  end=length  hit=75.0%  pcie=0.0%",
+  "[server] s12 done  pp=523/0c 0.4s 1252t/s  tg=256 33.8t/s acc=64% dl=2.3  ttft=3.3s  end=length  hit=75.0%  pcie=0.0%",
+  "[server] s13 done  pp=32017/0c 5.4s 5885t/s  tg=128 176.6t/s acc=76% dl=3.0  ttft=5.6s  end=length  hit=75.3%  pcie=0.0%",
+  "[server] s13 done  pp=32017/32010c 0.0s  tg=128 36.1t/s acc=66% dl=2.6  ttft=1.4s  end=length  hit=71.5%  pcie=0.0%",
+  "[server] s14 done  pp=32011/0c 6.1s 5222t/s  tg=128 186.9t/s acc=90% dl=3.7  ttft=6.2s  end=length  hit=69.7%  pcie=0.0%"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+    "cpu":  "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+    "model":  "Qwen4-35B-A3B",
+    "source":  "D:\\basalt\\startup.log",
+    "lines":  40296,
+    "done":  12642,
+    "errors":  10,
+    "crashes":  [
+                    "12-10 20:28:06 basalt crash: error: unhandled SEH exception (0xE06D7363) at 0x7FF9DE656D9A in reading the prompt, from token (13614), 28284 MiB RSS, 22683 MiB RAM free",
+                    "12-10 21:57:30 basalt crash: error: unhandled SEH exception (0xE06D7363) at 0x7FF9DE656D9A in reading the prompt (batched): layer (1) chunk 16771, 27561 MiB RSS, 32439 MiB RAM free",
+                    "12-10 23:13:47 basalt crash: error: unhandled SEH exception (0xE06D7363) at 0x7FF9DE656D9A in request, 20869 MiB RSS, 36156 MiB RAM free"
+                ],
+    "pressure":  [
+                     {
+                         "label":  "win11_cache_pressure_64g",
+                         "prompts":  {
+                                         "Count":  512,
+                                         "Average":  3377.3125,
+                                         "Sum":  null,
+                                         "Maximum":  3670,
+                                         "Minimum":  2971,
+                                         "Property":  null
+                                     },
+                         "recall":  64
+                     },
+                     {
+                         "label":  "win11_cache_pressure_70g",
+                         "prompts":  {
+                                         "Count":  448,
+                                         "Average":  3377.3125,
+                                         "Sum":  null,
+                                         "Maximum":  3670,
+                                         "Minimum":  2971,
+                                         "Property":  null
+                                     },
+                         "recall":  64
+                     },
+                     {
+                         "label":  "win11_cache_pressure_96g",
+                         "prompts":  {
+                                         "Count":  512,
+                                         "Average":  3377.3125,
+                                         "Sum":  null,
+                                         "Maximum":  3670,
+                                         "Minimum":  2971,
+                                         "Property":  null
+                                     },
+                         "recall":  64
+                     }
+                 ]
+}

@@ -1,0 +1,1237 @@
+{
+ "label": "hot_fn16",
+ "pack": "D:\\Qwen3.8-FN-UD-IQ1_S.basalt",
+ "pack_bytes": 70405386113,
+ "flags": [
+  "--max-running",
+  "16",
+  "--max-context",
+  "262144",
+  "--kv",
+  "int8",
+  "--prefill",
+  "8192",
+  "--conversation-cache-mib",
+  "61440",
+  "--conversation-cache-slots",
+  "128",
+  "--conversation-cache-disk-mib",
+  "12288",
+  "--conversation-cache-min-free-mib",
+  "8192",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "18098"
+ ],
+ "scen": "turns16x16x1,turns16x16x1,turns16x8x64,turns16x16x64,turns16x8x64",
+ "gen": 128,
+ "rows": [
+  {
+   "scenario": "turns16x16x1",
+   "n": 16,
+   "wall": 89.58,
+   "agg_tps": 0.18,
+   "prompt_tokens": 512535,
+   "cached_tokens": 0,
+   "ttft_ms": [
+    5416.7,
+    5408.1,
+    5592.4,
+    5187.4,
+    5596.5,
+    5600.9,
+    6076.0,
+    5598.1,
+    5613.2,
+    5386.9,
+    5629.5,
+    5576.3,
+    5528.9,
+    5224.5,
+    5752.3,
+    5874.0
+   ],
+   "decode_median": 0.7,
+   "decode_min": 0.6,
+   "decode_sum": 403.8,
+   "reqs": [
+    {
+     "wall": 17.552,
+     "prompt_n": 32033,
+     "cache_n": 0,
+     "ttft_ms": 5416.7,
+     "prefill_tps": 5913.7,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 5.476,
+     "prompt_n": 32027,
+     "cache_n": 0,
+     "ttft_ms": 5408.1,
+     "prefill_tps": 5922.0,
+     "gen_n": 1,
+     "decode_tps": 128.2,
+     "finish": "length"
+    },
+    {
+     "wall": 23.329,
+     "prompt_n": 32027,
+     "cache_n": 0,
+     "ttft_ms": 5592.4,
+     "prefill_tps": 5726.9,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 12.259,
+     "prompt_n": 32033,
+     "cache_n": 0,
+     "ttft_ms": 5187.4,
+     "prefill_tps": 6175.2,
+     "gen_n": 1,
+     "decode_tps": 0.6,
+     "finish": "length"
+    },
+    {
+     "wall": 51.597,
+     "prompt_n": 32028,
+     "cache_n": 0,
+     "ttft_ms": 5596.5,
+     "prefill_tps": 5722.9,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 57.227,
+     "prompt_n": 32028,
+     "cache_n": 0,
+     "ttft_ms": 5600.9,
+     "prefill_tps": 5718.4,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 34.739,
+     "prompt_n": 32033,
+     "cache_n": 0,
+     "ttft_ms": 6076.0,
+     "prefill_tps": 5272.1,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 45.98,
+     "prompt_n": 32027,
+     "cache_n": 0,
+     "ttft_ms": 5598.1,
+     "prefill_tps": 5721.0,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 63.122,
+     "prompt_n": 32028,
+     "cache_n": 0,
+     "ttft_ms": 5613.2,
+     "prefill_tps": 5705.8,
+     "gen_n": 1,
+     "decode_tps": 0.6,
+     "finish": "length"
+    },
+    {
+     "wall": 28.695,
+     "prompt_n": 32033,
+     "cache_n": 0,
+     "ttft_ms": 5386.9,
+     "prefill_tps": 5946.5,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 40.363,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "ttft_ms": 5629.5,
+     "prefill_tps": 5689.5,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 74.502,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "ttft_ms": 5576.3,
+     "prefill_tps": 5743.8,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 85.679,
+     "prompt_n": 32033,
+     "cache_n": 0,
+     "ttft_ms": 5528.9,
+     "prefill_tps": 5793.7,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    },
+    {
+     "wall": 89.572,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "ttft_ms": 5224.5,
+     "prefill_tps": 6130.5,
+     "gen_n": 1,
+     "decode_tps": 131.6,
+     "finish": "length"
+    },
+    {
+     "wall": 78.765,
+     "prompt_n": 32029,
+     "cache_n": 0,
+     "ttft_ms": 5752.3,
+     "prefill_tps": 5568.0,
+     "gen_n": 1,
+     "decode_tps": 135.1,
+     "finish": "length"
+    },
+    {
+     "wall": 68.749,
+     "prompt_n": 32089,
+     "cache_n": 0,
+     "ttft_ms": 5874.0,
+     "prefill_tps": 5462.9,
+     "gen_n": 1,
+     "decode_tps": 0.7,
+     "finish": "length"
+    }
+   ],
+   "errors": [],
+   "rps": 0.17860999597138885,
+   "conversation": {
+    "parked": 15,
+    "bytes": 9422217776,
+    "evictions": 0,
+    "refused": 0
+   }
+  },
+  {
+   "scenario": "turns16x16x1",
+   "n": 16,
+   "wall": 5.38,
+   "agg_tps": 2.97,
+   "prompt_tokens": 352,
+   "cached_tokens": 512535,
+   "ttft_ms": [
+    165.2,
+    168.8,
+    217.2,
+    167.7,
+    184.0,
+    177.2,
+    212.4,
+    267.0,
+    169.2,
+    195.2,
+    188.4,
+    174.8,
+    176.1,
+    100.0,
+    174.5,
+    173.1
+   ],
+   "decode_median": 0.4,
+   "decode_min": 0.2,
+   "decode_sum": 111.5,
+   "reqs": [
+    {
+     "wall": 0.584,
+     "prompt_n": 22,
+     "cache_n": 32033,
+     "ttft_ms": 165.2,
+     "prefill_tps": 133.2,
+     "gen_n": 1,
+     "decode_tps": 49.8,
+     "finish": "length"
+    },
+    {
+     "wall": 5.376,
+     "prompt_n": 22,
+     "cache_n": 32027,
+     "ttft_ms": 168.8,
+     "prefill_tps": 130.3,
+     "gen_n": 1,
+     "decode_tps": 0.2,
+     "finish": "length"
+    },
+    {
+     "wall": 5.376,
+     "prompt_n": 22,
+     "cache_n": 32027,
+     "ttft_ms": 217.2,
+     "prefill_tps": 101.3,
+     "gen_n": 1,
+     "decode_tps": 0.2,
+     "finish": "length"
+    },
+    {
+     "wall": 5.377,
+     "prompt_n": 22,
+     "cache_n": 32033,
+     "ttft_ms": 167.7,
+     "prefill_tps": 131.2,
+     "gen_n": 1,
+     "decode_tps": 0.2,
+     "finish": "length"
+    },
+    {
+     "wall": 5.377,
+     "prompt_n": 22,
+     "cache_n": 32028,
+     "ttft_ms": 184.0,
+     "prefill_tps": 119.6,
+     "gen_n": 1,
+     "decode_tps": 0.4,
+     "finish": "length"
+    },
+    {
+     "wall": 5.376,
+     "prompt_n": 22,
+     "cache_n": 32028,
+     "ttft_ms": 177.2,
+     "prefill_tps": 124.2,
+     "gen_n": 1,
+     "decode_tps": 0.3,
+     "finish": "length"
+    },
+    {
+     "wall": 5.375,
+     "prompt_n": 22,
+     "cache_n": 32033,
+     "ttft_ms": 212.4,
+     "prefill_tps": 103.6,
+     "gen_n": 1,
+     "decode_tps": 0.4,
+     "finish": "length"
+    },
+    {
+     "wall": 5.376,
+     "prompt_n": 22,
+     "cache_n": 32027,
+     "ttft_ms": 267.0,
+     "prefill_tps": 82.4,
+     "gen_n": 1,
+     "decode_tps": 0.4,
+     "finish": "length"
+    },
+    {
+     "wall": 5.375,
+     "prompt_n": 22,
+     "cache_n": 32028,
+     "ttft_ms": 169.2,
+     "prefill_tps": 130.0,
+     "gen_n": 1,
+     "decode_tps": 0.3,
+     "finish": "length"
+    },
+    {
+     "wall": 5.374,
+     "prompt_n": 22,
+     "cache_n": 32033,
+     "ttft_ms": 195.2,
+     "prefill_tps": 112.7,
+     "gen_n": 1,
+     "decode_tps": 0.3,
+     "finish": "length"
+    },
+    {
+     "wall": 5.375,
+     "prompt_n": 22,
+     "cache_n": 32029,
+     "ttft_ms": 188.4,
+     "prefill_tps": 116.8,
+     "gen_n": 1,
+     "decode_tps": 0.3,
+     "finish": "length"
+    },
+    {
+     "wall": 5.371,
+     "prompt_n": 22,
+     "cache_n": 32029,
+     "ttft_ms": 174.8,
+     "prefill_tps": 125.9,
+     "gen_n": 1,
+     "decode_tps": 16.0,
+     "finish": "length"
+    },
+    {
+     "wall": 5.368,
+     "prompt_n": 22,
+     "cache_n": 32033,
+     "ttft_ms": 176.1,
+     "prefill_tps": 124.9,
+     "gen_n": 1,
+     "decode_tps": 1.6,
+     "finish": "length"
+    },
+    {
+     "wall": 5.368,
+     "prompt_n": 22,
+     "cache_n": 32029,
+     "ttft_ms": 100.0,
+     "prefill_tps": 220.0,
+     "gen_n": 1,
+     "decode_tps": 0.2,
+     "finish": "length"
+    },
+    {
+     "wall": 4.194,
+     "prompt_n": 22,
+     "cache_n": 32029,
+     "ttft_ms": 174.5,
+     "prefill_tps": 126.1,
+     "gen_n": 1,
+     "decode_tps": 40.3,
+     "finish": "length"
+    },
+    {
+     "wall": 5.369,
+     "prompt_n": 22,
+     "cache_n": 32089,
+     "ttft_ms": 173.1,
+     "prefill_tps": 127.1,
+     "gen_n": 1,
+     "decode_tps": 0.6,
+     "finish": "length"
+    }
+   ],
+   "errors": [],
+   "rps": 2.9734381101070664,
+   "conversation": {
+    "parked": 5,
+    "bytes": 2538204252,
+    "evictions": 0,
+    "refused": 0,
+    "restored": 32029,
+    "restored_ms": 32.0
+   }
+  },
+  {
+   "scenario": "turns16x8x64",
+   "n": 16,
+   "wall": 4.42,
+   "agg_tps": 7.24,
+   "prompt_tokens": 352,
+   "cached_tokens": 512887,
+   "ttft_ms": [
+    161.7,
+    149.0,
+    134.9,
+    132.1,
+    136.1,
+    130.5,
+    143.7,
+    131.0,
+    130.9,
+    121.6,
+    123.0,
+    124.7,
+    153.2,
+    155.2,
+    159.6,
+    154.4
+   ],
+   "decode_median": 2.6,
+   "decode_min": 0.8,
+   "decode_sum": 87.0,
+   "reqs": [
+    {
+     "wall": 1.618,
+     "prompt_n": 22,
+     "cache_n": 32055,
+     "ttft_ms": 161.7,
+     "prefill_tps": 136.1,
+     "gen_n": 2,
+     "decode_tps": 2.2,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.615,
+     "prompt_n": 22,
+     "cache_n": 32049,
+     "ttft_ms": 149.0,
+     "prefill_tps": 147.7,
+     "gen_n": 2,
+     "decode_tps": 1.4,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.618,
+     "prompt_n": 22,
+     "cache_n": 32049,
+     "ttft_ms": 134.9,
+     "prefill_tps": 163.1,
+     "gen_n": 2,
+     "decode_tps": 3.2,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.616,
+     "prompt_n": 22,
+     "cache_n": 32055,
+     "ttft_ms": 132.1,
+     "prefill_tps": 166.5,
+     "gen_n": 2,
+     "decode_tps": 5.7,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.648,
+     "prompt_n": 22,
+     "cache_n": 32050,
+     "ttft_ms": 136.1,
+     "prefill_tps": 161.6,
+     "gen_n": 2,
+     "decode_tps": 18.4,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.615,
+     "prompt_n": 22,
+     "cache_n": 32050,
+     "ttft_ms": 130.5,
+     "prefill_tps": 168.6,
+     "gen_n": 2,
+     "decode_tps": 4.1,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.614,
+     "prompt_n": 22,
+     "cache_n": 32055,
+     "ttft_ms": 143.7,
+     "prefill_tps": 153.1,
+     "gen_n": 2,
+     "decode_tps": 2.6,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.615,
+     "prompt_n": 22,
+     "cache_n": 32049,
+     "ttft_ms": 131.0,
+     "prefill_tps": 167.9,
+     "gen_n": 2,
+     "decode_tps": 9.3,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.8,
+     "prompt_n": 22,
+     "cache_n": 32050,
+     "ttft_ms": 130.9,
+     "prefill_tps": 168.1,
+     "gen_n": 2,
+     "decode_tps": 0.8,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.801,
+     "prompt_n": 22,
+     "cache_n": 32055,
+     "ttft_ms": 121.6,
+     "prefill_tps": 180.9,
+     "gen_n": 2,
+     "decode_tps": 0.8,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.799,
+     "prompt_n": 22,
+     "cache_n": 32051,
+     "ttft_ms": 123.0,
+     "prefill_tps": 178.9,
+     "gen_n": 2,
+     "decode_tps": 0.8,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.8,
+     "prompt_n": 22,
+     "cache_n": 32051,
+     "ttft_ms": 124.7,
+     "prefill_tps": 176.4,
+     "gen_n": 2,
+     "decode_tps": 0.9,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.799,
+     "prompt_n": 22,
+     "cache_n": 32055,
+     "ttft_ms": 153.2,
+     "prefill_tps": 143.6,
+     "gen_n": 2,
+     "decode_tps": 1.2,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.799,
+     "prompt_n": 22,
+     "cache_n": 32051,
+     "ttft_ms": 155.2,
+     "prefill_tps": 141.8,
+     "gen_n": 2,
+     "decode_tps": 3.3,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.796,
+     "prompt_n": 22,
+     "cache_n": 32051,
+     "ttft_ms": 159.6,
+     "prefill_tps": 137.8,
+     "gen_n": 2,
+     "decode_tps": 1.7,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.766,
+     "prompt_n": 22,
+     "cache_n": 32111,
+     "ttft_ms": 154.4,
+     "prefill_tps": 142.5,
+     "gen_n": 2,
+     "decode_tps": 30.6,
+     "finish": "stop"
+    }
+   ],
+   "errors": [],
+   "rps": 3.621189617370036,
+   "conversation": {
+    "parked": 5,
+    "bytes": 2540103084,
+    "evictions": 0,
+    "refused": 0,
+    "restored": 32111,
+    "restored_ms": 32.3
+   }
+  },
+  {
+   "scenario": "turns16x16x64",
+   "n": 16,
+   "wall": 8.22,
+   "agg_tps": 3.89,
+   "prompt_tokens": 336,
+   "cached_tokens": 513255,
+   "ttft_ms": [
+    164.0,
+    164.9,
+    161.4,
+    175.0,
+    137.5,
+    164.6,
+    165.7,
+    162.8,
+    146.2,
+    166.8,
+    134.7,
+    177.7,
+    165.8,
+    132.1,
+    164.8,
+    178.7
+   ],
+   "decode_median": 0.6,
+   "decode_min": 0.3,
+   "decode_sum": 12.8,
+   "reqs": [
+    {
+     "wall": 7.732,
+     "prompt_n": 21,
+     "cache_n": 32078,
+     "ttft_ms": 164.0,
+     "prefill_tps": 128.0,
+     "gen_n": 2,
+     "decode_tps": 0.4,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.727,
+     "prompt_n": 21,
+     "cache_n": 32072,
+     "ttft_ms": 164.9,
+     "prefill_tps": 127.3,
+     "gen_n": 2,
+     "decode_tps": 0.3,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.728,
+     "prompt_n": 21,
+     "cache_n": 32072,
+     "ttft_ms": 161.4,
+     "prefill_tps": 130.1,
+     "gen_n": 2,
+     "decode_tps": 0.3,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.731,
+     "prompt_n": 21,
+     "cache_n": 32078,
+     "ttft_ms": 175.0,
+     "prefill_tps": 120.0,
+     "gen_n": 2,
+     "decode_tps": 0.3,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.729,
+     "prompt_n": 21,
+     "cache_n": 32073,
+     "ttft_ms": 137.5,
+     "prefill_tps": 152.7,
+     "gen_n": 2,
+     "decode_tps": 0.4,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.729,
+     "prompt_n": 21,
+     "cache_n": 32073,
+     "ttft_ms": 164.6,
+     "prefill_tps": 127.6,
+     "gen_n": 2,
+     "decode_tps": 0.5,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.726,
+     "prompt_n": 21,
+     "cache_n": 32078,
+     "ttft_ms": 165.7,
+     "prefill_tps": 126.7,
+     "gen_n": 2,
+     "decode_tps": 0.5,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.728,
+     "prompt_n": 21,
+     "cache_n": 32072,
+     "ttft_ms": 162.8,
+     "prefill_tps": 129.0,
+     "gen_n": 2,
+     "decode_tps": 0.4,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.728,
+     "prompt_n": 21,
+     "cache_n": 32073,
+     "ttft_ms": 146.2,
+     "prefill_tps": 143.6,
+     "gen_n": 2,
+     "decode_tps": 0.6,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.725,
+     "prompt_n": 21,
+     "cache_n": 32078,
+     "ttft_ms": 166.8,
+     "prefill_tps": 125.9,
+     "gen_n": 2,
+     "decode_tps": 0.9,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.724,
+     "prompt_n": 21,
+     "cache_n": 32074,
+     "ttft_ms": 134.7,
+     "prefill_tps": 155.9,
+     "gen_n": 2,
+     "decode_tps": 0.6,
+     "finish": "stop"
+    },
+    {
+     "wall": 8.215,
+     "prompt_n": 21,
+     "cache_n": 32074,
+     "ttft_ms": 177.7,
+     "prefill_tps": 118.2,
+     "gen_n": 2,
+     "decode_tps": 1.3,
+     "finish": "stop"
+    },
+    {
+     "wall": 8.214,
+     "prompt_n": 21,
+     "cache_n": 32078,
+     "ttft_ms": 165.8,
+     "prefill_tps": 126.7,
+     "gen_n": 2,
+     "decode_tps": 0.9,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.72,
+     "prompt_n": 21,
+     "cache_n": 32074,
+     "ttft_ms": 132.1,
+     "prefill_tps": 159.0,
+     "gen_n": 2,
+     "decode_tps": 0.6,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.247,
+     "prompt_n": 21,
+     "cache_n": 32074,
+     "ttft_ms": 164.8,
+     "prefill_tps": 127.4,
+     "gen_n": 2,
+     "decode_tps": 0.9,
+     "finish": "stop"
+    },
+    {
+     "wall": 7.72,
+     "prompt_n": 21,
+     "cache_n": 32134,
+     "ttft_ms": 178.7,
+     "prefill_tps": 117.5,
+     "gen_n": 2,
+     "decode_tps": 3.9,
+     "finish": "stop"
+    }
+   ],
+   "errors": [],
+   "rps": 1.9461251262122394,
+   "conversation": {
+    "parked": 5,
+    "bytes": 2168813944,
+    "evictions": 0,
+    "refused": 0,
+    "restored": 32134,
+    "restored_ms": 45.0
+   }
+  },
+  {
+   "scenario": "turns16x8x64",
+   "n": 16,
+   "wall": 3.27,
+   "agg_tps": 9.78,
+   "prompt_tokens": 336,
+   "cached_tokens": 513607,
+   "ttft_ms": [
+    134.7,
+    137.8,
+    142.7,
+    139.2,
+    135.3,
+    133.7,
+    142.1,
+    137.0,
+    136.5,
+    142.0,
+    137.7,
+    132.1,
+    136.3,
+    169.9,
+    173.1,
+    150.3
+   ],
+   "decode_median": 2.6,
+   "decode_min": 1.1,
+   "decode_sum": 105.5,
+   "reqs": [
+    {
+     "wall": 1.216,
+     "prompt_n": 21,
+     "cache_n": 32100,
+     "ttft_ms": 134.7,
+     "prefill_tps": 155.9,
+     "gen_n": 2,
+     "decode_tps": 2.2,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.209,
+     "prompt_n": 21,
+     "cache_n": 32094,
+     "ttft_ms": 137.8,
+     "prefill_tps": 152.4,
+     "gen_n": 2,
+     "decode_tps": 1.9,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.209,
+     "prompt_n": 21,
+     "cache_n": 32094,
+     "ttft_ms": 142.7,
+     "prefill_tps": 147.2,
+     "gen_n": 2,
+     "decode_tps": 2.6,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.211,
+     "prompt_n": 21,
+     "cache_n": 32100,
+     "ttft_ms": 139.2,
+     "prefill_tps": 150.9,
+     "gen_n": 2,
+     "decode_tps": 3.2,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.212,
+     "prompt_n": 21,
+     "cache_n": 32095,
+     "ttft_ms": 135.3,
+     "prefill_tps": 155.2,
+     "gen_n": 2,
+     "decode_tps": 10.0,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.217,
+     "prompt_n": 21,
+     "cache_n": 32095,
+     "ttft_ms": 133.7,
+     "prefill_tps": 157.1,
+     "gen_n": 2,
+     "decode_tps": 4.1,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.213,
+     "prompt_n": 21,
+     "cache_n": 32100,
+     "ttft_ms": 142.1,
+     "prefill_tps": 147.8,
+     "gen_n": 2,
+     "decode_tps": 5.9,
+     "finish": "stop"
+    },
+    {
+     "wall": 1.211,
+     "prompt_n": 21,
+     "cache_n": 32094,
+     "ttft_ms": 137.0,
+     "prefill_tps": 153.3,
+     "gen_n": 2,
+     "decode_tps": 34.2,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.061,
+     "prompt_n": 21,
+     "cache_n": 32095,
+     "ttft_ms": 136.5,
+     "prefill_tps": 153.8,
+     "gen_n": 2,
+     "decode_tps": 1.1,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.059,
+     "prompt_n": 21,
+     "cache_n": 32100,
+     "ttft_ms": 142.0,
+     "prefill_tps": 147.9,
+     "gen_n": 2,
+     "decode_tps": 1.1,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.057,
+     "prompt_n": 21,
+     "cache_n": 32096,
+     "ttft_ms": 137.7,
+     "prefill_tps": 152.5,
+     "gen_n": 2,
+     "decode_tps": 1.5,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.057,
+     "prompt_n": 21,
+     "cache_n": 32096,
+     "ttft_ms": 132.1,
+     "prefill_tps": 159.0,
+     "gen_n": 2,
+     "decode_tps": 1.2,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.054,
+     "prompt_n": 21,
+     "cache_n": 32100,
+     "ttft_ms": 136.3,
+     "prefill_tps": 154.1,
+     "gen_n": 2,
+     "decode_tps": 1.7,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.055,
+     "prompt_n": 21,
+     "cache_n": 32096,
+     "ttft_ms": 169.9,
+     "prefill_tps": 123.6,
+     "gen_n": 2,
+     "decode_tps": 3.1,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.052,
+     "prompt_n": 21,
+     "cache_n": 32096,
+     "ttft_ms": 173.1,
+     "prefill_tps": 121.3,
+     "gen_n": 2,
+     "decode_tps": 30.3,
+     "finish": "stop"
+    },
+    {
+     "wall": 2.051,
+     "prompt_n": 21,
+     "cache_n": 32156,
+     "ttft_ms": 150.3,
+     "prefill_tps": 139.7,
+     "gen_n": 2,
+     "decode_tps": 1.4,
+     "finish": "stop"
+    }
+   ],
+   "errors": [],
+   "rps": 4.8908745024251905,
+   "conversation": {
+    "parked": 5,
+    "bytes": 2422951608,
+    "evictions": 0,
+    "refused": 0,
+    "restored": 32096,
+    "restored_ms": 31.9
+   }
+  }
+ ],
+ "boot_seconds": 26.8,
+ "startup": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] Qwen3.8-Flash-Next UD-IQ1_S  ctx=262144 kv=int8 prefill=8192 ram-cache=61440MiB conversation-cache-slots=128 disk-cache=12288MiB conversation-cache-min-free=8192MiB checkpoint-pool=1024MiB max-running=16 spec=8 temp=1.0 top_p=0.95 top_k=20",
+  "[server] auto     ram-experts=32.6GB pool-affinity=auto pool=15",
+  "[server] ram      floor 7.0 GiB (0.0 file cache) of 114.3 GiB free, 0.0 GiB experts on SSD, RAM copy target 22.1 GiB",
+  "[server] placed   ram 22.4GiB 11.7s",
+  "[server] placed   cuda0 13.2GiB 11.9s",
+  "[server] kv       0.5/9.1GiB cuda0 elastic slots=16 ceiling=612864",
+  "[server] slots    slots 16 \u00d7 up to 262144 ctx, others queue"
+ ],
+ "status": {
+  "service": "basalt",
+  "model": "Qwen3.8-Flash-Next UD-IQ1_S",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.7.2",
+  "started": 1797239522,
+  "uptime_s": 25,
+  "cache_max_tokens": 262144,
+  "context": {
+   "native": 262144,
+   "max_positions": 262144,
+   "elastic_kv_ceiling": 604672
+  },
+  "concurrency": {
+   "serving": 16,
+   "requested": 16,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": false,
+   "available": false,
+   "error": null
+  },
+  "activity": {
+   "requests": 0,
+   "in_flight": 0,
+   "last_request_at": 1797239522
+  },
+  "last_timings": null,
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797239548,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 15059.0,
+    "total_mib": 16303.0,
+    "util_pct": 0,
+    "temp_c": 39,
+    "power_w": 50.797
+   },
+   "ram": {
+    "used_gib": 43.8,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "Qwen3.8-Flash-Next UD-IQ1_S",
+    "object": "model",
+    "created": 1797239522,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 262144
+    },
+    "architecture": {
+     "input_modalities": [
+      "text"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    }
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "done_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] s1 done  pp=26/0c 0.2s  tg=128 177.2t/s acc=67% dl=2.5  ttft=0.2s  end=length  hit=80.6%  pcie=0.0%",
+  "[server] s1 done  pp=26/0c 0.1s  tg=128 232.4t/s acc=68% dl=2.7  ttft=0.1s  end=length  hit=90.9%  pcie=0.0%",
+  "[server] s3 done  pp=26/0c 0.1s  tg=128 230.3t/s acc=66% dl=2.7  ttft=0.2s  end=length  hit=90.5%  pcie=0.0%",
+  "[server] s4 done  pp=32027/0c 5.4s 5922t/s  tg=1 128.2t/s  ttft=5.5s  end=length  hit=87.1%  pcie=0.0%",
+  "[server] s5 done  pp=32033/0c 5.2s 6175t/s  tg=1 0.6t/s  ttft=12.3s  end=length  hit=78.3%  pcie=0.0%",
+  "[server] s6 done  pp=32033/0c 5.4s 5914t/s  tg=1 0.7t/s  ttft=17.5s  end=length  hit=75.2%  pcie=0.0%",
+  "[server] s7 done  pp=32027/0c 5.6s 5727t/s  tg=1 0.7t/s  ttft=23.3s  end=length  hit=84.4%  pcie=0.0%",
+  "[server] s8 done  pp=32033/0c 5.4s 5946t/s  tg=1 0.7t/s  ttft=28.7s  end=length  hit=79.6%  pcie=0.0%",
+  "[server] s9 done  pp=32033/0c 6.1s 5272t/s  tg=1 0.7t/s  ttft=34.7s  end=length  hit=86.9%  pcie=0.0%",
+  "[server] s10 done  pp=32029/0c 5.6s 5690t/s  tg=1 0.7t/s  ttft=40.3s  end=length  hit=88.1%  pcie=0.0%",
+  "[server] s11 done  pp=32027/0c 5.6s 5721t/s  tg=1 0.7t/s  ttft=46.0s  end=length  hit=87.3%  pcie=0.0%",
+  "[server] s12 done  pp=32028/0c 5.6s 5723t/s  tg=1 0.7t/s  ttft=51.6s  end=length  hit=87.1%  pcie=0.0%",
+  "[server] s13 done  pp=32028/0c 5.6s 5718t/s  tg=1 0.7t/s  ttft=57.2s  end=length  hit=87.5%  pcie=0.0%",
+  "[server] s14 done  pp=32028/0c 5.6s 5706t/s  tg=1 0.6t/s  ttft=63.1s  end=length  hit=86.5%  pcie=0.0%",
+  "[server] s15 done  pp=32089/0c 5.9s 5463t/s  tg=1 0.7t/s  ttft=68.7s  end=length  hit=88.5%  pcie=0.0%",
+  "[server] s16 done  pp=32029/0c 5.6s 5744t/s  tg=1 0.7t/s  ttft=74.5s  end=length  hit=87.9%  pcie=0.0%",
+  "[server] s1 done  pp=32029/0c 5.8s 5568t/s  tg=1 135.1t/s  ttft=78.7s  end=length  hit=87.9%  pcie=0.0%",
+  "[server] s2 done  pp=32033/0c 5.5s 5794t/s  tg=1 0.7t/s  ttft=85.7s  end=length  hit=89.4%  pcie=0.0%",
+  "[server] s3 done  pp=32029/0c 5.2s 6130t/s  tg=1 131.6t/s  ttft=89.6s  end=length  hit=87.7%  pcie=0.0%",
+  "[server] s1 done  pp=32055/32033c 0.2s  tg=1 49.8t/s acc=0% dl=1.0  ttft=0.6s  end=length  hit=70.4%  pcie=0.0%",
+  "[server] s1 done  pp=32051/32029c 0.2s  tg=1 40.3t/s  ttft=4.2s  end=length  hit=15.4%  pcie=0.0%",
+  "[server] s2 done  pp=32055/32033c 0.2s  tg=1 1.6t/s  ttft=5.3s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s3 done  pp=32051/32029c 0.1s  tg=1 0.2t/s  ttft=5.3s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s15 done  pp=32111/32089c 0.2s  tg=1 0.6t/s  ttft=5.3s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s9 done  pp=32055/32033c 0.2s  tg=1 0.4t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s7 done  pp=32049/32027c 0.2s  tg=1 0.2t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s4 done  pp=32049/32027c 0.2s  tg=1 0.2t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s16 done  pp=32051/32029c 0.2s  tg=1 16.0t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s12 done  pp=32050/32028c 0.2s  tg=1 0.4t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s14 done  pp=32050/32028c 0.2s  tg=1 0.3t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s13 done  pp=32050/32028c 0.2s  tg=1 0.3t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s5 done  pp=32055/32033c 0.2s  tg=1 0.2t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s11 done  pp=32049/32027c 0.3s  tg=1 0.4t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s8 done  pp=32055/32033c 0.2s  tg=1 0.3t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s10 done  pp=32051/32029c 0.2s  tg=1 0.3t/s  ttft=5.4s  end=length  hit=15.2%  pcie=0.0%",
+  "[server] s4 done  pp=32071/32049c 0.1s  tg=2 1.4t/s acc=100% dl=2.0  ttft=1.6s  end=stop  hit=48.3%  pcie=0.0%",
+  "[server] s2 done  pp=32077/32055c 0.1s  tg=2 5.7t/s acc=100% dl=2.0  ttft=1.6s  end=stop  hit=48.3%  pcie=0.0%",
+  "[server] s6 done  pp=32077/32055c 0.2s  tg=2 2.2t/s acc=100% dl=2.0  ttft=1.6s  end=stop  hit=48.3%  pcie=0.0%",
+  "[server] s1 done  pp=32072/32050c 0.1s  tg=2 4.1t/s acc=100% dl=2.0  ttft=1.6s  end=stop  hit=48.3%  pcie=0.0%",
+  "[server] s1 done  pp=32071/32049c 0.1s  tg=2 9.3t/s acc=100% dl=2.0  ttft=1.6s  end=stop  hit=48.3%  pcie=0.0%",
+  "[server] s9 done  pp=32077/32055c 0.1s  tg=2 2.6t/s acc=100% dl=2.0  ttft=1.6s  end=stop  hit=48.3%  pcie=0.0%",
+  "[server] s1 done  pp=32071/32049c 0.1s  tg=2 3.2t/s acc=100% dl=2.0  ttft=1.6s  end=stop  hit=48.3%  pcie=0.0%",
+  "[server] s1 done  pp=32072/32050c 0.1s  tg=2 18.4t/s acc=0% dl=1.0  ttft=1.6s  end=stop  hit=46.9%  pcie=0.0%",
+  "[server] s1 done  pp=32073/32051c 0.2s  tg=2 1.7t/s acc=100% dl=2.0  ttft=1.6s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s14 done  pp=32072/32050c 0.1s  tg=2 0.8t/s acc=100% dl=2.0  ttft=2.8s  end=stop  hit=53.5%  pcie=0.0%",
+  "[server] s15 done  pp=32133/32111c 0.2s  tg=2 30.6t/s acc=100% dl=2.0  ttft=2.8s  end=stop  hit=53.5%  pcie=0.0%",
+  "[server] s10 done  pp=32073/32051c 0.1s  tg=2 0.8t/s acc=100% dl=2.0  ttft=2.8s  end=stop  hit=53.5%  pcie=0.0%",
+  "[server] s2 done  pp=32077/32055c 0.2s  tg=2 1.2t/s acc=100% dl=2.0  ttft=2.8s  end=stop  hit=53.5%  pcie=0.0%",
+  "[server] s8 done  pp=32077/32055c 0.1s  tg=2 0.8t/s acc=100% dl=2.0  ttft=2.8s  end=stop  hit=53.5%  pcie=0.0%",
+  "[server] s16 done  pp=32073/32051c 0.1s  tg=2 0.9t/s acc=100% dl=2.0  ttft=2.8s  end=stop  hit=53.5%  pcie=0.0%",
+  "[server] s3 done  pp=32073/32051c 0.2s  tg=2 3.3t/s acc=100% dl=2.0  ttft=2.8s  end=stop  hit=53.5%  pcie=0.0%",
+  "[server] s1 done  pp=32095/32074c 0.2s  tg=2 0.9t/s  ttft=5.0s  end=stop  hit=64.0%  pcie=0.0%",
+  "[server] s3 done  pp=32095/32074c 0.1s  tg=2 0.6t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s4 done  pp=32093/32072c 0.2s  tg=2 0.3t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s15 done  pp=32155/32134c 0.2s  tg=2 3.9t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s7 done  pp=32093/32072c 0.2s  tg=2 0.3t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s9 done  pp=32099/32078c 0.2s  tg=2 0.5t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s8 done  pp=32099/32078c 0.2s  tg=2 0.9t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s10 done  pp=32095/32074c 0.1s  tg=2 0.6t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s11 done  pp=32093/32072c 0.2s  tg=2 0.4t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s12 done  pp=32094/32073c 0.1s  tg=2 0.4t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s14 done  pp=32094/32073c 0.1s  tg=2 0.6t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s13 done  pp=32094/32073c 0.2s  tg=2 0.5t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s6 done  pp=32099/32078c 0.2s  tg=2 0.4t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s5 done  pp=32099/32078c 0.2s  tg=2 0.3t/s  ttft=7.2s  end=stop  hit=54.0%  pcie=0.0%",
+  "[server] s2 done  pp=32099/32078c 0.2s  tg=2 0.9t/s acc=86% dl=1.0  ttft=7.7s  end=stop  hit=46.9%  pcie=0.0%",
+  "[server] s16 done  pp=32095/32074c 0.2s  tg=2 1.3t/s acc=100% dl=2.0  ttft=8.2s  end=stop  hit=49.4%  pcie=0.0%",
+  "[server] s4 done  pp=32115/32094c 0.1s  tg=2 1.9t/s acc=100% dl=2.0  ttft=1.2s  end=stop  hit=56.7%  pcie=0.0%",
+  "[server] s7 done  pp=32115/32094c 0.1s  tg=2 2.6t/s acc=100% dl=2.0  ttft=1.2s  end=stop  hit=56.7%  pcie=0.0%",
+  "[server] s5 done  pp=32121/32100c 0.1s  tg=2 3.2t/s acc=100% dl=2.0  ttft=1.2s  end=stop  hit=56.7%  pcie=0.0%",
+  "[server] s12 done  pp=32116/32095c 0.1s  tg=2 10.0t/s acc=100% dl=2.0  ttft=1.2s  end=stop  hit=56.7%  pcie=0.0%",
+  "[server] s9 done  pp=32121/32100c 0.1s  tg=2 5.9t/s acc=100% dl=2.0  ttft=1.2s  end=stop  hit=56.7%  pcie=0.0%",
+  "[server] s1 done  pp=32115/32094c 0.1s  tg=2 34.2t/s acc=100% dl=2.0  ttft=1.2s  end=stop  hit=56.7%  pcie=0.0%",
+  "[server] s6 done  pp=32121/32100c 0.1s  tg=2 2.2t/s acc=100% dl=2.0  ttft=1.2s  end=stop  hit=56.7%  pcie=0.0%",
+  "[server] s13 done  pp=32116/32095c 0.1s  tg=2 4.1t/s acc=100% dl=2.0  ttft=1.2s  end=stop  hit=56.7%  pcie=0.0%",
+  "[server] s1 done  pp=32117/32096c 0.2s  tg=2 30.3t/s acc=100% dl=2.0  ttft=2.0s  end=stop  hit=55.2%  pcie=0.0%",
+  "[server] s2 done  pp=32121/32100c 0.1s  tg=2 1.7t/s acc=100% dl=2.0  ttft=2.0s  end=stop  hit=54.8%  pcie=0.0%",
+  "[server] s10 done  pp=32117/32096c 0.1s  tg=2 1.5t/s acc=100% dl=2.0  ttft=2.0s  end=stop  hit=54.8%  pcie=0.0%",
+  "[server] s15 done  pp=32177/32156c 0.2s  tg=2 1.4t/s acc=100% dl=2.0  ttft=2.0s  end=stop  hit=54.8%  pcie=0.0%",
+  "[server] s16 done  pp=32117/32096c 0.1s  tg=2 1.2t/s acc=100% dl=2.0  ttft=2.0s  end=stop  hit=54.8%  pcie=0.0%",
+  "[server] s8 done  pp=32121/32100c 0.1s  tg=2 1.1t/s acc=100% dl=2.0  ttft=2.0s  end=stop  hit=54.8%  pcie=0.0%",
+  "[server] s3 done  pp=32117/32096c 0.2s  tg=2 3.1t/s acc=100% dl=2.0  ttft=2.0s  end=stop  hit=54.8%  pcie=0.0%",
+  "[server] s14 done  pp=32116/32095c 0.1s  tg=2 1.1t/s acc=100% dl=2.0  ttft=2.0s  end=stop  hit=54.8%  pcie=0.0%"
+ ]
+}

@@ -1,0 +1,829 @@
+{
+ "label": "fn_q40_s16",
+ "pack": "D:\\Qwen3.8-FN-UD-IQ1_S.basalt",
+ "pack_bytes": 70405386113,
+ "flags": [
+  "--max-running",
+  "16",
+  "--max-context",
+  "262144",
+  "--kv",
+  "q4_0",
+  "--prefill",
+  "8192",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8082"
+ ],
+ "scen": "p16,hot16,conv8",
+ "gen": 128,
+ "rows": [
+  {
+   "scenario": "p16",
+   "n": 16,
+   "wall": 112.29,
+   "agg_tps": 18.24,
+   "prompt_tokens": 512271,
+   "cached_tokens": 0,
+   "ttft_ms": [
+    7097.9,
+    6160.8,
+    7029.9,
+    6781.9,
+    6899.9,
+    6963.6,
+    6921.4,
+    7086.1,
+    7070.4,
+    6905.9,
+    7049.3,
+    6893.6,
+    7104.4,
+    7007.2,
+    7150.5,
+    7061.4
+   ],
+   "decode_median": 53.2,
+   "decode_min": 32.2,
+   "decode_sum": 867.4,
+   "reqs": [
+    {
+     "text": "Based on the code provided, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Potential Null Pointer Dereference in `llama_verify_hadamard_graph`\n\n**Location:** `llama_verify_hadamard_graph` function (lines ~30-80)\n\n**Bug Description:**\nThe function `llama_verify_hadamard_graph` accesses `node->src[0]` and `node->src[1]` without checking if they are null. While `GGML_OP_GET_ROWS`, `GGML_OP_MUL_MAT`, and `GGML_OP_MUL_MAT_ID` typically have",
+     "wall": 36.617,
+     "prompt_n": 32017,
+     "cache_n": 0,
+     "ttft_ms": 7097.9,
+     "prefill_tps": 4510.8,
+     "gen_n": 128,
+     "decode_tps": 53.2,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, specifically the `llama_context::decode` function and the `llama_context::set_embeddings_nextn_dev` function, a likely failure scenario involves **race conditions or synchronization errors when using device-side embeddings (`embeddings_nextn_dev`) in a multi-threaded or asynchronous context**, or potentially **buffer overflows/underflows if `n_outputs` and `n_tokens` are not correctly aligned during the extraction of `h_nextn` rows**.\n\nHowever, looking closely at `llama_context::decode`, there is a specific logic path for `embeddings_nextn_dev` that relies on `",
+     "wall": 8.768,
+     "prompt_n": 32011,
+     "cache_n": 0,
+     "ttft_ms": 6160.8,
+     "prefill_tps": 5195.9,
+     "gen_n": 128,
+     "decode_tps": 50.0,
+     "finish": "length"
+    },
+    {
+     "text": "Here is a summary of the design of the `llama_context` and `llama_kv_cache` modules in 10 bullet points:\n\n1.  **Unified Context Management**: The `llama_context` class serves as the central orchestrator, managing model execution, memory state, sampling, and backend scheduling, while `llama_kv_cache` specifically handles Key-Value cache storage and manipulation.\n2.  **Backend Abstraction & Scheduling**: The system uses `ggml_backend_sched` to dynamically assign graph nodes to available hardware backends (CPU, GPU, etc.), supporting multi-device execution and handling tensor splits",
+     "wall": 29.522,
+     "prompt_n": 32011,
+     "cache_n": 0,
+     "ttft_ms": 7029.9,
+     "prefill_tps": 4553.5,
+     "gen_n": 128,
+     "decode_tps": 52.8,
+     "finish": "length"
+    },
+    {
+     "text": "To reduce memory usage in `llama_context::opt_epoch_iter`, we can optimize the allocation of the `ctx_compute_opt` context.\n\nCurrently, the code allocates a new `ggml_context` for every micro-batch iteration inside the `do-while` loop. This context is used to prepare the optimizer graph (`ggml_opt_prepare_alloc`). Since the graph structure and size are generally consistent across iterations (or at least the overhead can be reused), allocating and freeing this context repeatedly causes unnecessary memory churn and peak memory usage spikes due to fragmentation or temporary allocations.\n\nA more efficient approach is to allocate the `ctx_compute",
+     "wall": 23.905,
+     "prompt_n": 32017,
+     "cache_n": 0,
+     "ttft_ms": 6781.9,
+     "prefill_tps": 4720.9,
+     "gen_n": 128,
+     "decode_tps": 33.2,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the provided C++ code from `llama.cpp`, here is the step-by-step data flow between the KV Cache (`llama_kv_cache`), the Graph Builder (`llama-graph.cpp`), and the execution context (`llama_kv_cache_context`).\n\n### 1. Initialization & Batch Preparation\n**Component:** `llama_kv_cache`\n**Method:** `init_batch()`\n\n1.  **Batch Splitting:** The KV cache receives a `llama_batch_allocr`. It splits the incoming tokens into smaller **micro-batches** (`llama_ubatch`) based on the cache size and constraints (e",
+     "wall": 50.463,
+     "prompt_n": 32011,
+     "cache_n": 0,
+     "ttft_ms": 6899.9,
+     "prefill_tps": 4639.3,
+     "gen_n": 128,
+     "decode_tps": 57.1,
+     "finish": "length"
+    },
+    {
+     "text": "The faulty branch is located in the `llm_graph_input_pos::set_input` function within `llama-graph.cpp`.\n\nThe bug occurs when processing a **mixed ubatch** (containing both text tokens and embeddings) with a specific RoPE section order (e.g., `LLAMA_ROPE_SECTION_ORDER_ZYXT`). The code attempts to reorder the position data from the input format `[t, y, x, z]` to the internal format expected by the model. However, it incorrectly assumes that for text tokens, the position data is stored in the same slot order as embeddings, or it fails to correctly map",
+     "wall": 15.545,
+     "prompt_n": 32012,
+     "cache_n": 0,
+     "ttft_ms": 6963.6,
+     "prefill_tps": 4597.0,
+     "gen_n": 128,
+     "decode_tps": 55.2,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Incorrect Memory Size Calculation in `llm_graph_result::reset()`\n**Location:** `llm_graph_result::reset()`\n\n**Bug Description:**\nThe calculation for `meta_size` uses `ggml_graph_overhead_custom(max_nodes, false)`. However, `ggml_graph_overhead_custom` typically calculates the overhead for the graph structure itself (nodes, grads, etc.), but `ggml_init` requires enough memory for the *tensor metadata* (which is `ggml_tensor_overhead() * max_nodes",
+     "wall": 65.957,
+     "prompt_n": 32017,
+     "cache_n": 0,
+     "ttft_ms": 6921.4,
+     "prefill_tps": 4625.8,
+     "gen_n": 128,
+     "decode_tps": 33.1,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, specifically the `build_attn_mha` function, there is a critical bug in how the query tensor `q` is viewed when splitting the batch into streams.\n\nThe comment in the code explicitly highlights the issue:\n```cpp\n// q->nb[3]/n_stream only equals that for a contiguous q; nope-only MLA (glm5-next) passes a permuted\n// q_absorbed where nb[3] != ne[2]*nb[2], so using nb[3] read another head's queries for streams s >= 1.\n```\n\nThe current implementation uses",
+     "wall": 85.496,
+     "prompt_n": 32011,
+     "cache_n": 0,
+     "ttft_ms": 7086.1,
+     "prefill_tps": 4517.4,
+     "gen_n": 128,
+     "decode_tps": 54.9,
+     "finish": "length"
+    },
+    {
+     "text": "Here is a summary of the design of this module in 10 bullet points:\n\n1.  **Graph-Based Computation**: The module constructs a computational graph using `ggml` tensors, defining nodes for inputs, weights, and operations (like attention, FFN, and normalization) to enable efficient execution and backend scheduling.\n2.  **Modular Attention Implementations**: It supports diverse attention mechanisms, including standard Multi-Head Attention (MHA), Multi-Query Attention (MQA), and specialized variants like Sliding Window Attention (SWA), DeepSeek Sparse Attention (DSA), and Multi-Scale Attention (MS",
+     "wall": 43.539,
+     "prompt_n": 32012,
+     "cache_n": 0,
+     "ttft_ms": 7070.4,
+     "prefill_tps": 4527.6,
+     "gen_n": 128,
+     "decode_tps": 57.2,
+     "finish": "length"
+    },
+    {
+     "text": "The provided code snippet contains the implementation of `llama_model_base::load_tensors` and related helper functions in `llama-model.cpp`. It does not contain `llama-context.cpp`. However, based on the context of `llama_model_base::load_tensors`, a common source of memory overhead in `llama.cpp` is the storage of `tensor_split` and `tensor_buft_overrides` or the way `buft_list_t` (which is `std::vector<std::pair<ggml_backend_dev_t, ggml_backend_buffer_type_t>>`) is constructed and stored in `llama_model::impl`.",
+     "wall": 57.398,
+     "prompt_n": 32017,
+     "cache_n": 0,
+     "ttft_ms": 6905.9,
+     "prefill_tps": 4636.2,
+     "gen_n": 128,
+     "decode_tps": 56.8,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the provided C++ code, which appears to be part of the `llama.cpp` inference engine (specifically handling model loading, tensor splitting, and device assignment), here is the step-by-step data flow between the key components.\n\nThe primary goal of this code is to **load a Large Language Model (LLM) from disk (GGUF format) into memory, split its tensors across multiple devices (CPU/GPU) for parallel processing, and prepare the metadata required for the inference graph.**\n\n### 1. Initialization & Configuration (`llama_model::llama_model`)\n*   **Input:** `ll",
+     "wall": 71.365,
+     "prompt_n": 32011,
+     "cache_n": 0,
+     "ttft_ms": 7049.3,
+     "prefill_tps": 4541.0,
+     "gen_n": 128,
+     "decode_tps": 57.7,
+     "finish": "length"
+    },
+    {
+     "text": "The faulty branch is located in the `llama_memory_hybrid_idx::clear` method within the file `llama-memory-hybrid-idx.cpp`.\n\nThe code snippet ends abruptly with:\n```cpp\nmem_idx_stale_set(-1\n```\nThis is a syntax error (missing closing parenthesis and semicolon) and likely indicates an incomplete implementation or a copy-paste error where the logic to reset the stale state of the indexer cache was cut off.\n\n**Tool Call:**\n```json\n{\n  \"name\": \"search\",\n  \"arguments\": {\n    \"query\": \"mem_idx_stale",
+     "wall": 79.972,
+     "prompt_n": 32012,
+     "cache_n": 0,
+     "ttft_ms": 6893.6,
+     "prefill_tps": 4643.7,
+     "gen_n": 128,
+     "decode_tps": 32.7,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the provided code snippets, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Memory Leak / Undefined Behavior in `llama_model::create_memory` (LLM_ARCH_DFLASH)\n**File:** `src/llama-model.cpp` (inferred from context)\n**Location:** `case LLM_ARCH_DFLASH:` block within `llama_model::create_memory`.\n\n**Bug Description:**\nIn the `LLM_ARCH_DFLASH` case, if the condition `if (hparams.dsv4_hc_mult > 0 || hparams.n_lora_kv > 0",
+     "wall": 108.363,
+     "prompt_n": 32016,
+     "cache_n": 0,
+     "ttft_ms": 7104.4,
+     "prefill_tps": 4506.5,
+     "gen_n": 128,
+     "decode_tps": 32.9,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, specifically the `llama_vocab_pre_type` handling in `llama-vocab.cpp` and the `llama_model_base` constructor in `llama-model.cpp`, a likely failure mode involves the **Mistral v7 Tekken** special case logic or the **tokenizer regex initialization** for specific pre-types.\n\nHowever, looking closely at the `llama-vocab.cpp` snippet, there is a potential issue in the `llm_tokenizer_bpe_session::tokenize` method regarding **Gemma4/MMBERT** handling or **Soprano** normalization, but the most robust unit",
+     "wall": 94.159,
+     "prompt_n": 32012,
+     "cache_n": 0,
+     "ttft_ms": 7007.2,
+     "prefill_tps": 4568.4,
+     "gen_n": 128,
+     "decode_tps": 32.2,
+     "finish": "length"
+    },
+    {
+     "text": "Here is a summary of the design of this tokenizer module in 10 bullet points:\n\n1.  **Polymorphic Architecture**: The module uses a base `llm_tokenizer` interface with specific implementations for different algorithms (SPM, BPE, WPM, UGM, RWKV, PLaMo2, HybridDNA, Whitespace), allowing the system to handle diverse model architectures via a common API.\n2.  **Session-Based State Management**: Tokenization logic is separated into persistent `tokenizer` objects (holding vocabulary and static data) and transient `tokenizer_session` objects (holding per-call state like symbol",
+     "wall": 101.277,
+     "prompt_n": 32012,
+     "cache_n": 0,
+     "ttft_ms": 7150.5,
+     "prefill_tps": 4476.9,
+     "gen_n": 128,
+     "decode_tps": 32.6,
+     "finish": "length"
+    },
+    {
+     "text": "```diff\ndiff --git a/src/llama-vocab.cpp b/src/llama-vocab.cpp\nindex 1234567..89abcdef 100644\n--- a/src/llama-vocab.cpp\n+++ b/src/llama-vocab.cpp\n@@ -1200,7 +1200,7 @@ struct llama_vocab::impl {\n     std::vector<std::string> cache_token_to_piece; // llama_token_to_piece(special = true);\n     using bpe_rank_key = std::pair<std::string_view, std::",
+     "wall": 112.283,
+     "prompt_n": 32072,
+     "cache_n": 0,
+     "ttft_ms": 7061.4,
+     "prefill_tps": 4541.9,
+     "gen_n": 128,
+     "decode_tps": 175.8,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "scenario": "hot16",
+   "n": 16,
+   "wall": 27.18,
+   "agg_tps": 75.36,
+   "prompt_tokens": 64182,
+   "cached_tokens": 448089,
+   "ttft_ms": [
+    68.9,
+    90.5,
+    77.5,
+    69.8,
+    74.8,
+    81.2,
+    84.0,
+    79.2,
+    77.5,
+    78.9,
+    80.4,
+    81.0,
+    38.1,
+    82.9,
+    8948.8,
+    8844.1
+   ],
+   "decode_median": 5.0,
+   "decode_min": 4.9,
+   "decode_sum": 94.3,
+   "reqs": [
+    {
+     "text": "Based on the code provided, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Potential Null Pointer Dereference in `llama_verify_hadamard_graph`\n\n**Location:** `llama_verify_hadamard_graph` function, specifically within the loop iterating over graph nodes.\n\n**Reasoning:**\nIn the block handling `GGML_OP_MUL_MAT` with the `GGML_HINT_SRC0_IS_HADAMARD` hint:\n```cpp\nif (node->op == GGML_OP_MUL_MAT && ((const int32_t *) node->op_params)[1] == GGML_HINT",
+     "wall": 26.342,
+     "prompt_n": 7,
+     "cache_n": 32010,
+     "ttft_ms": 68.9,
+     "prefill_tps": 101.6,
+     "gen_n": 128,
+     "decode_tps": 4.9,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, the specific failure described in the comments occurs in `llama_context::set_embeddings`.\n\n**The Failure Description:**\n> \"the toggle changes the graph shape (pooled: logits only; pooling NONE: the reserve graph outputs all tokens, which crashed ggml_gallocr on the first /completion)\"\n\n**The Fix Implemented:**\nThe code now sets `sched_need_reserve = true` whenever `cparams.embeddings` is toggled. This forces the scheduler to re-allocate buffers for the new graph shape.\n\n**The Unit Test Strategy:**\nTo reproduce the failure (or verify the",
+     "wall": 26.338,
+     "prompt_n": 7,
+     "cache_n": 32004,
+     "ttft_ms": 90.5,
+     "prefill_tps": 77.3,
+     "gen_n": 128,
+     "decode_tps": 4.9,
+     "finish": "length"
+    },
+    {
+     "text": "Here is a summary of the design of the `llama_context` and `llama_kv_cache` modules in 10 bullet points:\n\n1.  **Unified Context Management**: The `llama_context` class serves as the central orchestrator, managing model execution, memory state, sampling, and backend scheduling, while `llama_kv_cache` specifically handles Key-Value cache storage and manipulation.\n2.  **Backend Abstraction & Scheduling**: The system uses `ggml_backend_sched` to dynamically assign graph nodes to available hardware backends (CPU, GPU, etc.), supporting multi-device execution and handling tensor splits",
+     "wall": 26.028,
+     "prompt_n": 7,
+     "cache_n": 32004,
+     "ttft_ms": 77.5,
+     "prefill_tps": 90.3,
+     "gen_n": 128,
+     "decode_tps": 4.9,
+     "finish": "length"
+    },
+    {
+     "text": "To reduce memory usage in `llama_context::opt_epoch_iter`, we can optimize the allocation of the `ctx_compute_opt` context.\n\nCurrently, the code allocates a new `ggml_context` for every micro-batch iteration inside the `do-while` loop. This context is used to prepare the optimizer graph (`ggml_opt_prepare_alloc`). Since the graph structure and size are generally consistent across iterations (or at least, the overhead of creating/destroying the context repeatedly is unnecessary if we can reuse it or allocate it once per batch), we can move the allocation outside the inner loop or reuse the context.\n\n",
+     "wall": 26.34,
+     "prompt_n": 7,
+     "cache_n": 32010,
+     "ttft_ms": 69.8,
+     "prefill_tps": 100.3,
+     "gen_n": 128,
+     "decode_tps": 4.9,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the provided C++ code snippets from `llama.cpp` (specifically `llama-kv-cache.cpp` and `llama-graph.cpp`), here is the step-by-step data flow between the KV Cache, the Graph Builder, and the Execution Engine.\n\nThe system is designed to handle **Key-Value (KV) caching** for Transformer models, managing memory slots, position embeddings, and attention masks efficiently.\n\n### 1. High-Level Architecture\nThe data flow revolves around three main entities:\n1.  **`llama_kv_cache`**: The stateful manager of the KV cache memory (keys",
+     "wall": 26.339,
+     "prompt_n": 7,
+     "cache_n": 32004,
+     "ttft_ms": 74.8,
+     "prefill_tps": 93.6,
+     "gen_n": 128,
+     "decode_tps": 5.0,
+     "finish": "length"
+    },
+    {
+     "text": "The faulty branch is located in the `llm_graph_input_pos::set_input` function within `llama-graph.cpp`.\n\nThe bug occurs when processing a **mixed ubatch** (containing both text tokens and embeddings) with a specific RoPE section order (`LLAMA_ROPE_SECTION_ORDER_ZYXT`). The code incorrectly assumes that for text tokens, the position data is always stored in the standard `[t, y, x, z]` layout, but it fails to account for the fact that the input `ubatch->pos` might already be permuted or that the logic for mapping slots to sections is flawed for",
+     "wall": 26.34,
+     "prompt_n": 7,
+     "cache_n": 32005,
+     "ttft_ms": 81.2,
+     "prefill_tps": 86.2,
+     "gen_n": 128,
+     "decode_tps": 5.0,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the provided code snippet, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Potential Out-of-Bounds Write in `llm_graph_input_moe_ids::set_input`\n\n**Location:** `llm_graph_input_moe_ids::set_input`\n\n**Bug Description:**\nThe function calculates `n_used` and `n_tokens` from the tensor dimensions (`ids->ne[0]` and `ids->ne[1]`). However, it iterates over `n_tokens` and writes to `data[i*n_used + j]`. If the tensor `ids` was allocated with",
+     "wall": 26.336,
+     "prompt_n": 7,
+     "cache_n": 32010,
+     "ttft_ms": 84.0,
+     "prefill_tps": 83.3,
+     "gen_n": 128,
+     "decode_tps": 5.1,
+     "finish": "length"
+    },
+    {
+     "text": "To write a unit test that reproduces the failure described in the code snippet, we need to focus on the specific logic within `llm_graph_context::build_attn_mha`.\n\nThe comment in the code highlights a specific bug:\n> \"q->nb[3]/n_stream only equals that for a contiguous q; nope-only MLA (glm5-next) passes a permuted q_absorbed where nb[3] != ne[2]*nb[2], so using nb[3] read another head's queries for streams s >= 1.\"\n\nThe fix implemented in the code is:\n```cpp\n",
+     "wall": 26.336,
+     "prompt_n": 7,
+     "cache_n": 32004,
+     "ttft_ms": 79.2,
+     "prefill_tps": 88.4,
+     "gen_n": 128,
+     "decode_tps": 5.1,
+     "finish": "length"
+    },
+    {
+     "text": "Here is a summary of the design of this module in 10 bullet points:\n\n1.  **Graph-Based Computation**: The module constructs a computational graph using `ggml` tensors, defining nodes for inputs, weights, and operations (like attention, FFN, and normalization) to enable efficient execution and backend scheduling.\n2.  **Modular Attention Implementations**: It supports diverse attention mechanisms, including standard Multi-Head Attention (MHA), Multi-Query Attention (MQA), and Multi-head Latent Attention (MLA), with specific handling for Key-Value (KV) cache interactions and sliding window attention",
+     "wall": 26.333,
+     "prompt_n": 7,
+     "cache_n": 32005,
+     "ttft_ms": 77.5,
+     "prefill_tps": 90.3,
+     "gen_n": 128,
+     "decode_tps": 5.1,
+     "finish": "length"
+    },
+    {
+     "text": "The provided code snippet is from `llama-model.cpp` and `llama-graph.cpp` (inferred from function names like `llm_graph_context::build_attn` and `llama_model_mapping`). It does not contain `src/llama-context.cpp`.\n\nHowever, based on the visible code in `llama-graph.cpp`, specifically the `build_sampling` function, there is a potential memory optimization opportunity regarding the `res->t_sampled`, `res->t_sampled_probs`, `res->t_sampled_logits`, and `res->t_candidates` vectors.\n\nIn `build_sampling`:\n```cpp",
+     "wall": 26.339,
+     "prompt_n": 7,
+     "cache_n": 32010,
+     "ttft_ms": 78.9,
+     "prefill_tps": 88.7,
+     "gen_n": 128,
+     "decode_tps": 5.0,
+     "finish": "length"
+    },
+    {
+     "text": "This code represents the core logic of **llama.cpp** (specifically a recent version supporting advanced architectures like Qwen3, DeepSeek, and Mamba/SSM hybrids). It handles the **loading, configuration, and distribution of model weights** across hardware devices (CPU/GPU).\n\nHere is the step-by-step data flow, moving from high-level initialization down to low-level memory management.\n\n### 1. High-Level Initialization & Metadata Parsing\n**Entry Point:** `llama_model_base::load_hparams` and `llama_model_base::load_tensors`\n\n1.  **Metadata Extraction (`load_hparams",
+     "wall": 26.335,
+     "prompt_n": 7,
+     "cache_n": 32004,
+     "ttft_ms": 80.4,
+     "prefill_tps": 87.1,
+     "gen_n": 128,
+     "decode_tps": 5.0,
+     "finish": "length"
+    },
+    {
+     "text": "I cannot call external tools or access the internet to search for specific code branches or repositories. I am an AI assistant designed to help with coding tasks, debugging, and explanations based on the information provided in the conversation.\n\nHowever, I can help you debug the code snippet you provided. The code appears to be from `llama.cpp` (specifically `llama-model.cpp` and `llama-memory-hybrid-idx.cpp`).\n\nIf you are experiencing a specific error or bug, please provide:\n1.  **The error message** or unexpected behavior.\n2.  **The specific function or line** you suspect",
+     "wall": 26.234,
+     "prompt_n": 7,
+     "cache_n": 32005,
+     "ttft_ms": 81.0,
+     "prefill_tps": 86.4,
+     "gen_n": 128,
+     "decode_tps": 5.2,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the provided code snippets, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Memory Leak / Undefined Behavior in `llama_model::create_memory` (LLM_ARCH_DFLASH)\n**File:** `src/llama-model.cpp` (inferred from context)\n**Location:** `case LLM_ARCH_DFLASH:` block within `llama_model::create_memory`.\n\n**Bug Description:**\nIn the `LLM_ARCH_DFLASH` case, if the condition `if (hparams.dsv4_hc_mult > 0 || hparams.n_lora_kv > 0",
+     "wall": 26.333,
+     "prompt_n": 7,
+     "cache_n": 32009,
+     "ttft_ms": 38.1,
+     "prefill_tps": 183.7,
+     "gen_n": 128,
+     "decode_tps": 5.0,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, specifically the `llama_vocab_pre_type` handling in `llama-vocab.cpp` and the `llama_model_base` constructor in `llama-model.cpp`, a likely failure scenario involves the **Mistral v7 Tekken** special case logic.\n\nThe code snippet at the beginning of `llama-model.cpp` shows:\n```cpp\nllama_vocab_pre_type pre_type = model->vocab.get_pre_type();\nif (!name && pre_type == LLAMA_VOCAB_PRE_TYPE_TEKKEN && model->layers.size() == 40) {\n    return \"",
+     "wall": 26.336,
+     "prompt_n": 7,
+     "cache_n": 32005,
+     "ttft_ms": 82.9,
+     "prefill_tps": 84.4,
+     "gen_n": 128,
+     "decode_tps": 5.1,
+     "finish": "length"
+    },
+    {
+     "text": "Here is a summary of the tokenizer module design in 10 bullet points:\n\n1.  **Polymorphic Architecture**: The module uses a base `llm_tokenizer` interface with specific implementations for different algorithms (SPM, BPE, WPM, UGM, RWKV, PLaMo2), allowing the system to handle diverse model architectures via a common API.\n2.  **Session-Based State Management**: Tokenization logic is separated into persistent `tokenizer` objects (holding vocabulary and static data) and transient `tokenizer_session` objects (holding per-call state like symbol chains and work queues), ensuring thread safety",
+     "wall": 27.169,
+     "prompt_n": 32012,
+     "cache_n": 0,
+     "ttft_ms": 8948.8,
+     "prefill_tps": 3577.2,
+     "gen_n": 128,
+     "decode_tps": 16.3,
+     "finish": "length"
+    },
+    {
+     "text": "The provided code snippet is from `llama-vocab.cpp` (or similar tokenizer implementation file), not `llama-context.cpp`. The task asks to propose a minimal patch to reduce memory usage based on the provided code.\n\nLooking at the `llama_vocab::impl` structure and the `load` function, there is a significant memory inefficiency in how `cache_token_to_piece` is built and stored.\n\n1.  **`cache_token_to_piece`**: This is a `std::vector<std::string>`. For large vocabularies (e.g., 128k or 256k",
+     "wall": 26.817,
+     "prompt_n": 32072,
+     "cache_n": 0,
+     "ttft_ms": 8844.1,
+     "prefill_tps": 3626.4,
+     "gen_n": 128,
+     "decode_tps": 7.8,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "scenario": "conv8_t1",
+   "n": 8,
+   "wall": 56.71,
+   "agg_tps": 18.06,
+   "prompt_tokens": 224103,
+   "cached_tokens": 32004,
+   "ttft_ms": [
+    7529.3,
+    6933.2,
+    7369.5,
+    11583.6,
+    7077.5,
+    7905.0,
+    7169.6,
+    109.0
+   ],
+   "decode_median": 30.9,
+   "decode_min": 19.5,
+   "decode_sum": 371.8,
+   "reqs": [
+    {
+     "text": "Based on the code provided, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Potential Null Pointer Dereference in `llama_verify_hadamard_graph`\n\n**Location:** `llama_verify_hadamard_graph` function, specifically within the loop iterating over graph nodes.\n\n**Reasoning:**\nIn the block handling `GGML_OP_MUL_MAT` with the `GGML_HINT_SRC0_IS_HADAMARD` hint:\n```cpp\nif (node->op == GGML_OP_MUL_MAT && ((const int32_t *) node->op_params)[1] == GGML_HINT",
+     "wall": 12.606,
+     "prompt_n": 32017,
+     "cache_n": 0,
+     "ttft_ms": 7529.3,
+     "prefill_tps": 4252.3,
+     "gen_n": 128,
+     "decode_tps": 25.3,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, specifically the `llama_context::decode` function and the `llama_context::set_embeddings_nextn_dev` function, a likely failure scenario involves **race conditions or synchronization errors when using device-side embeddings (`embeddings_nextn_dev`) with backend sampling or specific batch configurations**.\n\nHowever, looking closely at `set_embeddings_nextn_dev`, there is a specific validation check:\n```cpp\nif (value && (!cparams.embeddings_nextn || cparams.embeddings_nextn_masked)) {\n    return false;\n}\n```\nAnd in `decode`:\n```cpp\nconst",
+     "wall": 44.637,
+     "prompt_n": 32011,
+     "cache_n": 0,
+     "ttft_ms": 6933.2,
+     "prefill_tps": 4617.1,
+     "gen_n": 128,
+     "decode_tps": 32.2,
+     "finish": "length"
+    },
+    {
+     "text": "Here is a summary of the design of the `llama_context` and `llama_kv_cache` modules in 10 bullet points:\n\n1.  **Unified Context Management**: The `llama_context` class serves as the central orchestrator, managing model execution, memory state, sampling, and backend scheduling, while `llama_kv_cache` specifically handles Key-Value storage and sequence position tracking.\n2.  **Backend Abstraction & Scheduling**: The system uses `ggml_backend_sched` to dynamically assign graph nodes to available hardware backends (CPU, GPU, etc.), supporting multi-device execution and handling tensor",
+     "wall": 30.713,
+     "prompt_n": 32011,
+     "cache_n": 0,
+     "ttft_ms": 7369.5,
+     "prefill_tps": 4343.7,
+     "gen_n": 128,
+     "decode_tps": 30.9,
+     "finish": "length"
+    },
+    {
+     "text": "To reduce memory usage in `llama_context::opt_epoch_iter`, we can optimize the allocation of the `ctx_compute_opt` context.\n\nCurrently, the code allocates a new `ggml_context` for every micro-batch iteration inside the `do-while` loop. This context is used to prepare the optimizer graph (`ggml_opt_prepare_alloc`). Since the graph structure and size are generally consistent across iterations (or at least the overhead can be reused), allocating and freeing this context repeatedly causes unnecessary memory churn and peak memory usage spikes due to fragmentation or temporary allocations.\n\nHowever, looking closely at `ggml_opt_prepare_alloc",
+     "wall": 23.604,
+     "prompt_n": 32017,
+     "cache_n": 0,
+     "ttft_ms": 11583.6,
+     "prefill_tps": 2764.0,
+     "gen_n": 128,
+     "decode_tps": 28.7,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the provided C++ code from `llama.cpp`, here is the step-by-step data flow between the KV Cache (`llama_kv_cache`), the Graph Builder (`llama-graph.cpp`), and the execution context (`llama_kv_cache_context`).\n\n### 1. Initialization & Batch Preparation\n**Component:** `llama_kv_cache`\n**Method:** `init_batch()`\n\n1.  **Batch Splitting:** The cache receives a `llama_batch_allocr`. It splits the incoming tokens into smaller `llama_ubatch` units (micro-batches) based on the `n_ubatch` limit",
+     "wall": 35.973,
+     "prompt_n": 32011,
+     "cache_n": 0,
+     "ttft_ms": 7077.5,
+     "prefill_tps": 4522.9,
+     "gen_n": 128,
+     "decode_tps": 56.0,
+     "finish": "length"
+    },
+    {
+     "text": "The faulty branch is located in the `llm_graph_input_pos::set_input` function within `llama-graph.cpp`.\n\nThe bug occurs when processing a **mixed ubatch** (containing both text tokens and embeddings) with a specific RoPE section order (`LLAMA_ROPE_SECTION_ORDER_ZYXT`). The code incorrectly assumes that for text tokens, the position data is always stored in the standard `[t, y, x, z]` layout, but it fails to account for the fact that the input `ubatch->pos` might already be permuted or that the logic for mapping slots to sections is flawed for",
+     "wall": 56.709,
+     "prompt_n": 32012,
+     "cache_n": 0,
+     "ttft_ms": 7905.0,
+     "prefill_tps": 4049.6,
+     "gen_n": 128,
+     "decode_tps": 158.8,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, here are three concrete bugs identified with file-level reasoning:\n\n### 1. Race Condition / Data Corruption in `llm_graph_input_moe_ids::set_input`\n\n**Location:** `llm_graph_input_moe_ids::set_input`\n\n**Bug Description:**\nThe function initializes a random number generator (`std::mt19937 rng`) using `ubatch->pos[0]` as the seed. However, `ubatch->pos` is an array of positions for *all* tokens in the batch. If the batch contains multiple sequences or if the position of the",
+     "wall": 54.406,
+     "prompt_n": 32017,
+     "cache_n": 0,
+     "ttft_ms": 7169.6,
+     "prefill_tps": 4465.7,
+     "gen_n": 128,
+     "decode_tps": 19.5,
+     "finish": "length"
+    },
+    {
+     "text": "Based on the code provided, specifically the `build_attn_mha` function, there is a critical bug in how the query tensor `q` is viewed when multiple streams are present (`n_stream > 1`).\n\nThe comment in the code explicitly highlights the issue:\n```cpp\n// q->nb[3]/n_stream only equals that for a contiguous q; nope-only MLA (glm5-next) passes a permuted\n// q_absorbed where nb[3] != ne[2]*nb[2], so using nb[3] read another head's queries for streams s >= 1.\n```",
+     "wall": 54.249,
+     "prompt_n": 7,
+     "cache_n": 32004,
+     "ttft_ms": 109.0,
+     "prefill_tps": 64.2,
+     "gen_n": 128,
+     "decode_tps": 20.4,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "scenario": "conv8_t2",
+   "n": 8,
+   "wall": 7.26,
+   "agg_tps": 141.01,
+   "prompt_tokens": 328,
+   "cached_tokens": 257123,
+   "ttft_ms": [
+    246.4,
+    207.6,
+    241.2,
+    257.5,
+    242.1,
+    210.0,
+    215.5,
+    211.4
+   ],
+   "decode_median": 22.2,
+   "decode_min": 20.0,
+   "decode_sum": 184.1,
+   "reqs": [
+    {
+     "text": "The test failure is caused by a null pointer dereference in `llama_verify_hadamard_graph`. When the code checks for the `GGML_HINT_SRC0_IS_HADAMARD` flag, it directly casts `node->op_params` to an integer pointer and accesses index `[1]` without verifying that `op_params` is non-null. If a `GGML_OP_MUL_MAT` node is created without parameters (which is valid in ggml), this cast results in undefined behavior or a crash. The fix is to add a null check for `node->op_params` before accessing its contents.\n\n```cpp\n",
+     "wall": 6.7,
+     "prompt_n": 41,
+     "cache_n": 32144,
+     "ttft_ms": 246.4,
+     "prefill_tps": 166.4,
+     "gen_n": 128,
+     "decode_tps": 20.0,
+     "finish": "length"
+    },
+    {
+     "text": "The failure occurs because `llama_context::set_embeddings_nextn_dev` returns `false` if `cparams.embeddings_nextn_masked` is true, but the test likely attempts to enable device embeddings while the default or previous state had masking enabled (or vice versa, depending on initialization order), causing the allocation to fail silently or return false, leading to a subsequent assertion or logic error in `decode` when it tries to access `h_nextn_dev` which remains null. Additionally, `h_nextn_dev_alloc` is called inside `set_embeddings_nextn_dev`, but if the initial call to `set_embeddings_nextn",
+     "wall": 6.917,
+     "prompt_n": 41,
+     "cache_n": 32138,
+     "ttft_ms": 207.6,
+     "prefill_tps": 197.5,
+     "gen_n": 128,
+     "decode_tps": 20.0,
+     "finish": "length"
+    },
+    {
+     "text": "The failure is caused by a syntax error in the `llama_kv_cache::prepare` function. The code attempts to return an empty vector `{}` when the preparation fails, but the function signature expects a `slot_info_vec_t` (which is likely a `std::vector<slot_info>`), and the closing brace for the `if (!success)` block is missing, leaving the function body incomplete and causing a compilation error.\n\nHere is the patch to fix the syntax error:\n\n```cpp\n// ... (previous code)\n\n    if (!success) {\n        return {};\n    }\n\n    return res;\n",
+     "wall": 6.828,
+     "prompt_n": 41,
+     "cache_n": 32138,
+     "ttft_ms": 241.2,
+     "prefill_tps": 170.0,
+     "gen_n": 128,
+     "decode_tps": 21.2,
+     "finish": "length"
+    },
+    {
+     "text": "The failure is caused by a memory leak and potential use-after-free in `llama_context::opt_epoch_iter`. The `ctx_compute_opt` context is allocated inside the `do-while` loop for each micro-batch, but `ggml_opt_prepare_alloc` and `ggml_opt_alloc` may retain references to tensors or metadata within this context. While `ggml_free(ctx_compute_opt)` is called at the end of the iteration, if `ggml_opt_eval` or subsequent operations rely on the context being alive during the evaluation, or if the optimizer state (`opt_ctx`) holds pointers into this temporary context, freeing it",
+     "wall": 6.828,
+     "prompt_n": 41,
+     "cache_n": 32144,
+     "ttft_ms": 257.5,
+     "prefill_tps": 159.2,
+     "gen_n": 128,
+     "decode_tps": 25.4,
+     "finish": "length"
+    },
+    {
+     "text": "The failure is caused by a **missing closing brace `}`** at the very end of the provided code snippet. The `llama_kv_cache_context::get_prev_tokens` method (and potentially the class definition itself, depending on where the snippet was cut) is incomplete, leading to a compilation error (syntax error) which results in exit code 1. Additionally, the `llm_graph_input_out_ids::set_input` function is cut off mid-sentence (`int n_outputs =`), which would also cause a compilation failure.\n\nTo patch this, we must complete the `llm_graph_input_out_ids::set_input`",
+     "wall": 7.111,
+     "prompt_n": 41,
+     "cache_n": 32138,
+     "ttft_ms": 242.1,
+     "prefill_tps": 169.4,
+     "gen_n": 128,
+     "decode_tps": 21.2,
+     "finish": "length"
+    },
+    {
+     "text": "The failure occurs in `llm_graph_input_pos::set_input` when processing a mixed ubatch (containing both text tokens and embeddings) with a non-standard RoPE section order (e.g., `LLAMA_ROPE_SECTION_ORDER_ZYXT`). The code incorrectly assumes that text tokens always have their position data stored in the standard `[t, y, x, z]` layout within `ubatch->pos`, but for mixed batches, the position array is structured to accommodate the embedding layout. Specifically, the logic `pos_data[s*n_tokens + i] = ubatch->pos[slot*n_tokens + i]` fails",
+     "wall": 7.259,
+     "prompt_n": 41,
+     "cache_n": 32139,
+     "ttft_ms": 210.0,
+     "prefill_tps": 195.2,
+     "gen_n": 128,
+     "decode_tps": 22.2,
+     "finish": "length"
+    },
+    {
+     "text": "The test failure is caused by a logic error in `llm_graph_input_moe_ids::set_input`. The function initializes the random number generator (`std::mt19937`) using `ubatch->pos[0]` as the seed. However, `ubatch->pos` is an array of positions for all tokens in the batch, and `pos[0]` is not guaranteed to be unique or stable across different batches or even within the same batch if the first token's position changes. More critically, the loop `for (int64_t i = 0; i < n_tokens; ++",
+     "wall": 6.256,
+     "prompt_n": 41,
+     "cache_n": 32144,
+     "ttft_ms": 215.5,
+     "prefill_tps": 190.3,
+     "gen_n": 128,
+     "decode_tps": 30.1,
+     "finish": "length"
+    },
+    {
+     "text": "The failure occurs because `build_attn_mha` incorrectly calculates the stride for the stream dimension when splitting the query tensor `q` into multiple streams. It uses `q->nb[3] / n_stream` as the stride, which is only valid if `q` is contiguous in the last dimension. For permuted tensors (common in MLA architectures like GLM5-Next), `nb[3]` does not equal `ne[2] * nb[2]`, causing the view to read incorrect memory offsets for streams beyond the first one. The fix is to calculate the correct stride based on the number of tokens",
+     "wall": 6.607,
+     "prompt_n": 41,
+     "cache_n": 32138,
+     "ttft_ms": 211.4,
+     "prefill_tps": 193.9,
+     "gen_n": 128,
+     "decode_tps": 24.0,
+     "finish": "length"
+    }
+   ]
+  }
+ ],
+ "boot_seconds": 24.7,
+ "startup": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] auto     ram-experts=32.7GB pool-affinity=auto pool=15",
+  "[server] ram      floor 6.4 GiB (0.0 file cache) of 94.5 GiB free, 0.0 GiB experts on SSD, RAM copy target 22.0 GiB",
+  "[server] placed   ram 22.3GiB 11.7s",
+  "[server] placed   cuda0 13.4GiB 12.0s",
+  "[server] kv       0.3/9.0GiB cuda0 elastic slots=16 ceiling=1031168",
+  "[server] slots    slots 16 \u00d7 up to 262144 ctx, others queue"
+ ],
+ "status": {
+  "service": "basalt",
+  "model": "Qwen3.8-Flash-Next UD-IQ1_S",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.7.2",
+  "started": 1797223317,
+  "uptime_s": 23,
+  "cache_max_tokens": 262144,
+  "context": {
+   "native": 262144,
+   "max_positions": 262144,
+   "elastic_kv_ceiling": 1025024
+  },
+  "concurrency": {
+   "serving": 16,
+   "requested": 16,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": false,
+   "available": false,
+   "error": null
+  },
+  "activity": {
+   "requests": 0,
+   "in_flight": 0,
+   "last_request_at": 1797223317
+  },
+  "last_timings": null,
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797223341,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 14971.0,
+    "total_mib": 16303.0,
+    "util_pct": 100,
+    "temp_c": 53,
+    "power_w": 274.574
+   },
+   "ram": {
+    "used_gib": 43.0,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "Qwen3.8-Flash-Next UD-IQ1_S",
+    "object": "model",
+    "created": 1797223317,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 262144
+    },
+    "architecture": {
+     "input_modalities": [
+      "text"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    }
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "done_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] s1 done  pp=26/0c 0.1s  tg=128 184.7t/s acc=73% dl=2.5  ttft=0.2s  end=length  hit=79.8%  pcie=0.0%",
+  "[server] s2 done  pp=26/0c 0.1s  tg=128 204.4t/s acc=56% dl=2.5  ttft=0.2s  end=length  hit=90.2%  pcie=0.0%",
+  "[server] s1 done  pp=26/0c 0.1s  tg=128 214.8t/s acc=62% dl=2.5  ttft=0.2s  end=length  hit=90.2%  pcie=0.0%",
+  "[server] s4 done  pp=32011/0c 6.2s 5196t/s  tg=128 50.0t/s acc=60% dl=2.0  ttft=6.2s  end=length  hit=78.2%  pcie=0.0%",
+  "[server] s5 done  pp=32012/0c 7.0s 4597t/s  tg=128 55.2t/s acc=73% dl=2.5  ttft=14.8s  end=length  hit=81.1%  pcie=0.0%",
+  "[server] s6 done  pp=32017/0c 6.8s 4721t/s  tg=128 33.2t/s acc=62% dl=2.1  ttft=21.6s  end=length  hit=82.7%  pcie=0.0%",
+  "[server] s7 done  pp=32011/0c 7.0s 4554t/s  tg=128 52.8t/s acc=62% dl=2.3  ttft=28.8s  end=length  hit=79.7%  pcie=0.0%",
+  "[server] s8 done  pp=32017/0c 7.1s 4511t/s  tg=128 53.2t/s acc=75% dl=2.8  ttft=35.8s  end=length  hit=70.8%  pcie=0.0%",
+  "[server] s9 done  pp=32012/0c 7.1s 4528t/s  tg=128 57.2t/s acc=72% dl=2.6  ttft=42.8s  end=length  hit=79.8%  pcie=0.0%",
+  "[server] s10 done  pp=32011/0c 6.9s 4639t/s  tg=128 57.1t/s acc=65% dl=2.5  ttft=49.8s  end=length  hit=83.0%  pcie=0.0%",
+  "[server] s11 done  pp=32017/0c 6.9s 4636t/s  tg=128 56.8t/s acc=70% dl=2.5  ttft=56.7s  end=length  hit=80.5%  pcie=0.0%",
+  "[server] s12 done  pp=32017/0c 6.9s 4626t/s  tg=128 33.1t/s acc=67% dl=2.2  ttft=63.6s  end=length  hit=78.8%  pcie=0.0%",
+  "[server] s13 done  pp=32011/0c 7.0s 4541t/s  tg=128 57.7t/s acc=76% dl=2.6  ttft=70.7s  end=length  hit=80.1%  pcie=0.0%",
+  "[server] s14 done  pp=32012/0c 6.9s 4644t/s  tg=128 32.7t/s acc=71% dl=2.7  ttft=77.6s  end=length  hit=69.9%  pcie=0.0%",
+  "[server] s15 done  pp=32011/0c 7.1s 4517t/s  tg=128 54.9t/s acc=74% dl=3.7  ttft=84.8s  end=length  hit=70.2%  pcie=0.0%",
+  "[server] s16 done  pp=32012/0c 7.0s 4568t/s  tg=128 32.2t/s acc=49% dl=1.8  ttft=91.7s  end=length  hit=80.6%  pcie=0.0%",
+  "[server] s4 done  pp=32012/0c 7.2s 4477t/s  tg=128 32.6t/s acc=60% dl=1.9  ttft=98.9s  end=length  hit=78.0%  pcie=0.0%",
+  "[server] s5 done  pp=32016/0c 7.1s 4506t/s  tg=128 32.9t/s acc=66% dl=2.5  ttft=106.0s  end=length  hit=74.3%  pcie=0.0%",
+  "[server] s6 done  pp=32072/0c 7.1s 4542t/s  tg=128 175.8t/s acc=80% dl=3.0  ttft=111.6s  end=length  hit=75.1%  pcie=0.0%",
+  "[server] s7 done  pp=32011/32004c 0.1s  tg=128 4.9t/s acc=100% dl=1.0  ttft=0.1s  end=length  hit=48.9%  pcie=0.0%",
+  "[server] s1 done  pp=32012/32005c 0.1s  tg=128 5.2t/s  ttft=1.4s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s4 done  pp=32012/32005c 0.1s  tg=128 5.1t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s8 done  pp=32011/32004c 0.1s  tg=128 4.9t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s15 done  pp=32017/32010c 0.1s  tg=128 5.1t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s5 done  pp=32016/32009c 0.0s  tg=128 5.0t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s14 done  pp=32011/32004c 0.1s  tg=128 5.0t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s6 done  pp=32011/32004c 0.1s  tg=128 5.1t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s9 done  pp=32017/32010c 0.1s  tg=128 4.9t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s16 done  pp=32012/32005c 0.1s  tg=128 5.1t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s11 done  pp=32011/32004c 0.1s  tg=128 5.0t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s13 done  pp=32012/32005c 0.1s  tg=128 5.0t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s10 done  pp=32017/32010c 0.1s  tg=128 4.9t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s12 done  pp=32017/32010c 0.1s  tg=128 5.0t/s  ttft=3.1s  end=length  hit=48.8%  pcie=0.0%",
+  "[server] s2 done  pp=32072/0c 8.8s 3626t/s  tg=128 7.8t/s acc=77% dl=1.2  ttft=12.0s  end=length  hit=47.8%  pcie=0.0%",
+  "[server] s3 done  pp=32012/0c 8.9s 3577t/s  tg=128 16.3t/s acc=63% dl=1.3  ttft=19.4s  end=length  hit=46.7%  pcie=0.0%",
+  "[server] s9 done  pp=32017/0c 7.5s 4252t/s  tg=128 25.3t/s acc=65% dl=2.6  ttft=9.5s  end=length  hit=43.8%  pcie=0.0%",
+  "[server] s10 done  pp=32017/0c 11.6s 2764t/s  tg=128 28.7t/s acc=60% dl=1.8  ttft=21.2s  end=length  hit=78.7%  pcie=0.0%",
+  "[server] s7 done  pp=32011/0c 7.4s 4344t/s  tg=128 30.9t/s acc=59% dl=2.1  ttft=28.1s  end=length  hit=79.9%  pcie=0.0%",
+  "[server] s4 done  pp=32011/0c 7.1s 4523t/s  tg=128 56.0t/s acc=64% dl=2.1  ttft=35.2s  end=length  hit=84.7%  pcie=0.0%",
+  "[server] s8 done  pp=32011/0c 6.9s 4617t/s  tg=128 32.2t/s acc=53% dl=2.1  ttft=42.2s  end=length  hit=77.5%  pcie=0.0%",
+  "[server] s12 done  pp=32011/32004c 0.1s  tg=128 20.4t/s acc=75% dl=3.0  ttft=49.5s  end=length  hit=72.6%  pcie=0.0%",
+  "[server] s11 done  pp=32017/0c 7.2s 4466t/s  tg=128 19.5t/s acc=67% dl=2.3  ttft=49.5s  end=length  hit=73.2%  pcie=0.0%",
+  "[server] s14 done  pp=32012/0c 7.9s 4050t/s  tg=128 158.8t/s acc=67% dl=2.0  ttft=55.9s  end=length  hit=78.0%  pcie=0.0%",
+  "[server] s11 done  pp=32185/32144c 0.2s  tg=128 30.1t/s acc=75% dl=2.7  ttft=2.1s  end=length  hit=70.8%  pcie=0.0%",
+  "[server] s12 done  pp=32179/32138c 0.2s  tg=128 24.0t/s acc=69% dl=2.5  ttft=2.1s  end=length  hit=70.7%  pcie=0.0%",
+  "[server] s9 done  pp=32185/32144c 0.2s  tg=128 20.0t/s acc=65% dl=2.3  ttft=0.3s  end=length  hit=70.6%  pcie=0.0%",
+  "[server] s7 done  pp=32179/32138c 0.2s  tg=128 21.2t/s acc=73% dl=2.3  ttft=2.1s  end=length  hit=70.6%  pcie=0.0%",
+  "[server] s10 done  pp=32185/32144c 0.3s  tg=128 25.4t/s acc=68% dl=2.3  ttft=2.1s  end=length  hit=70.6%  pcie=0.0%",
+  "[server] s8 done  pp=32179/32138c 0.2s  tg=128 20.0t/s acc=67% dl=2.2  ttft=2.1s  end=length  hit=70.7%  pcie=0.0%",
+  "[server] s4 done  pp=32179/32138c 0.2s  tg=128 21.2t/s acc=59% dl=1.9  ttft=2.1s  end=length  hit=70.9%  pcie=0.0%",
+  "[server] s14 done  pp=32180/32139c 0.2s  tg=128 22.2t/s acc=57% dl=1.8  ttft=2.1s  end=length  hit=70.5%  pcie=0.0%"
+ ]
+}

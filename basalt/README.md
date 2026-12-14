@@ -7,18 +7,33 @@
 
 ## Win11 桌面
 
-在目标机 PowerShell 启动日用基线。引擎、cuBLAS DLL 和 Python 依赖位于桌面的 `basalt` 目录。
+桌面服务由计划任务 `Basalt Qwen4 at startup` 以 SYSTEM 运行。入口是 `D:\basalt\start-at-boot.cmd`，日志在同目录 `startup.log`，端口 8080，沿用既有 API key。服务停机时用 PowerShell 启动：
 
 ```powershell
-Set-Location "$env:USERPROFILE\Desktop\basalt"
-.\bin\basalt.exe serve ..\qwen4_35b_a3b --python .\runtime\python.exe --host 127.0.0.1 --port 8080 --alias qwen4 --max-running 8 --max-context 65536 --kv int8 --prefill 8192 --checkpoint-pool-mib 1024 --spec 8 --drafter dflash2
+Start-ScheduledTask -TaskName 'Basalt Qwen4 at startup'
+Get-Content D:\basalt\startup.log -Tail 12
 ```
 
-容量探针 [win11-capacity.ps1](experiments/win11-capacity.ps1) 直接读取引擎的最终 KV ceiling。HTTP 复现用 [win11-agent.py](experiments/win11-agent.py) 和仓库的 `ninfer-all/prompts.json`，两者复制到桌面 Basalt 目录。场景和已验证容量见 [FINDINGS.md](FINDINGS.md)。
+客户端保留完整 messages 和原始 assistant 回复，给每个工作流稳定的 session_id。单 token 决策尽量把固定长材料与变化指令分开，核查 cache_n。
+桌面结论见 [FINDINGS §B](FINDINGS.md#b0-机器工件放置)。早期 Desktop 目录和笔记本启动脚本均不用于当前服务。
 
-日常也需要接收超长请求时，同一命令改为 `--max-context 1048576 --kv q4_0`，保留 8 个活跃槽。Windows 的 PowerShell 若禁用脚本，可直接使用上面的启动命令和 Python 实验脚本。
+复现时将 [win11-run.py](experiments/win11-run.py) 放在 `D:\basalt\p2\hot-probe.py`，工作目录 `D:\basalt`，沿用 prompts.json。临时实例只在 GPU 空闲时用，运行参数从相应 JSON 的 pack、label、scen、flags 读取，换新 label，去掉自动追加的 --host 和 --port。--existing 仅向已就绪的开机服务提交请求，不启停进程。turns 追加真实回复，probe 改末尾编号；三个数分别为会话数、客户端最大在途数和输出上限。每轮结果落盘到 p2/results/标签/result.json，server.log 留在测试目录。旧日志汇总在桌面目录执行 [win11-audit.ps1](experiments/win11-audit.ps1)。
 
-桌面 Win11 已注册计划任务 `Basalt Qwen4 at startup`，以 `SYSTEM` 在开机时运行 `Desktop\basalt\start-at-boot.cmd`。该脚本使用当前桌面文件名 `qwen4_35b_a3b.basalt`，日志追加到 `Desktop\basalt\startup.log`。任务监听 TCP 8080，API 需要配置的密钥。
+### 桌面并发修复与复现
+
+v0.7.2 的 [补丁](experiments/win11-prompt-guard.py) 已放在桌面 p2/prompt-guard.py，作用于这套安装的批处理 Python 层。检查原文件 SHA-256，首次应用时保存同目录 process.py.before-prompt-guard。以下命令用于重新部署或回滚，改动后在空闲时重启计划任务。升级时先检查新版本的 prompt 生命周期，哈希不符不要强行套用。
+
+```powershell
+Set-Location D:\basalt
+.\runtime\python.exe -B p2\prompt-guard.py
+# 回滚时改用 .\runtime\python.exe -B p2\prompt-guard.py --undo
+```
+
+验证时在没有其他客户端流量的时间窗执行。已有热缓存会改变首轮成本，核对结果中的 cached_tokens。mixed 按索引交替使用指定输出上限和 1 token。
+
+```powershell
+.\runtime\python.exe -B p2\hot-probe.py --existing --port 8080 --pack D:\Qwen4-35B-A3B-NVFP4.basalt --label verify100 --scen turns100x8x1,turns100x100x1,turns100x8x1,turns100x100x1
+```
 
 开机脚本带 `--cors-origin null`，供直接打开的本地 HTML 访问 `/v1/` API。Windows 部署的 `serve/security.py` 在 `origins_of` 中允许 `x == "null" and key == "--cors-origin"`，现有 CORS 响应逻辑负责回显该来源。升级覆盖服务端 Python 文件后，需确认新版接受这个参数。
 
