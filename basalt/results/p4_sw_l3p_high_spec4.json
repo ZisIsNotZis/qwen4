@@ -1,0 +1,1087 @@
+{
+ "label": "p4_sw_l3p_high_spec4",
+ "pack": "..\\Swift-Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": [
+  "--kv",
+  "nvfp4",
+  "--max-context",
+  "1048576",
+  "--max-running",
+  "8",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--vram-reserve-mib",
+  "512",
+  "--resident-budget-gib",
+  "96",
+  "--conversation-cache-mib",
+  "98304",
+  "--conversation-cache-min-free-mib",
+  "8192",
+  "--conversation-cache-disk-mib",
+  "32768",
+  "--conversation-cache-disk-queue-mib",
+  "4096",
+  "--conversation-cache-slots",
+  "2147483647",
+  "--prefill",
+  "8192",
+  "--vision",
+  "dynamic",
+  "--spec",
+  "4",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8102"
+ ],
+ "workload": "D:\\basalt\\workloads\\l3prod_tune.json",
+ "workload_sha256": "c1cf895be5ca23054906896b48885b5b18b50f5c4bc7b5da746ee820e787a77c",
+ "workload_meta": {
+  "schema": 1,
+  "generator": "gen_phase4.py",
+  "version": "1",
+  "level": "L3-prod",
+  "split": "tune",
+  "count": 16,
+  "note": "Real Pi session replay; histories capped at 50000 chars to stay under 32K tokens"
+ },
+ "families": [
+  "agent_replay"
+ ],
+ "concurrencies": [
+  1,
+  8
+ ],
+ "count": 8,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seed": null,
+  "thinking": "on",
+  "reasoning_effort": "high",
+  "reasoning_budget": null
+ },
+ "waves": [
+  {
+   "ok": 1,
+   "errors": 0,
+   "wall": 3.8658868000056827,
+   "agg_gen_tps": 264.88100996606903,
+   "gen_tokens": 1024,
+   "reasoning_tokens": 512,
+   "answer_tokens": 512,
+   "reasoning_tokens_med": 512,
+   "reasoning_ratio": 0.5,
+   "tool_calls": 0,
+   "finish_reasons": {
+    "length": 1
+   },
+   "prompt_tokens": 1877,
+   "cached_tokens": 0,
+   "ttft_med_ms": 326.1,
+   "ttft_p50_ms": 326.1,
+   "decode_tps_med": 287.7,
+   "decode_tps_sum": 287.7,
+   "client_wall_med": 3.8651809000002686,
+   "queue_wait_med": 0.03548090000026871,
+   "drafts_offered": 526,
+   "drafts_accepted": 284,
+   "accept_rate": 0.5399239543726235,
+   "draft_len_mean": 1024.0,
+   "hit_rate_mean": 0.984,
+   "conversation": {
+    "parked": 0,
+    "bytes": 0,
+    "evictions": 0,
+    "refused": 0,
+    "disk_files": 0,
+    "disk_bytes": 0,
+    "disk_counted": 0,
+    "disk_budget": 34359738368,
+    "disk_written": 0,
+    "disk_written_bytes": 0,
+    "disk_whole_bytes": 0,
+    "disk_read_bytes": 0,
+    "disk_restored": 0,
+    "disk_evicted": 0,
+    "disk_dropped": 0,
+    "disk_streamed": 0,
+    "disk_streamed_bytes": 0,
+    "disk_kv_in_files": 0,
+    "disk_refused_budget": 0,
+    "disk_refused_volume": 0,
+    "disk_refused_queue": 0
+   },
+   "rows": [
+    {
+     "ok": true,
+     "id": "l3p_tune_s0_t0",
+     "family": "agent_replay",
+     "wall": 3.8651809000002686,
+     "prompt_n": 1877,
+     "cached_n": 0,
+     "prompt_ms": 326.1,
+     "decode_ms": 3503.6,
+     "decode_windows": 454,
+     "decode_window_tokens": 1008,
+     "draft_n": 526,
+     "draft_n_accepted": 284,
+     "prefill_tps": 5755.9,
+     "decode_tps": 287.7,
+     "gen_n": 1024,
+     "reasoning_n": 512,
+     "finish": "length",
+     "tool_calls": 0,
+     "reasoning_chars": 2397,
+     "content_chars": 2054,
+     "usage": {
+      "prompt_tokens": 1877,
+      "completion_tokens": 1024,
+      "total_tokens": 2901,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 512
+      }
+     },
+     "raw_id": "chatcmpl-976f57ad71d74167955eae37",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 1877,
+      "prompt_ms": 326.1,
+      "prompt_per_token_ms": 0.174,
+      "prompt_per_second": 5755.9,
+      "predicted_n": 1024,
+      "predicted_ms": 3503.6,
+      "predicted_per_token_ms": 3.476,
+      "predicted_per_second": 287.7,
+      "decode_windows": 454,
+      "decode_window_tokens": 1008,
+      "draft_n": 526,
+      "draft_n_accepted": 284
+     }
+    }
+   ],
+   "wave_index": 0,
+   "family": "agent_replay",
+   "concurrency": 1,
+   "repeat": 0,
+   "task_ids": [
+    "l3p_tune_s0_t0"
+   ]
+  },
+  {
+   "ok": 1,
+   "errors": 0,
+   "wall": 1.8628219999955036,
+   "agg_gen_tps": 130.9840661107658,
+   "gen_tokens": 244,
+   "reasoning_tokens": 205,
+   "answer_tokens": 39,
+   "reasoning_tokens_med": 205,
+   "reasoning_ratio": 0.8401639344262295,
+   "tool_calls": 0,
+   "finish_reasons": {
+    "stop": 1
+   },
+   "prompt_tokens": 18004,
+   "cached_tokens": 0,
+   "ttft_med_ms": 1056.8,
+   "ttft_p50_ms": 1056.8,
+   "decode_tps_med": 316.4,
+   "decode_tps_sum": 316.4,
+   "client_wall_med": 1.862221600007615,
+   "queue_wait_med": 0.03432160000761497,
+   "drafts_offered": 279,
+   "drafts_accepted": 153,
+   "accept_rate": 0.5483870967741935,
+   "draft_len_mean": 244.0,
+   "hit_rate_mean": 0.97,
+   "conversation": {
+    "parked": 0,
+    "bytes": 0,
+    "evictions": 0,
+    "refused": 0,
+    "disk_files": 0,
+    "disk_bytes": 0,
+    "disk_counted": 0,
+    "disk_budget": 34359738368,
+    "disk_written": 0,
+    "disk_written_bytes": 0,
+    "disk_whole_bytes": 0,
+    "disk_read_bytes": 0,
+    "disk_restored": 0,
+    "disk_evicted": 0,
+    "disk_dropped": 0,
+    "disk_streamed": 0,
+    "disk_streamed_bytes": 0,
+    "disk_kv_in_files": 0,
+    "disk_refused_budget": 0,
+    "disk_refused_volume": 0,
+    "disk_refused_queue": 0
+   },
+   "rows": [
+    {
+     "ok": true,
+     "id": "l3p_tune_s0_t1",
+     "family": "agent_replay",
+     "wall": 1.862221600007615,
+     "prompt_n": 18004,
+     "cached_n": 0,
+     "prompt_ms": 1056.8,
+     "decode_ms": 771.1,
+     "decode_windows": 93,
+     "decode_window_tokens": 244,
+     "draft_n": 279,
+     "draft_n_accepted": 153,
+     "prefill_tps": 17036.3,
+     "decode_tps": 316.4,
+     "gen_n": 244,
+     "reasoning_n": 205,
+     "finish": "stop",
+     "tool_calls": 0,
+     "reasoning_chars": 905,
+     "content_chars": 164,
+     "usage": {
+      "prompt_tokens": 18004,
+      "completion_tokens": 244,
+      "total_tokens": 18248,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 205
+      }
+     },
+     "raw_id": "chatcmpl-021998ed98c744af8a90e6b1",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 18004,
+      "prompt_ms": 1056.8,
+      "prompt_per_token_ms": 0.059,
+      "prompt_per_second": 17036.3,
+      "predicted_n": 244,
+      "predicted_ms": 771.1,
+      "predicted_per_token_ms": 3.16,
+      "predicted_per_second": 316.4,
+      "decode_windows": 93,
+      "decode_window_tokens": 244,
+      "draft_n": 279,
+      "draft_n_accepted": 153
+     }
+    }
+   ],
+   "wave_index": 1,
+   "family": "agent_replay",
+   "concurrency": 1,
+   "repeat": 0,
+   "task_ids": [
+    "l3p_tune_s0_t1"
+   ]
+  },
+  {
+   "ok": 8,
+   "errors": 0,
+   "wall": 15.741254799999297,
+   "agg_gen_tps": 202.71573267463674,
+   "gen_tokens": 3191,
+   "reasoning_tokens": 2177,
+   "answer_tokens": 1014,
+   "reasoning_tokens_med": 189.0,
+   "reasoning_ratio": 0.6822312754622375,
+   "tool_calls": 3,
+   "finish_reasons": {
+    "tool_calls": 3,
+    "stop": 5
+   },
+   "prompt_tokens": 113435,
+   "cached_tokens": 16382,
+   "ttft_med_ms": 1248.0500000000002,
+   "ttft_p50_ms": 1248.0500000000002,
+   "decode_tps_med": 71.85,
+   "decode_tps_sum": 556.2,
+   "client_wall_med": 11.848043099998904,
+   "queue_wait_med": 4.676296300000441,
+   "drafts_offered": 1750,
+   "drafts_accepted": 917,
+   "accept_rate": 0.524,
+   "draft_len_mean": 398.875,
+   "hit_rate_mean": 0.945875,
+   "conversation": {
+    "parked": 5,
+    "bytes": 812543604,
+    "evictions": 0,
+    "refused": 0,
+    "disk_files": 0,
+    "disk_bytes": 0,
+    "disk_counted": 0,
+    "disk_budget": 34359738368,
+    "disk_written": 0,
+    "disk_written_bytes": 0,
+    "disk_whole_bytes": 0,
+    "disk_read_bytes": 0,
+    "disk_restored": 0,
+    "disk_evicted": 0,
+    "disk_dropped": 0,
+    "disk_streamed": 0,
+    "disk_streamed_bytes": 0,
+    "disk_kv_in_files": 0,
+    "disk_refused_budget": 0,
+    "disk_refused_volume": 0,
+    "disk_refused_queue": 0
+   },
+   "rows": [
+    {
+     "ok": true,
+     "id": "l3p_tune_s0_t2",
+     "family": "agent_replay",
+     "wall": 2.4435717000014847,
+     "prompt_n": 14708,
+     "cached_n": 0,
+     "prompt_ms": 883.7,
+     "decode_ms": 1531.9,
+     "decode_windows": 59,
+     "decode_window_tokens": 132,
+     "draft_n": 145,
+     "draft_n_accepted": 75,
+     "prefill_tps": 16643.7,
+     "decode_tps": 86.2,
+     "gen_n": 132,
+     "reasoning_n": 75,
+     "finish": "tool_calls",
+     "tool_calls": 1,
+     "reasoning_chars": 344,
+     "content_chars": 0,
+     "usage": {
+      "prompt_tokens": 14708,
+      "completion_tokens": 132,
+      "total_tokens": 14840,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 75
+      }
+     },
+     "raw_id": "chatcmpl-20c8974fb2114b76a1870fc2",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 14708,
+      "prompt_ms": 883.7,
+      "prompt_per_token_ms": 0.06,
+      "prompt_per_second": 16643.7,
+      "predicted_n": 132,
+      "predicted_ms": 1531.9,
+      "predicted_per_token_ms": 11.605,
+      "predicted_per_second": 86.2,
+      "decode_windows": 59,
+      "decode_window_tokens": 132,
+      "draft_n": 145,
+      "draft_n_accepted": 75
+     }
+    },
+    {
+     "ok": true,
+     "id": "l3p_tune_s0_t3",
+     "family": "agent_replay",
+     "wall": 11.714262800000142,
+     "prompt_n": 17463,
+     "cached_n": 0,
+     "prompt_ms": 1649.2,
+     "decode_ms": 9110.5,
+     "decode_windows": 108,
+     "decode_window_tokens": 250,
+     "draft_n": 265,
+     "draft_n_accepted": 142,
+     "prefill_tps": 10588.8,
+     "decode_tps": 27.4,
+     "gen_n": 250,
+     "reasoning_n": 169,
+     "finish": "stop",
+     "tool_calls": 0,
+     "reasoning_chars": 708,
+     "content_chars": 270,
+     "usage": {
+      "prompt_tokens": 17463,
+      "completion_tokens": 250,
+      "total_tokens": 17713,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 169
+      }
+     },
+     "raw_id": "chatcmpl-c3d470a615db40dd88e1d54a",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 17463,
+      "prompt_ms": 1649.2,
+      "prompt_per_token_ms": 0.094,
+      "prompt_per_second": 10588.8,
+      "predicted_n": 250,
+      "predicted_ms": 9110.5,
+      "predicted_per_token_ms": 36.442,
+      "predicted_per_second": 27.4,
+      "decode_windows": 108,
+      "decode_window_tokens": 250,
+      "draft_n": 265,
+      "draft_n_accepted": 142
+     }
+    },
+    {
+     "ok": true,
+     "id": "l3p_tune_s0_t4",
+     "family": "agent_replay",
+     "wall": 11.981823399997666,
+     "prompt_n": 15432,
+     "cached_n": 0,
+     "prompt_ms": 849.9,
+     "decode_ms": 5580.3,
+     "decode_windows": 122,
+     "decode_window_tokens": 293,
+     "draft_n": 336,
+     "draft_n_accepted": 172,
+     "prefill_tps": 18157.4,
+     "decode_tps": 52.5,
+     "gen_n": 293,
+     "reasoning_n": 209,
+     "finish": "tool_calls",
+     "tool_calls": 1,
+     "reasoning_chars": 1028,
+     "content_chars": 49,
+     "usage": {
+      "prompt_tokens": 15432,
+      "completion_tokens": 293,
+      "total_tokens": 15725,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 209
+      }
+     },
+     "raw_id": "chatcmpl-8562e8324086437f8aeee008",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 15432,
+      "prompt_ms": 849.9,
+      "prompt_per_token_ms": 0.055,
+      "prompt_per_second": 18157.4,
+      "predicted_n": 293,
+      "predicted_ms": 5580.3,
+      "predicted_per_token_ms": 19.045,
+      "predicted_per_second": 52.5,
+      "decode_windows": 122,
+      "decode_window_tokens": 293,
+      "draft_n": 336,
+      "draft_n_accepted": 172
+     }
+    },
+    {
+     "ok": true,
+     "id": "l3p_tune_s0_t5",
+     "family": "agent_replay",
+     "wall": 14.567821500007994,
+     "prompt_n": 16753,
+     "cached_n": 0,
+     "prompt_ms": 1491.8,
+     "decode_ms": 6275.8,
+     "decode_windows": 305,
+     "decode_window_tokens": 671,
+     "draft_n": 177,
+     "draft_n_accepted": 93,
+     "prefill_tps": 11230.1,
+     "decode_tps": 106.9,
+     "gen_n": 687,
+     "reasoning_n": 512,
+     "finish": "stop",
+     "tool_calls": 0,
+     "reasoning_chars": 2128,
+     "content_chars": 662,
+     "usage": {
+      "prompt_tokens": 16753,
+      "completion_tokens": 687,
+      "total_tokens": 17440,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 512
+      }
+     },
+     "raw_id": "chatcmpl-44bd65d2585c4f8cb7180e93",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 16753,
+      "prompt_ms": 1491.8,
+      "prompt_per_token_ms": 0.089,
+      "prompt_per_second": 11230.1,
+      "predicted_n": 687,
+      "predicted_ms": 6275.8,
+      "predicted_per_token_ms": 9.353,
+      "predicted_per_second": 106.9,
+      "decode_windows": 305,
+      "decode_window_tokens": 671,
+      "draft_n": 177,
+      "draft_n_accepted": 93
+     }
+    },
+    {
+     "ok": true,
+     "id": "l3p_tune_s0_t6",
+     "family": "agent_replay",
+     "wall": 11.53986669999722,
+     "prompt_n": 17347,
+     "cached_n": 0,
+     "prompt_ms": 1364.2,
+     "decode_ms": 1917.9,
+     "decode_windows": 76,
+     "decode_window_tokens": 220,
+     "draft_n": 208,
+     "draft_n_accepted": 145,
+     "prefill_tps": 12715.9,
+     "decode_tps": 114.7,
+     "gen_n": 220,
+     "reasoning_n": 149,
+     "finish": "tool_calls",
+     "tool_calls": 1,
+     "reasoning_chars": 600,
+     "content_chars": 0,
+     "usage": {
+      "prompt_tokens": 17347,
+      "completion_tokens": 220,
+      "total_tokens": 17567,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 149
+      }
+     },
+     "raw_id": "chatcmpl-f1f5b54eb1d94a8c96fa66dd",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 17347,
+      "prompt_ms": 1364.2,
+      "prompt_per_token_ms": 0.079,
+      "prompt_per_second": 12715.9,
+      "predicted_n": 220,
+      "predicted_ms": 1917.9,
+      "predicted_per_token_ms": 8.718,
+      "predicted_per_second": 114.7,
+      "decode_windows": 76,
+      "decode_window_tokens": 220,
+      "draft_n": 208,
+      "draft_n_accepted": 145
+     }
+    },
+    {
+     "ok": true,
+     "id": "l3p_tune_s0_t7",
+     "family": "agent_replay",
+     "wall": 14.100869200003217,
+     "prompt_n": 14256,
+     "cached_n": 0,
+     "prompt_ms": 1775.9,
+     "decode_ms": 8524.0,
+     "decode_windows": 272,
+     "decode_window_tokens": 540,
+     "draft_n": 52,
+     "draft_n_accepted": 25,
+     "prefill_tps": 8027.5,
+     "decode_tps": 63.4,
+     "gen_n": 556,
+     "reasoning_n": 512,
+     "finish": "stop",
+     "tool_calls": 0,
+     "reasoning_chars": 2219,
+     "content_chars": 122,
+     "usage": {
+      "prompt_tokens": 14256,
+      "completion_tokens": 556,
+      "total_tokens": 14812,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 512
+      }
+     },
+     "raw_id": "chatcmpl-fb81f5e0aa034b77bf720c6b",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 14256,
+      "prompt_ms": 1775.9,
+      "prompt_per_token_ms": 0.125,
+      "prompt_per_second": 8027.5,
+      "predicted_n": 556,
+      "predicted_ms": 8524.0,
+      "predicted_per_token_ms": 15.785,
+      "predicted_per_second": 63.4,
+      "decode_windows": 272,
+      "decode_window_tokens": 540,
+      "draft_n": 52,
+      "draft_n_accepted": 25
+     }
+    },
+    {
+     "ok": true,
+     "id": "l3p_tune_s1_t0",
+     "family": "agent_replay",
+     "wall": 15.738825899999938,
+     "prompt_n": 16386,
+     "cached_n": 0,
+     "prompt_ms": 1131.9,
+     "decode_ms": 11932.0,
+     "decode_windows": 459,
+     "decode_window_tokens": 958,
+     "draft_n": 488,
+     "draft_n_accepted": 218,
+     "prefill_tps": 14476.5,
+     "decode_tps": 80.3,
+     "gen_n": 974,
+     "reasoning_n": 512,
+     "finish": "stop",
+     "tool_calls": 0,
+     "reasoning_chars": 2243,
+     "content_chars": 824,
+     "usage": {
+      "prompt_tokens": 16386,
+      "completion_tokens": 974,
+      "total_tokens": 17360,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 512
+      }
+     },
+     "raw_id": "chatcmpl-90628f3dbd7f4b72b66fa90c",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 16386,
+      "prompt_ms": 1131.9,
+      "prompt_per_token_ms": 0.069,
+      "prompt_per_second": 14476.5,
+      "predicted_n": 974,
+      "predicted_ms": 11932.0,
+      "predicted_per_token_ms": 12.455,
+      "predicted_per_second": 80.3,
+      "decode_windows": 459,
+      "decode_window_tokens": 958,
+      "draft_n": 488,
+      "draft_n_accepted": 218
+     }
+    },
+    {
+     "ok": true,
+     "id": "l3p_tune_s1_t1",
+     "family": "agent_replay",
+     "wall": 9.938303199989605,
+     "prompt_n": 1090,
+     "cached_n": 16382,
+     "prompt_ms": 337.0,
+     "decode_ms": 3188.1,
+     "decode_windows": 32,
+     "decode_window_tokens": 79,
+     "draft_n": 79,
+     "draft_n_accepted": 47,
+     "prefill_tps": 3234.4,
+     "decode_tps": 24.8,
+     "gen_n": 79,
+     "reasoning_n": 39,
+     "finish": "stop",
+     "tool_calls": 0,
+     "reasoning_chars": 183,
+     "content_chars": 112,
+     "usage": {
+      "prompt_tokens": 17472,
+      "completion_tokens": 79,
+      "total_tokens": 17551,
+      "prompt_tokens_details": {
+       "cached_tokens": 16382
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 39
+      }
+     },
+     "raw_id": "chatcmpl-354be90a9ebe4592a1ac0255",
+     "timings": {
+      "cache_n": 16382,
+      "prompt_n": 1090,
+      "prompt_ms": 337.0,
+      "prompt_per_token_ms": 0.309,
+      "prompt_per_second": 3234.4,
+      "predicted_n": 79,
+      "predicted_ms": 3188.1,
+      "predicted_per_token_ms": 40.356,
+      "predicted_per_second": 24.8,
+      "decode_windows": 32,
+      "decode_window_tokens": 79,
+      "draft_n": 79,
+      "draft_n_accepted": 47
+     }
+    }
+   ],
+   "wave_index": 2,
+   "family": "agent_replay",
+   "concurrency": 8,
+   "repeat": 0,
+   "task_ids": [
+    "l3p_tune_s0_t2",
+    "l3p_tune_s0_t3",
+    "l3p_tune_s0_t4",
+    "l3p_tune_s0_t5",
+    "l3p_tune_s0_t6",
+    "l3p_tune_s0_t7",
+    "l3p_tune_s1_t0",
+    "l3p_tune_s1_t1"
+   ]
+  }
+ ],
+ "boot_s": 20.706961899995804,
+ "status_after_load": {
+  "service": "basalt",
+  "model": "Swift-Qwen4-35B-A3B NVFP4",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.8.0",
+  "started": 1797582665,
+  "uptime_s": 18,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": 1525060
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": true,
+   "available": true,
+   "error": null
+  },
+  "activity": {
+   "requests": 3,
+   "in_flight": 0,
+   "last_request_at": 1797582683
+  },
+  "last_timings": {
+   "cache_n": 0,
+   "prompt_n": 33,
+   "prompt_ms": 91.9,
+   "prompt_per_token_ms": 2.785,
+   "prompt_per_second": 359.1,
+   "predicted_n": 16,
+   "predicted_ms": 37.5,
+   "predicted_per_token_ms": 2.344,
+   "predicted_per_second": 426.7,
+   "decode_windows": 4,
+   "decode_window_tokens": 16,
+   "draft_n": 15,
+   "draft_n_accepted": 14,
+   "at": 1797582683
+  },
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797582683,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 15389.0,
+    "total_mib": 16303.0,
+    "util_pct": 80,
+    "temp_c": 43,
+    "power_w": 74.753
+   },
+   "ram": {
+    "used_gib": 30.4,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "Swift-Qwen4-35B-A3B NVFP4",
+    "object": "model",
+    "created": 1797582665,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    },
+    "reasoning": {
+     "supported_efforts": [
+      "max",
+      "high",
+      "low",
+      "none"
+     ],
+     "default_effort": "high"
+    },
+    "kv": {
+     "supported": [
+      "fp16",
+      "int8",
+      "nvfp4",
+      "k8v4",
+      "k8v5"
+     ],
+     "default": "fp16",
+     "experimental": [
+      "k8v5"
+     ]
+    },
+    "basalt": {
+     "gpus": 1,
+     "gpu_ids": [
+      0
+     ],
+     "kv": "nvfp4",
+     "slots": 8,
+     "video": true
+    },
+    "context_length": 1048576
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "boot_status": {
+  "service": "basalt",
+  "model": "Swift-Qwen4-35B-A3B NVFP4",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.8.0",
+  "started": 1797582665,
+  "uptime_s": 18,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": 1525060
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": true,
+   "available": true,
+   "error": null
+  },
+  "activity": {
+   "requests": 3,
+   "in_flight": 0,
+   "last_request_at": 1797582683
+  },
+  "last_timings": {
+   "cache_n": 0,
+   "prompt_n": 33,
+   "prompt_ms": 91.9,
+   "prompt_per_token_ms": 2.785,
+   "prompt_per_second": 359.1,
+   "predicted_n": 16,
+   "predicted_ms": 37.5,
+   "predicted_per_token_ms": 2.344,
+   "predicted_per_second": 426.7,
+   "decode_windows": 4,
+   "decode_window_tokens": 16,
+   "draft_n": 15,
+   "draft_n_accepted": 14,
+   "at": 1797582683
+  },
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797582683,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 15389.0,
+    "total_mib": 16303.0,
+    "util_pct": 80,
+    "temp_c": 43,
+    "power_w": 74.753
+   },
+   "ram": {
+    "used_gib": 30.4,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "Swift-Qwen4-35B-A3B NVFP4",
+    "object": "model",
+    "created": 1797582665,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    },
+    "reasoning": {
+     "supported_efforts": [
+      "max",
+      "high",
+      "low",
+      "none"
+     ],
+     "default_effort": "high"
+    },
+    "kv": {
+     "supported": [
+      "fp16",
+      "int8",
+      "nvfp4",
+      "k8v4",
+      "k8v5"
+     ],
+     "default": "fp16",
+     "experimental": [
+      "k8v5"
+     ]
+    },
+    "basalt": {
+     "gpus": 1,
+     "gpu_ids": [
+      0
+     ],
+     "kv": "nvfp4",
+     "slots": 8,
+     "video": true
+    },
+    "context_length": 1048576
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "final_health": {
+  "status": "ok",
+  "max_context": 1048576,
+  "model": "Swift-Qwen4-35B-A3B NVFP4",
+  "images": true,
+  "api_key": false,
+  "loaded": true,
+  "loading": false,
+  "service": "basalt",
+  "percent": null,
+  "swap": null
+ },
+ "startup_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] Swift-Qwen4-35B-A3B NVFP4  kv=nvfp4 ctx=1048576 checkpoint-pool=1024MiB reserve=512MiB resident-budget=96GiB ram-cache=98304MiB conversation-cache-min-free=8192MiB disk-cache=32768MiB conversation-cache-disk-queue=4096MiB conversation-cache-slots=2147483647 prefill=8192 max-running=8 spec=6 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+  "[server] ram      floor 7.0 GiB (0.0 file cache) of 114.1 GiB free, 0.0 GiB experts on SSD, RAM copy target 5.7 GiB",
+  "[server] loaded   19.6GiB 9.7s  cuda0=13.4GiB ram=6.2GiB",
+  "[server] kv       0.1/10.6GiB cuda0 elastic slots=8 ceiling=1558784",
+  "[server] slots    slots 8 \u00d7 up to 1048576 ctx, others queue",
+  "[server] weights  loaded, ctx=1048576 images=on"
+ ],
+ "done_lines": [
+  "[server] s1 done  pp=33/0c 0.1s  tg=16 318.1t/s acc=100% dl=3.2  ttft=0.1s  end=length  hit=92.7%  pcie=0.0%",
+  "[server] s1 done  pp=33/0c 0.1s  tg=16 390.2t/s acc=100% dl=3.2  ttft=0.1s  end=length  hit=97.2%  pcie=0.0%",
+  "[server] s1 done  pp=33/0c 0.1s  tg=16 426.7t/s acc=93% dl=4.0  ttft=0.1s  end=length  hit=97.9%  pcie=0.0%",
+  "[server] s4 done  pp=1877/0c 0.3s 5756t/s  tg=1024 287.7t/s acc=54% dl=2.2  ttft=0.4s  end=length  hit=98.4%  pcie=0.0%",
+  "[server] s5 done  pp=18004/0c 1.1s 17036t/s  tg=244 316.4t/s acc=55% dl=2.6  ttft=1.1s  end=stop  hit=97.0%  pcie=0.0%",
+  "[server] s6 done  pp=14708/0c 0.9s 16644t/s  tg=132 86.2t/s acc=52% dl=2.2  ttft=0.9s  end=stop  hit=95.3%  pcie=0.0%",
+  "[server] s3 done  pp=17472/16382c 0.3s 3234t/s  tg=79 24.8t/s acc=59% dl=2.5  ttft=7.4s  end=stop  hit=94.6%  pcie=0.0%",
+  "[server] s5 done  pp=17347/0c 1.4s 12716t/s  tg=220 114.7t/s acc=70% dl=2.9  ttft=9.7s  end=stop  hit=95.8%  pcie=0.0%",
+  "[server] s7 done  pp=17463/0c 1.6s 10589t/s  tg=250 27.4t/s acc=54% dl=2.3  ttft=7.4s  end=stop  hit=95.4%  pcie=0.0%",
+  "[server] s2 done  pp=15432/0c 0.8s 18157t/s  tg=293 52.5t/s acc=51% dl=2.4  ttft=7.4s  end=stop  hit=95.5%  pcie=0.0%",
+  "[server] s1 done  pp=14256/0c 1.8s 8028t/s  tg=556 63.4t/s acc=48% dl=2.0  ttft=7.4s  end=stop  hit=90.8%  pcie=0.0%",
+  "[server] s4 done  pp=16753/0c 1.5s 11230t/s  tg=687 106.9t/s acc=53% dl=2.2  ttft=8.7s  end=stop  hit=94.2%  pcie=0.0%",
+  "[server] s8 done  pp=16386/0c 1.1s 14476t/s  tg=974 80.3t/s acc=45% dl=2.1  ttft=7.4s  end=stop  hit=95.1%  pcie=0.0%"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+  "version": 2,
+  "engine": {
+    "resident-budget-gib": 96,
+    "checkpoint-pool-mib": 1024,
+    "prefill": 8192,
+    "vram-reserve-mib": 512,
+    "conversation-cache-mib": 0,
+    "conversation-cache-slots": 2147483647,
+    "conversation-cache-disk-mib": 32768,
+    "conversation-cache-disk-queue-mib": 4096,
+    "conversation-cache-min-free-mib": 8192,
+    "vision": "dynamic"
+  },
+  "models": [
+    {
+      "model": "..\\Swift-Qwen4-35B-A3B-NVFP4.basalt",
+      "alias": "Swift-Qwen4-35B-A3B-NVFP4",
+      "kv": "nvfp4",
+      "max-context": 1048576,
+      "max-running": 8,
+      "conversation-cache-mib": 98304
+    },
+    {
+      "model": "..\\Qwen4-35B-A3B-NVFP4.basalt",
+      "alias": "Qwen4-35B-A3B-NVFP4",
+      "kv": "nvfp4",
+      "max-context": 1048576,
+      "max-running": 8,
+      "conversation-cache-mib": 98304
+    },
+    {
+      "model": "..\\Qwen4-35B-A3B-STQ-2.500bpw-8GB.basalt",
+      "alias": "Qwen4-35B-A3B-STQ-2.500bpw-8GB",
+      "kv": "nvfp4",
+      "max-context": 1048576,
+      "max-running": 8,
+      "conversation-cache-mib": 98304
+    },
+    {
+      "model": "..\\Qwen3.8-FN-UD-IQ1_S.basalt",
+      "alias": "Qwen3.8-FN-UD-IQ1_S",
+      "kv": "nvfp4",
+      "max-context": 262144,
+      "max-running": 8,
+      "conversation-cache-mib": 81920
+    },
+    {
+      "model": "..\\Qwen3.8-FN-UD-IQ3_XXS.basalt",
+      "alias": "Qwen3.8-FN-UD-IQ3_XXS",
+      "kv": "nvfp4",
+      "max-context": 262144,
+      "max-running": 8,
+      "conversation-cache-mib": 65536
+    },
+    {
+      "model": "..\\Qwen3.8-FN-UD-Q4_K_XL.basalt",
+      "alias": "Qwen3.8-FN-UD-Q4_K_XL",
+      "kv": "nvfp4",
+      "max-context": 262144,
+      "max-running": 8,
+      "conversation-cache-mib": 40960
+    },
+    {
+      "model": "..\\Qwen3.8-27B-QUASAR-NVFP4.basalt",
+      "alias": "Qwen3.8-27B-QUASAR-NVFP4",
+      "kv": "int8",
+      "max-context": 131072,
+      "max-running": 1,
+      "spec": 0,
+      "conversation-cache-mib": 98304,
+      "vram-reserve-mib": 256,
+      "kv-resident": 1
+    },
+    {
+      "model": "..\\DeepSeek-V4.1-Flash-1214-UD-IQ1_M.basalt",
+      "alias": "DeepSeek-V4.1-Flash-1214-UD-IQ1_M",
+      "kv": "fp8",
+      "max-context": 1048576,
+      "max-running": 8,
+      "conversation-cache-mib": 0,
+      "spec": 0,
+      "resident-budget-gib": 104,
+      "ram-reserve-mib": 512
+    }
+  ],
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "cors-origin": "*",
+    "max-loaded-models": 1
+  }
+}

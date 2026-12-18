@@ -1,0 +1,688 @@
+{
+ "label": "l2_ds_rb104_json",
+ "pack": "..\\DeepSeek-V4.1-Flash-1214-UD-IQ1_M.basalt",
+ "flags": [
+  "--kv",
+  "fp8",
+  "--max-context",
+  "1048576",
+  "--max-running",
+  "8",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--ram-reserve-mib",
+  "2048",
+  "--resident-budget-gib",
+  "104",
+  "--vram-reserve-mib",
+  "512",
+  "--conversation-cache-mib",
+  "0",
+  "--conversation-cache-disk-mib",
+  "32768",
+  "--conversation-cache-disk-queue-mib",
+  "4096",
+  "--conversation-cache-min-free-mib",
+  "8192",
+  "--conversation-cache-slots",
+  "2147483647",
+  "--spec",
+  "0",
+  "--vision",
+  "dynamic",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8082"
+ ],
+ "workload": "D:\\basalt\\workloads\\l2_v2_tune16.json",
+ "workload_sha256": "4e24c78ddebad278d36c3173626dbfbcb9b41dfee3cc82ac9fcdb2fd2a0db04f",
+ "workload_meta": {
+  "schema": 1,
+  "generator": "gen_workloads.py",
+  "version": "2",
+  "level": "L2",
+  "split": "tune",
+  "seed": 20261218,
+  "context_chars": 6000,
+  "per_variant": 16,
+  "count": 128
+ },
+ "families": [
+  "json_struct"
+ ],
+ "concurrencies": [
+  1,
+  8
+ ],
+ "count": 4,
+ "waves": [
+  {
+   "ok": 1,
+   "errors": 0,
+   "wall": 11.848082099997555,
+   "agg_gen_tps": 10.80343627936427,
+   "gen_tokens": 128,
+   "prompt_tokens": 95,
+   "cached_tokens": 0,
+   "ttft_med_ms": 3770.7,
+   "ttft_p50_ms": 3770.7,
+   "decode_tps_med": 15.9,
+   "decode_tps_sum": 15.9,
+   "client_wall_med": 11.847334199992474,
+   "queue_wait_med": 8.076634199992474,
+   "drafts_offered": 0,
+   "drafts_accepted": 0,
+   "accept_rate": null,
+   "draft_len_mean": 128.0,
+   "hit_rate_mean": 0.369,
+   "rows": [
+    {
+     "ok": true,
+     "id": "l2_tune_json_struct_0",
+     "family": "json_struct",
+     "wall": 11.847334199992474,
+     "prompt_n": 95,
+     "cached_n": 0,
+     "prompt_ms": 3770.7,
+     "decode_ms": 0.0,
+     "prefill_tps": 25.2,
+     "decode_tps": 15.9,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 314,
+     "raw_id": "chatcmpl-5c840cc2c8944703821b4046"
+    }
+   ],
+   "wave_index": 0,
+   "family": "json_struct",
+   "concurrency": 1,
+   "task_ids": [
+    "l2_tune_json_struct_0"
+   ]
+  },
+  {
+   "ok": 1,
+   "errors": 0,
+   "wall": 7.861069100006716,
+   "agg_gen_tps": 16.282772530251723,
+   "gen_tokens": 128,
+   "prompt_tokens": 95,
+   "cached_tokens": 0,
+   "ttft_med_ms": 2449.1,
+   "ttft_p50_ms": 2449.1,
+   "decode_tps_med": 23.7,
+   "decode_tps_sum": 23.7,
+   "client_wall_med": 7.860688000000664,
+   "queue_wait_med": 5.411588000000664,
+   "drafts_offered": 0,
+   "drafts_accepted": 0,
+   "accept_rate": null,
+   "draft_len_mean": 128.0,
+   "hit_rate_mean": 0.552,
+   "rows": [
+    {
+     "ok": true,
+     "id": "l2_tune_json_struct_1",
+     "family": "json_struct",
+     "wall": 7.860688000000664,
+     "prompt_n": 95,
+     "cached_n": 0,
+     "prompt_ms": 2449.1,
+     "decode_ms": 0.0,
+     "prefill_tps": 38.8,
+     "decode_tps": 23.7,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 314,
+     "raw_id": "chatcmpl-744d2fd44d0d43469ecec802"
+    }
+   ],
+   "wave_index": 1,
+   "family": "json_struct",
+   "concurrency": 1,
+   "task_ids": [
+    "l2_tune_json_struct_1"
+   ]
+  },
+  {
+   "ok": 1,
+   "errors": 0,
+   "wall": 8.088362900001812,
+   "agg_gen_tps": 15.825204875509645,
+   "gen_tokens": 128,
+   "prompt_tokens": 95,
+   "cached_tokens": 0,
+   "ttft_med_ms": 2436.2,
+   "ttft_p50_ms": 2436.2,
+   "decode_tps_med": 22.7,
+   "decode_tps_sum": 22.7,
+   "client_wall_med": 8.088049600002705,
+   "queue_wait_med": 5.651849600002706,
+   "drafts_offered": 0,
+   "drafts_accepted": 0,
+   "accept_rate": null,
+   "draft_len_mean": 128.0,
+   "hit_rate_mean": 0.562,
+   "rows": [
+    {
+     "ok": true,
+     "id": "l2_tune_json_struct_2",
+     "family": "json_struct",
+     "wall": 8.088049600002705,
+     "prompt_n": 95,
+     "cached_n": 0,
+     "prompt_ms": 2436.2,
+     "decode_ms": 0.0,
+     "prefill_tps": 39.0,
+     "decode_tps": 22.7,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 306,
+     "raw_id": "chatcmpl-7ce2379bee8c482ab1b1a09b"
+    }
+   ],
+   "wave_index": 2,
+   "family": "json_struct",
+   "concurrency": 1,
+   "task_ids": [
+    "l2_tune_json_struct_2"
+   ]
+  },
+  {
+   "ok": 1,
+   "errors": 0,
+   "wall": 8.151225099994917,
+   "agg_gen_tps": 15.703160988656762,
+   "gen_tokens": 128,
+   "prompt_tokens": 95,
+   "cached_tokens": 0,
+   "ttft_med_ms": 2426.6,
+   "ttft_p50_ms": 2426.6,
+   "decode_tps_med": 22.4,
+   "decode_tps_sum": 22.4,
+   "client_wall_med": 8.150892999998177,
+   "queue_wait_med": 5.724292999998177,
+   "drafts_offered": 0,
+   "drafts_accepted": 0,
+   "accept_rate": null,
+   "draft_len_mean": 128.0,
+   "hit_rate_mean": 0.56,
+   "rows": [
+    {
+     "ok": true,
+     "id": "l2_tune_json_struct_3",
+     "family": "json_struct",
+     "wall": 8.150892999998177,
+     "prompt_n": 95,
+     "cached_n": 0,
+     "prompt_ms": 2426.6,
+     "decode_ms": 0.0,
+     "prefill_tps": 39.1,
+     "decode_tps": 22.4,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 269,
+     "raw_id": "chatcmpl-730d3d451f764708b3d59806"
+    }
+   ],
+   "wave_index": 3,
+   "family": "json_struct",
+   "concurrency": 1,
+   "task_ids": [
+    "l2_tune_json_struct_3"
+   ]
+  },
+  {
+   "ok": 4,
+   "errors": 0,
+   "wall": 22.56615120000788,
+   "agg_gen_tps": 22.68884912903629,
+   "gen_tokens": 512,
+   "prompt_tokens": 380,
+   "cached_tokens": 0,
+   "ttft_med_ms": 2378.8999999999996,
+   "ttft_p50_ms": 2378.8999999999996,
+   "decode_tps_med": 7.85,
+   "decode_tps_sum": 32.0,
+   "client_wall_med": 22.564896549993136,
+   "queue_wait_med": 20.167658699998192,
+   "drafts_offered": 0,
+   "drafts_accepted": 0,
+   "accept_rate": null,
+   "draft_len_mean": 128.0,
+   "hit_rate_mean": 0.50475,
+   "rows": [
+    {
+     "ok": true,
+     "id": "l2_tune_json_struct_4",
+     "family": "json_struct",
+     "wall": 22.565541000003577,
+     "prompt_n": 95,
+     "cached_n": 0,
+     "prompt_ms": 2408.7,
+     "decode_ms": 0.0,
+     "prefill_tps": 39.4,
+     "decode_tps": 6.4,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 269,
+     "raw_id": "chatcmpl-3c907e4c76e14b5ea6d59e3f"
+    },
+    {
+     "ok": true,
+     "id": "l2_tune_json_struct_5",
+     "family": "json_struct",
+     "wall": 22.505770100004156,
+     "prompt_n": 95,
+     "cached_n": 0,
+     "prompt_ms": 2371.7,
+     "decode_ms": 0.0,
+     "prefill_tps": 40.1,
+     "decode_tps": 7.3,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 306,
+     "raw_id": "chatcmpl-f714ac4499f040d1bede9240"
+    },
+    {
+     "ok": true,
+     "id": "l2_tune_json_struct_6",
+     "family": "json_struct",
+     "wall": 22.56521669999347,
+     "prompt_n": 95,
+     "cached_n": 0,
+     "prompt_ms": 2345.6,
+     "decode_ms": 0.0,
+     "prefill_tps": 40.5,
+     "decode_tps": 9.9,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 269,
+     "raw_id": "chatcmpl-06ca8a52f6b743b3b9cad414"
+    },
+    {
+     "ok": true,
+     "id": "l2_tune_json_struct_7",
+     "family": "json_struct",
+     "wall": 22.564576399992802,
+     "prompt_n": 95,
+     "cached_n": 0,
+     "prompt_ms": 2386.1,
+     "decode_ms": 0.0,
+     "prefill_tps": 39.8,
+     "decode_tps": 8.4,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 306,
+     "raw_id": "chatcmpl-1bd3217822ce45d883198dab"
+    }
+   ],
+   "wave_index": 4,
+   "family": "json_struct",
+   "concurrency": 8,
+   "task_ids": [
+    "l2_tune_json_struct_4",
+    "l2_tune_json_struct_5",
+    "l2_tune_json_struct_6",
+    "l2_tune_json_struct_7"
+   ]
+  }
+ ],
+ "boot_s": 24.673316400003387,
+ "status_after_load": {
+  "service": "basalt",
+  "model": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.8.0",
+  "started": 1797571187,
+  "uptime_s": 31,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": null
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": true,
+   "available": true,
+   "error": null
+  },
+  "activity": {
+   "requests": 3,
+   "in_flight": 0,
+   "last_request_at": 1797571219
+  },
+  "last_timings": {
+   "cache_n": 0,
+   "prompt_n": 16,
+   "prompt_ms": 848.0,
+   "prompt_per_token_ms": 53.0,
+   "prompt_per_second": 18.9,
+   "predicted_n": 15,
+   "predicted_ms": 890.3,
+   "predicted_per_token_ms": 59.353,
+   "predicted_per_second": 16.8,
+   "decode_windows": 15,
+   "decode_window_tokens": 15,
+   "draft_n": 0,
+   "draft_n_accepted": 0,
+   "at": 1797571219
+  },
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797571219,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 15449.0,
+    "total_mib": 16303.0,
+    "util_pct": 98,
+    "temp_c": 38,
+    "power_w": 83.614
+   },
+   "ram": {
+    "used_gib": 46.0,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+    "object": "model",
+    "created": 1797571187,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    },
+    "reasoning": {
+     "supported_efforts": [
+      "max",
+      "high",
+      "low",
+      "none"
+     ],
+     "default_effort": "high"
+    },
+    "kv": {
+     "supported": [
+      "fp8",
+      "fp16"
+     ],
+     "default": "fp8",
+     "experimental": []
+    },
+    "basalt": {
+     "gpus": 1,
+     "gpu_ids": [
+      0
+     ],
+     "kv": "fp8",
+     "slots": 8
+    },
+    "context_length": 1048576
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "boot_status": {
+  "service": "basalt",
+  "model": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.8.0",
+  "started": 1797571187,
+  "uptime_s": 31,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": null
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": true,
+   "available": true,
+   "error": null
+  },
+  "activity": {
+   "requests": 3,
+   "in_flight": 0,
+   "last_request_at": 1797571219
+  },
+  "last_timings": {
+   "cache_n": 0,
+   "prompt_n": 16,
+   "prompt_ms": 848.0,
+   "prompt_per_token_ms": 53.0,
+   "prompt_per_second": 18.9,
+   "predicted_n": 15,
+   "predicted_ms": 890.3,
+   "predicted_per_token_ms": 59.353,
+   "predicted_per_second": 16.8,
+   "decode_windows": 15,
+   "decode_window_tokens": 15,
+   "draft_n": 0,
+   "draft_n_accepted": 0,
+   "at": 1797571219
+  },
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797571219,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 15449.0,
+    "total_mib": 16303.0,
+    "util_pct": 98,
+    "temp_c": 38,
+    "power_w": 83.614
+   },
+   "ram": {
+    "used_gib": 46.0,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+    "object": "model",
+    "created": 1797571187,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    },
+    "reasoning": {
+     "supported_efforts": [
+      "max",
+      "high",
+      "low",
+      "none"
+     ],
+     "default_effort": "high"
+    },
+    "kv": {
+     "supported": [
+      "fp8",
+      "fp16"
+     ],
+     "default": "fp8",
+     "experimental": []
+    },
+    "basalt": {
+     "gpus": 1,
+     "gpu_ids": [
+      0
+     ],
+     "kv": "fp8",
+     "slots": 8
+    },
+    "context_length": 1048576
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "final_health": {
+  "status": "ok",
+  "max_context": 1048576,
+  "model": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+  "images": true,
+  "api_key": false,
+  "loaded": true,
+  "loading": false,
+  "service": "basalt",
+  "percent": null,
+  "swap": null
+ },
+ "startup_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] DeepSeek-V4.1-Flash-1214 UD-IQ1_M  kv=fp8 ctx=1048576 checkpoint-pool=1024MiB ram-reserve=2048MiB resident-budget=104GiB reserve=512MiB ram-cache=0MiB disk-cache=32768MiB conversation-cache-disk-queue=4096MiB conversation-cache-min-free=8192MiB conversation-cache-slots=2147483647 max-running=8 spec=0 temp=1.0 top_p=1.0 vision=gpu0",
+  "[server] auto     ram-experts=30.6GB pool=15",
+  "[server] warning: 11800 experts on SSD (94.6 GiB) \u00b7 free 94.6 GiB RAM, or --gpu 0,1 --gpu-mode peer",
+  "[server] loaded   35.0GiB 6.9s  cuda0=6.4GiB ram=28.6GiB",
+  "[server] kv       0.0/1.0GiB cuda0 elastic ceiling=1048576",
+  "[server] slots    slots 8 \u00d7 up to 1048576 ctx, others queue",
+  "[server] weights  loaded, ctx=1048576 images=on",
+  "12-18 13:20:17 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 17 positions",
+  "12-18 13:20:17 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.07 GiB lent (547 MiB free)",
+  "12-18 13:20:18 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.07 GiB lent (547 MiB free)",
+  "12-18 13:20:19 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 96 positions",
+  "12-18 13:20:19 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (631 MiB free)",
+  "12-18 13:20:22 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (623 MiB free)",
+  "12-18 13:20:30 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (625 MiB free)",
+  "12-18 13:20:31 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (601 MiB free)",
+  "12-18 13:20:33 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (625 MiB free)",
+  "12-18 13:20:34 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (633 MiB free)",
+  "12-18 13:20:38 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (609 MiB free)",
+  "12-18 13:20:46 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (615 MiB free)",
+  "12-18 13:20:47 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (591 MiB free)",
+  "12-18 13:20:54 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (601 MiB free)",
+  "12-18 13:20:55 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (577 MiB free)",
+  "12-18 13:20:57 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (553 MiB free)",
+  "12-18 13:21:00 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (529 MiB free)",
+  "12-18 13:21:02 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (529 MiB free)",
+  "12-18 13:21:02 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (529 MiB free)",
+  "12-18 13:21:10 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (553 MiB free)"
+ ],
+ "done_lines": [
+  "[server] s1 done  pp=16/0c 1.9s  tg=12 9.4t/s  ttft=2.1s  end=stop  hit=11.7%  pcie=0.0%  ssd=30.7%",
+  "[server] s2 done  pp=16/0c 0.9s  tg=16 10.7t/s  ttft=1.0s  end=stop  hit=21.2%  pcie=0.0%  ssd=15.8%",
+  "[server] s3 done  pp=16/0c 0.8s  tg=15 16.8t/s  ttft=0.9s  end=stop  hit=32.7%  pcie=0.0%  ssd=8.3%",
+  "[server] s4 done  pp=95/0c 3.8s  tg=128 15.9t/s  ttft=3.9s  end=length  hit=36.9%  pcie=0.0%  ssd=13.2%",
+  "[server] s5 done  pp=95/0c 2.4s  tg=128 23.7t/s  ttft=2.6s  end=length  hit=55.2%  pcie=0.0%  ssd=8.5%",
+  "[server] s6 done  pp=95/0c 2.4s  tg=128 22.7t/s  ttft=2.6s  end=length  hit=56.2%  pcie=0.0%  ssd=9.9%",
+  "[server] s7 done  pp=95/0c 2.4s  tg=128 22.4t/s  ttft=2.5s  end=length  hit=56.0%  pcie=0.0%  ssd=10.3%",
+  "[server] s1 done  pp=95/0c 2.4s  tg=128 7.3t/s  ttft=4.9s  end=length  hit=50.3%  pcie=0.0%  ssd=7.8%",
+  "[server] s2 done  pp=95/0c 2.4s  tg=128 8.4t/s  ttft=9.8s  end=length  hit=50.4%  pcie=0.0%  ssd=7.7%",
+  "[server] s8 done  pp=95/0c 2.4s  tg=128 6.4t/s  ttft=9.8s  end=length  hit=50.6%  pcie=0.0%  ssd=7.7%",
+  "[server] s3 done  pp=95/0c 2.3s  tg=128 9.9t/s  ttft=9.8s  end=length  hit=50.6%  pcie=0.0%  ssd=7.7%"
+ ]
+}

@@ -89,6 +89,7 @@ lanes_promise = floor(pool_ceiling / ctx)      # 能“每槽同时都到 ctx”
 单 token 决策以成功请求数 / 整批墙钟、客户端延迟分布、失败数和新增 prefill 量评价。
 长生成另看总输出 / 墙钟。固定 H、S 变化 W 可观察排队和批处理的合并效果，固定 H、W 变化 S
 才可估计槽上限的影响。混合负载还要分别统计短、长请求，不能用统一线性饱和公式预测。
+桌面 125 GB 机器的多模型账另见 Basalt §B.4–B.6：Qwen4 系 nvfp4 每位置约 0.5 KiB、DeepSeek fp8 0.9 KiB；16 GB 卡上 Qwen3.8-27B 的 dense 权重占主卡约 14 GiB，KV 只能靠 int8 流式驻留 RAM，不能按 Qwen4 的弹性池估算。WDDM 对 pinned host RAM 有约 50% 物理内存上限，超出部分为 pageable RAM tier。
 证据与桌面选型见 [Basalt §B](basalt/FINDINGS.md#b0-机器工件放置)。
 
 ### 1.2 主机内存（本机真正的天花板）

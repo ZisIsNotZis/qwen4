@@ -1,0 +1,561 @@
+{
+ "label": "shared_sys_swift_c8fresh",
+ "pack": "..\\Swift-Qwen4-35B-A3B-NVFP4.basalt",
+ "flags": [
+  "--kv",
+  "nvfp4",
+  "--max-context",
+  "1048576",
+  "--max-running",
+  "8",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--vram-reserve-mib",
+  "512",
+  "--resident-budget-gib",
+  "96",
+  "--conversation-cache-mib",
+  "98304",
+  "--conversation-cache-min-free-mib",
+  "8192",
+  "--conversation-cache-disk-mib",
+  "32768",
+  "--prefill",
+  "8192",
+  "--vision",
+  "dynamic",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8082"
+ ],
+ "workload": "D:\\basalt\\workloads\\shared_sys_32k.json",
+ "workload_sha256": "eaf3fefce10c4bf16e890a2c8a23e033553b7cdf4595b435e633f8cf348f5bde",
+ "workload_meta": {
+  "schema": 1,
+  "generator": "gen_shared_sys.py",
+  "version": "1",
+  "level": "L1",
+  "split": "tune",
+  "count": 16,
+  "context_chars": 120000
+ },
+ "families": [
+  "shared_sys"
+ ],
+ "concurrencies": [
+  8
+ ],
+ "count": 8,
+ "waves": [
+  {
+   "ok": 8,
+   "errors": 0,
+   "wall": 5.597019900000305,
+   "agg_gen_tps": 178.13050834426116,
+   "gen_tokens": 997,
+   "prompt_tokens": 27828,
+   "cached_tokens": 192416,
+   "ttft_med_ms": 124.94999999999999,
+   "ttft_p50_ms": 124.94999999999999,
+   "decode_tps_med": 40.2,
+   "decode_tps_sum": 349.1,
+   "client_wall_med": 5.37736555000447,
+   "queue_wait_med": 5.0122047499962035,
+   "drafts_offered": 927,
+   "drafts_accepted": 605,
+   "accept_rate": 0.6526429341963322,
+   "draft_len_mean": 124.625,
+   "hit_rate_mean": 0.923625,
+   "rows": [
+    {
+     "ok": true,
+     "id": "shared_sys_32k_0",
+     "family": "shared_sys",
+     "wall": 5.044318400003249,
+     "prompt_n": 48,
+     "cached_n": 27488,
+     "prompt_ms": 123.3,
+     "decode_ms": 0.0,
+     "prefill_tps": 389.3,
+     "decode_tps": 39.3,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 233,
+     "raw_id": "chatcmpl-095973fdc4bc4fe6ac3742a7"
+    },
+    {
+     "ok": true,
+     "id": "shared_sys_32k_1",
+     "family": "shared_sys",
+     "wall": 5.510144999992917,
+     "prompt_n": 37,
+     "cached_n": 27488,
+     "prompt_ms": 104.1,
+     "decode_ms": 0.0,
+     "prefill_tps": 355.4,
+     "decode_tps": 32.2,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 608,
+     "raw_id": "chatcmpl-1dbee2117cc54181b3023e00"
+    },
+    {
+     "ok": true,
+     "id": "shared_sys_32k_2",
+     "family": "shared_sys",
+     "wall": 5.043592999994871,
+     "prompt_n": 27536,
+     "cached_n": 0,
+     "prompt_ms": 1378.7,
+     "decode_ms": 0.0,
+     "prefill_tps": 19972.4,
+     "decode_tps": 35.2,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 233,
+     "raw_id": "chatcmpl-b60cc631f9e54dc09571668e"
+    },
+    {
+     "ok": true,
+     "id": "shared_sys_32k_3",
+     "family": "shared_sys",
+     "wall": 5.595349199997145,
+     "prompt_n": 37,
+     "cached_n": 27488,
+     "prompt_ms": 77.0,
+     "decode_ms": 0.0,
+     "prefill_tps": 480.5,
+     "decode_tps": 32.4,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 612,
+     "raw_id": "chatcmpl-1b8ecca929e2486eb19ff2fe"
+    },
+    {
+     "ok": true,
+     "id": "shared_sys_32k_4",
+     "family": "shared_sys",
+     "wall": 5.272297000003164,
+     "prompt_n": 48,
+     "cached_n": 27488,
+     "prompt_ms": 174.6,
+     "decode_ms": 0.0,
+     "prefill_tps": 274.9,
+     "decode_tps": 57.0,
+     "gen_n": 101,
+     "finish": "stop",
+     "reasoning_chars": 0,
+     "content_chars": 537,
+     "raw_id": "chatcmpl-10f106e52877490da2d055dd"
+    },
+    {
+     "ok": true,
+     "id": "shared_sys_32k_5",
+     "family": "shared_sys",
+     "wall": 5.5599107000016375,
+     "prompt_n": 37,
+     "cached_n": 27488,
+     "prompt_ms": 126.6,
+     "decode_ms": 0.0,
+     "prefill_tps": 292.3,
+     "decode_tps": 56.8,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 576,
+     "raw_id": "chatcmpl-918e31238449429f948f5df0"
+    },
+    {
+     "ok": true,
+     "id": "shared_sys_32k_6",
+     "family": "shared_sys",
+     "wall": 5.042512499989243,
+     "prompt_n": 48,
+     "cached_n": 27488,
+     "prompt_ms": 115.8,
+     "decode_ms": 0.0,
+     "prefill_tps": 414.5,
+     "decode_tps": 41.1,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 233,
+     "raw_id": "chatcmpl-a1f3780252ee4495884a6284"
+    },
+    {
+     "ok": true,
+     "id": "shared_sys_32k_7",
+     "family": "shared_sys",
+     "wall": 5.482434100005776,
+     "prompt_n": 37,
+     "cached_n": 27488,
+     "prompt_ms": 1217.7,
+     "decode_ms": 0.0,
+     "prefill_tps": 30.4,
+     "decode_tps": 55.1,
+     "gen_n": 128,
+     "finish": "length",
+     "reasoning_chars": 0,
+     "content_chars": 659,
+     "raw_id": "chatcmpl-a8f7a6d9989b4e058d201795"
+    }
+   ],
+   "wave_index": 0,
+   "family": "shared_sys",
+   "concurrency": 8,
+   "task_ids": [
+    "shared_sys_32k_0",
+    "shared_sys_32k_1",
+    "shared_sys_32k_2",
+    "shared_sys_32k_3",
+    "shared_sys_32k_4",
+    "shared_sys_32k_5",
+    "shared_sys_32k_6",
+    "shared_sys_32k_7"
+   ]
+  }
+ ],
+ "boot_s": 20.70384099999501,
+ "status_after_load": {
+  "service": "basalt",
+  "model": "Swift-Qwen4-35B-A3B NVFP4",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.8.0",
+  "started": 1797574407,
+  "uptime_s": 18,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": 1525060
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": true,
+   "available": true,
+   "error": null
+  },
+  "activity": {
+   "requests": 3,
+   "in_flight": 0,
+   "last_request_at": 1797574425
+  },
+  "last_timings": {
+   "cache_n": 0,
+   "prompt_n": 34,
+   "prompt_ms": 83.6,
+   "prompt_per_token_ms": 2.459,
+   "prompt_per_second": 406.7,
+   "predicted_n": 14,
+   "predicted_ms": 64.7,
+   "predicted_per_token_ms": 4.621,
+   "predicted_per_second": 216.4,
+   "decode_windows": 8,
+   "decode_window_tokens": 14,
+   "draft_n": 21,
+   "draft_n_accepted": 8,
+   "at": 1797574425
+  },
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797574425,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 15331.0,
+    "total_mib": 16303.0,
+    "util_pct": 0,
+    "temp_c": 37,
+    "power_w": 97.57
+   },
+   "ram": {
+    "used_gib": 30.5,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "Swift-Qwen4-35B-A3B NVFP4",
+    "object": "model",
+    "created": 1797574407,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    },
+    "reasoning": {
+     "supported_efforts": [
+      "max",
+      "high",
+      "low",
+      "none"
+     ],
+     "default_effort": "high"
+    },
+    "kv": {
+     "supported": [
+      "fp16",
+      "int8",
+      "nvfp4",
+      "k8v4",
+      "k8v5"
+     ],
+     "default": "fp16",
+     "experimental": [
+      "k8v5"
+     ]
+    },
+    "basalt": {
+     "gpus": 1,
+     "gpu_ids": [
+      0
+     ],
+     "kv": "nvfp4",
+     "slots": 8,
+     "video": true
+    },
+    "context_length": 1048576
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "boot_status": {
+  "service": "basalt",
+  "model": "Swift-Qwen4-35B-A3B NVFP4",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.8.0",
+  "started": 1797574407,
+  "uptime_s": 18,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": 1525060
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": true,
+   "available": true,
+   "error": null
+  },
+  "activity": {
+   "requests": 3,
+   "in_flight": 0,
+   "last_request_at": 1797574425
+  },
+  "last_timings": {
+   "cache_n": 0,
+   "prompt_n": 34,
+   "prompt_ms": 83.6,
+   "prompt_per_token_ms": 2.459,
+   "prompt_per_second": 406.7,
+   "predicted_n": 14,
+   "predicted_ms": 64.7,
+   "predicted_per_token_ms": 4.621,
+   "predicted_per_second": 216.4,
+   "decode_windows": 8,
+   "decode_window_tokens": 14,
+   "draft_n": 21,
+   "draft_n_accepted": 8,
+   "at": 1797574425
+  },
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797574425,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 15331.0,
+    "total_mib": 16303.0,
+    "util_pct": 0,
+    "temp_c": 37,
+    "power_w": 97.57
+   },
+   "ram": {
+    "used_gib": 30.5,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "Swift-Qwen4-35B-A3B NVFP4",
+    "object": "model",
+    "created": 1797574407,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    },
+    "reasoning": {
+     "supported_efforts": [
+      "max",
+      "high",
+      "low",
+      "none"
+     ],
+     "default_effort": "high"
+    },
+    "kv": {
+     "supported": [
+      "fp16",
+      "int8",
+      "nvfp4",
+      "k8v4",
+      "k8v5"
+     ],
+     "default": "fp16",
+     "experimental": [
+      "k8v5"
+     ]
+    },
+    "basalt": {
+     "gpus": 1,
+     "gpu_ids": [
+      0
+     ],
+     "kv": "nvfp4",
+     "slots": 8,
+     "video": true
+    },
+    "context_length": 1048576
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "final_health": {
+  "status": "ok",
+  "max_context": 1048576,
+  "model": "Swift-Qwen4-35B-A3B NVFP4",
+  "images": true,
+  "api_key": false,
+  "loaded": true,
+  "loading": false,
+  "service": "basalt",
+  "percent": null,
+  "swap": null
+ },
+ "startup_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] ram      floor 7.0 GiB (0.0 file cache) of 113.9 GiB free, 0.0 GiB experts on SSD, RAM copy target 5.7 GiB",
+  "[server] loaded   19.6GiB 9.9s  cuda0=13.4GiB ram=6.2GiB",
+  "[server] kv       0.1/10.6GiB cuda0 elastic slots=8 ceiling=1558784",
+  "[server] slots    slots 8 \u00d7 up to 1048576 ctx, others queue",
+  "[server] weights  loaded, ctx=1048576 images=on"
+ ],
+ "done_lines": [
+  "[server] s1 done  pp=34/0c 0.0s  tg=16 169.9t/s acc=39% dl=1.3  ttft=0.1s  end=length  hit=96.2%  pcie=0.0%",
+  "[server] s1 done  pp=34/0c 0.1s  tg=16 239.2t/s acc=50% dl=1.8  ttft=0.1s  end=length  hit=97.9%  pcie=0.0%",
+  "[server] s1 done  pp=34/0c 0.1s  tg=14 216.4t/s acc=38% dl=1.8  ttft=0.1s  end=stop  hit=98.2%  pcie=0.0%",
+  "[server] s4 done  pp=27536/0c 1.4s 19972t/s  tg=128 35.2t/s acc=75% dl=3.1  ttft=3.6s  end=length  hit=92.3%  pcie=0.0%",
+  "[server] s7 done  pp=27536/27488c 0.1s  tg=128 39.3t/s acc=75% dl=3.1  ttft=3.6s  end=length  hit=92.3%  pcie=0.0%",
+  "[server] s8 done  pp=27536/27488c 0.1s  tg=128 41.1t/s acc=74% dl=3.1  ttft=3.6s  end=length  hit=92.3%  pcie=0.0%",
+  "[server] s3 done  pp=27536/27488c 0.2s  tg=101 57.0t/s acc=64% dl=2.1  ttft=3.6s  end=stop  hit=92.2%  pcie=0.0%",
+  "[server] s1 done  pp=27525/27488c 1.2s  tg=128 55.1t/s acc=63% dl=2.2  ttft=3.5s  end=length  hit=92.5%  pcie=0.0%",
+  "[server] s5 done  pp=27525/27488c 0.1s  tg=128 32.2t/s acc=59% dl=2.2  ttft=3.6s  end=length  hit=92.5%  pcie=0.0%",
+  "[server] s2 done  pp=27525/27488c 0.1s  tg=128 56.8t/s acc=57% dl=2.1  ttft=3.6s  end=length  hit=92.4%  pcie=0.0%",
+  "[server] s6 done  pp=27525/27488c 0.1s  tg=128 32.4t/s acc=54% dl=2.1  ttft=3.6s  end=length  hit=92.4%  pcie=0.0%"
+ ]
+}

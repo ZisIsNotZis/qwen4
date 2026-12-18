@@ -1,0 +1,522 @@
+{
+ "label": "p4_ds_reason_high",
+ "pack": "..\\DeepSeek-V4.1-Flash-1214-UD-IQ1_M.basalt",
+ "flags": [
+  "--kv",
+  "fp8",
+  "--max-context",
+  "1048576",
+  "--max-running",
+  "8",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--ram-reserve-mib",
+  "2048",
+  "--resident-budget-gib",
+  "104",
+  "--vram-reserve-mib",
+  "512",
+  "--conversation-cache-mib",
+  "0",
+  "--conversation-cache-disk-mib",
+  "32768",
+  "--conversation-cache-disk-queue-mib",
+  "4096",
+  "--conversation-cache-min-free-mib",
+  "8192",
+  "--conversation-cache-slots",
+  "2147483647",
+  "--vision",
+  "dynamic",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8202"
+ ],
+ "workload": "D:\\basalt\\workloads\\reason_ds_compact.json",
+ "workload_sha256": "84ac888e5fd0a132237686d6cdfcc32983d6e72cd7d277640cf1204e05432abb",
+ "family": "reason",
+ "task_ids": [
+  "dsr_0_rl2_code_0",
+  "dsr_1_rl2_research_0",
+  "dsr_2_rl2_code_1",
+  "dsr_3_rl2_tool_0",
+  "dsr_4_rl2_research_1",
+  "dsr_5_rl2_tool_1",
+  "dsr_6_rl2_math_0",
+  "dsr_7_rl2_math_1",
+  "dsr_8_rl2_code_2",
+  "dsr_9_rl2_research_2"
+ ],
+ "rounds": 1,
+ "concurrencies": [
+  1,
+  8
+ ],
+ "conc_counts": {
+  "1": 2,
+  "8": 8
+ },
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": null,
+  "seed": null,
+  "thinking": "on",
+  "reasoning_effort": "high",
+  "reasoning_budget": null
+ },
+ "waves": [
+  {
+   "ok": 2,
+   "errors": 0,
+   "wall": 62.74354900000617,
+   "agg_gen_tps": 28.002878829819256,
+   "gen_tokens": 1757,
+   "reasoning_tokens": 1028,
+   "answer_tokens": 729,
+   "prompt_tokens": 3046,
+   "cached_tokens": 0,
+   "cache_hit_rate": 0.0,
+   "ttft_med_ms": 4269.15,
+   "decode_tps_med": 32.35,
+   "client_wall_med": 31.371321800004807,
+   "client_wall_p95": 28.809980100006214,
+   "queue_wait_med_ms": 0.09112180000480663,
+   "drafts_offered": 496,
+   "drafts_accepted": 435,
+   "accept_rate": 0.8770161290322581,
+   "tool_calls": 0,
+   "conversation": {},
+   "error_samples": [],
+   "rows": [
+    {
+     "ok": true,
+     "id": "dsr_0_rl2_code_0",
+     "family": "reason",
+     "wall": 33.9326635000034,
+     "prompt_n": 275,
+     "cached_n": 0,
+     "prompt_ms": 3214.9,
+     "decode_ms": 30635.2,
+     "decode_tps": 33.4,
+     "gen_n": 1024,
+     "reasoning_n": 514,
+     "draft_n": 388,
+     "draft_accepted": 335,
+     "finish": "length",
+     "reasoning_chars": 2470,
+     "tool_calls": 0
+    },
+    {
+     "ok": true,
+     "id": "dsr_1_rl2_research_0",
+     "family": "reason",
+     "wall": 28.809980100006214,
+     "prompt_n": 2771,
+     "cached_n": 0,
+     "prompt_ms": 5323.4,
+     "decode_ms": 23386.9,
+     "decode_tps": 31.3,
+     "gen_n": 733,
+     "reasoning_n": 514,
+     "draft_n": 108,
+     "draft_accepted": 100,
+     "finish": "stop",
+     "reasoning_chars": 2523,
+     "tool_calls": 0
+    }
+   ],
+   "round": 0,
+   "concurrency": 1,
+   "wave_index": 0,
+   "task_ids": [
+    "dsr_0_rl2_code_0",
+    "dsr_1_rl2_research_0"
+   ]
+  },
+  {
+   "ok": 0,
+   "errors": 8,
+   "wall": 114.6660744999972,
+   "agg_gen_tps": 0.0,
+   "gen_tokens": 0,
+   "reasoning_tokens": 0,
+   "answer_tokens": 0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "cache_hit_rate": 0.0,
+   "ttft_med_ms": 0.0,
+   "decode_tps_med": 0.0,
+   "client_wall_med": 0.0,
+   "client_wall_p95": 0,
+   "queue_wait_med_ms": 0,
+   "drafts_offered": 0,
+   "drafts_accepted": 0,
+   "accept_rate": null,
+   "tool_calls": 0,
+   "conversation": {
+    "parked": 0,
+    "bytes": 0,
+    "evictions": 0,
+    "refused": 0,
+    "disk_files": 2,
+    "disk_bytes": 14901140,
+    "disk_counted": 5849088,
+    "disk_budget": 34359738368,
+    "disk_written": 0,
+    "disk_written_bytes": 0,
+    "disk_whole_bytes": 0,
+    "disk_read_bytes": 0,
+    "disk_restored": 0,
+    "disk_evicted": 0,
+    "disk_dropped": 0,
+    "disk_streamed": 0,
+    "disk_streamed_bytes": 0,
+    "disk_kv_in_files": 0,
+    "disk_refused_budget": 0,
+    "disk_refused_volume": 0,
+    "disk_refused_queue": 0
+   },
+   "error_samples": [
+    {
+     "id": "dsr_2_rl2_code_1",
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (830 MiB free < 1024 MiB hard floor): request stopped; other programs took 7415 MiB since the engine was ready\"}}"
+    },
+    {
+     "id": "dsr_3_rl2_tool_0",
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (702 MiB free < 1024 MiB hard floor): request stopped; other programs took 7477 MiB since the engine was ready\"}}"
+    },
+    {
+     "id": "dsr_4_rl2_research_1",
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (853 MiB free < 1024 MiB hard floor): request stopped; other programs took 7414 MiB since the engine was ready\"}}"
+    },
+    {
+     "id": "dsr_5_rl2_tool_1",
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (687 MiB free < 1024 MiB hard floor): request stopped; other programs took 7492 MiB since the engine was ready\"}}"
+    },
+    {
+     "id": "dsr_6_rl2_math_0",
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (759 MiB free < 1024 MiB hard floor): request stopped; other programs took 7450 MiB since the engine was ready\"}}"
+    }
+   ],
+   "rows": [
+    {
+     "ok": false,
+     "id": "dsr_2_rl2_code_1",
+     "family": "reason",
+     "wall": 109.83633520000149,
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (830 MiB free < 1024 MiB hard floor): request stopped; other programs took 7415 MiB since the engine was ready\"}}"
+    },
+    {
+     "ok": false,
+     "id": "dsr_3_rl2_tool_0",
+     "family": "reason",
+     "wall": 114.34478790000139,
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (702 MiB free < 1024 MiB hard floor): request stopped; other programs took 7477 MiB since the engine was ready\"}}"
+    },
+    {
+     "ok": false,
+     "id": "dsr_4_rl2_research_1",
+     "family": "reason",
+     "wall": 103.15865309999208,
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (853 MiB free < 1024 MiB hard floor): request stopped; other programs took 7414 MiB since the engine was ready\"}}"
+    },
+    {
+     "ok": false,
+     "id": "dsr_5_rl2_tool_1",
+     "family": "reason",
+     "wall": 114.6646871999983,
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (687 MiB free < 1024 MiB hard floor): request stopped; other programs took 7492 MiB since the engine was ready\"}}"
+    },
+    {
+     "ok": false,
+     "id": "dsr_6_rl2_math_0",
+     "family": "reason",
+     "wall": 112.73783449998882,
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (759 MiB free < 1024 MiB hard floor): request stopped; other programs took 7450 MiB since the engine was ready\"}}"
+    },
+    {
+     "ok": false,
+     "id": "dsr_7_rl2_math_1",
+     "family": "reason",
+     "wall": 108.47512430000643,
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (844 MiB free < 1024 MiB hard floor): request stopped; other programs took 7411 MiB since the engine was ready\"}}"
+    },
+    {
+     "ok": false,
+     "id": "dsr_8_rl2_code_2",
+     "family": "reason",
+     "wall": 110.38529799999378,
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (807 MiB free < 1024 MiB hard floor): request stopped; other programs took 7438 MiB since the engine was ready\"}}"
+    },
+    {
+     "ok": false,
+     "id": "dsr_9_rl2_research_2",
+     "family": "reason",
+     "wall": 113.30049370000779,
+     "error": "HTTP Error 500: Internal Server Error",
+     "detail": "{\"error\": {\"type\": \"server_error\", \"message\": \"RAM critical (740 MiB free < 1024 MiB hard floor): request stopped; other programs took 7467 MiB since the engine was ready\"}}"
+    }
+   ],
+   "round": 0,
+   "concurrency": 8,
+   "wave_index": 1,
+   "task_ids": [
+    "dsr_2_rl2_code_1",
+    "dsr_3_rl2_tool_0",
+    "dsr_4_rl2_research_1",
+    "dsr_5_rl2_tool_1",
+    "dsr_6_rl2_math_0",
+    "dsr_7_rl2_math_1",
+    "dsr_8_rl2_code_2",
+    "dsr_9_rl2_research_2"
+   ]
+  }
+ ],
+ "boot_s": 44.8360274000006,
+ "status_after_load": {
+  "service": "basalt",
+  "model": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.8.0",
+  "started": 1797583535,
+  "uptime_s": 41,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": null
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": true,
+   "available": true,
+   "error": null
+  },
+  "activity": {
+   "requests": 0,
+   "in_flight": 0,
+   "last_request_at": 1797583575
+  },
+  "last_timings": null,
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797583576,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 13447.0,
+    "total_mib": 16303.0,
+    "util_pct": 100,
+    "temp_c": 33,
+    "power_w": 16.387
+   },
+   "ram": {
+    "used_gib": 115.9,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+    "object": "model",
+    "created": 1797583535,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    },
+    "reasoning": {
+     "supported_efforts": [
+      "max",
+      "high",
+      "low",
+      "none"
+     ],
+     "default_effort": "high"
+    },
+    "kv": {
+     "supported": [
+      "fp8",
+      "fp16"
+     ],
+     "default": "fp8",
+     "experimental": []
+    },
+    "basalt": {
+     "gpus": 1,
+     "gpu_ids": [
+      0
+     ],
+     "kv": "fp8",
+     "slots": 8
+    },
+    "context_length": 1048576
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "final_health": {
+  "status": "ok",
+  "max_context": 1048576,
+  "model": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+  "images": true,
+  "api_key": false,
+  "loaded": true,
+  "loading": false,
+  "service": "basalt",
+  "percent": null,
+  "swap": null
+ },
+ "final_metrics_conversation": {
+  "parked": 0,
+  "bytes": 0,
+  "evictions": 0,
+  "refused": 0,
+  "disk_files": 2,
+  "disk_bytes": 14901140,
+  "disk_counted": 5849088,
+  "disk_budget": 34359738368,
+  "disk_written": 0,
+  "disk_written_bytes": 0,
+  "disk_whole_bytes": 0,
+  "disk_read_bytes": 0,
+  "disk_restored": 0,
+  "disk_evicted": 0,
+  "disk_dropped": 0,
+  "disk_streamed": 0,
+  "disk_streamed_bytes": 0,
+  "disk_kv_in_files": 0,
+  "disk_refused_budget": 0,
+  "disk_refused_volume": 0,
+  "disk_refused_queue": 0
+ },
+ "startup_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] DeepSeek-V4.1-Flash-1214 UD-IQ1_M  kv=fp8 ctx=1048576 checkpoint-pool=1024MiB ram-reserve=2048MiB resident-budget=104GiB reserve=512MiB ram-cache=0MiB disk-cache=32768MiB conversation-cache-disk-queue=4096MiB conversation-cache-min-free=8192MiB conversation-cache-slots=2147483647 max-running=8 spec=8 temp=1.0 top_p=1.0 vision=gpu0",
+  "[server] auto     ram-experts=111.6GB pool=15",
+  "[server] warning: 2400 experts on SSD (19.2 GiB) \u00b7 free 19.2 GiB RAM, or --gpu 0,1 --gpu-mode peer",
+  "[server] warning: RAM expert tier: 16 of 40 layers not pinned, locked: none (kept pageable)",
+  "[server] loaded   112.7GiB 20.6s  cuda0=8.8GiB ram=103.9GiB",
+  "[server] kv       0.0/1.0GiB cuda0 elastic ceiling=1048576",
+  "[server] slots    slots 8 \u00d7 up to 1048576 ctx, others queue",
+  "[server] weights  loaded, ctx=1048576 images=on",
+  "12-18 16:46:21 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 50 positions",
+  "12-18 16:46:21 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.14 GiB lent (611 MiB free)",
+  "12-18 16:46:22 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.14 GiB lent (611 MiB free)",
+  "12-18 16:46:23 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.14 GiB lent (529 MiB free)",
+  "12-18 16:46:34 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.14 GiB lent (469 MiB free)",
+  "12-18 16:46:36 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.14 GiB lent (501 MiB free)",
+  "12-18 16:46:38 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.14 GiB lent (533 MiB free)",
+  "12-18 16:46:42 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.14 GiB lent (527 MiB free)",
+  "12-18 16:46:57 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 2779 positions",
+  "12-18 16:46:57 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.27 GiB lent (573 MiB free)",
+  "[server] error: engine reported RAM critical (853 MiB free < 1024 MiB hard floor): request stopped; other programs took 7414 MiB since the engine was ready",
+  "[server] s5 done  pp=2809/0c 4.7s 598t/s  tg=258 3.3t/s acc=71% dl=2.9  ttft=25.0s  end=error  hit=3.9%  pcie=0.0%  ssd=0.6%",
+  "12-18 16:49:09 basalt: error: RAM critical (853 MiB free < 1024 MiB hard floor): request stopped; other programs took 7414 MiB since the engine was ready",
+  "[server] error: engine reported RAM critical (844 MiB free < 1024 MiB hard floor): request stopped; other programs took 7411 MiB since the engine was ready",
+  "[server] s2 done  pp=130/0c 2.4s  tg=258 2.7t/s acc=76% dl=2.6  ttft=25.0s  end=error  hit=5.2%  pcie=0.0%  ssd=0.6%",
+  "12-18 16:49:14 basalt: error: RAM critical (844 MiB free < 1024 MiB hard floor): request stopped; other programs took 7411 MiB since the engine was ready",
+  "[server] error: engine reported RAM critical (830 MiB free < 1024 MiB hard floor): request stopped; other programs took 7415 MiB since the engine was ready",
+  "[server] s6 done  pp=275/0c 3.0s  tg=258 2.4t/s acc=67% dl=2.4  ttft=3.1s  end=error  hit=5.5%  pcie=0.0%  ssd=0.6%",
+  "12-18 16:49:16 basalt: error: RAM critical (830 MiB free < 1024 MiB hard floor): request stopped; other programs took 7415 MiB since the engine was ready",
+  "[server] error: engine reported RAM critical (807 MiB free < 1024 MiB hard floor): request stopped; other programs took 7438 MiB since the engine was ready",
+  "[server] s3 done  pp=275/0c 2.9s  tg=258 2.7t/s acc=71% dl=2.4  ttft=25.0s  end=error  hit=5.7%  pcie=0.0%  ssd=0.6%",
+  "12-18 16:49:16 basalt: error: RAM critical (807 MiB free < 1024 MiB hard floor): request stopped; other programs took 7438 MiB since the engine was ready",
+  "[server] error: engine reported RAM critical (759 MiB free < 1024 MiB hard floor): request stopped; other programs took 7450 MiB since the engine was ready",
+  "[server] s8 done  pp=130/0c 2.5s  tg=258 2.4t/s acc=67% dl=2.2  ttft=25.0s  end=error  hit=6.5%  pcie=0.0%  ssd=0.6%",
+  "12-18 16:49:19 basalt: error: RAM critical (759 MiB free < 1024 MiB hard floor): request stopped; other programs took 7450 MiB since the engine was ready",
+  "[server] error: engine reported RAM critical (740 MiB free < 1024 MiB hard floor): request stopped; other programs took 7467 MiB since the engine was ready",
+  "[server] s4 done  pp=2812/0c 4.9s 575t/s  tg=258 2.8t/s acc=69% dl=2.1  ttft=25.0s  end=error  hit=6.6%  pcie=0.0%  ssd=0.6%",
+  "12-18 16:49:19 basalt: error: RAM critical (740 MiB free < 1024 MiB hard floor): request stopped; other programs took 7467 MiB since the engine was ready",
+  "[server] error: engine reported RAM critical (702 MiB free < 1024 MiB hard floor): request stopped; other programs took 7477 MiB since the engine was ready",
+  "[server] s7 done  pp=112/0c 2.1s  tg=258 2.4t/s acc=66% dl=2.0  ttft=25.0s  end=error  hit=6.9%  pcie=0.0%  ssd=0.6%",
+  "12-18 16:49:20 basalt: error: RAM critical (702 MiB free < 1024 MiB hard floor): request stopped; other programs took 7477 MiB since the engine was ready",
+  "[server] error: engine reported RAM critical (687 MiB free < 1024 MiB hard floor): request stopped; other programs took 7492 MiB since the engine was ready",
+  "[server] s1 done  pp=112/0c 2.1s  tg=258 2.4t/s acc=60% dl=1.9  ttft=9.9s  end=error  hit=7.1%  pcie=0.0%  ssd=0.6%"
+ ],
+ "cache_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] DeepSeek-V4.1-Flash-1214 UD-IQ1_M  kv=fp8 ctx=1048576 checkpoint-pool=1024MiB ram-reserve=2048MiB resident-budget=104GiB reserve=512MiB ram-cache=0MiB disk-cache=32768MiB conversation-cache-disk-queue=4096MiB conversation-cache-min-free=8192MiB conversation-cache-slots=2147483647 max-running=8 spec=8 temp=1.0 top_p=1.0 vision=gpu0",
+  "[server] engine log: C:\\Users\\Administrator\\.cache\\basalt\\1e03dabdc1b526c5\\engine.log",
+  "12-18 16:46:21 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 50 positions",
+  "12-18 16:46:57 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 2779 positions"
+ ],
+ "done_lines": [
+  "[server] s1 done  pp=42/0c 2.1s  tg=16 21.4t/s acc=70% dl=2.0  ttft=2.2s  end=length  hit=6.7%  pcie=0.0%  ssd=2.9%",
+  "[server] s2 done  pp=42/0c 1.3s  tg=16 21.8t/s acc=80% dl=1.8  ttft=1.4s  end=length  hit=11.8%  pcie=0.0%  ssd=0.8%",
+  "[server] s3 done  pp=42/0c 1.4s  tg=16 26.5t/s acc=100% dl=2.0  ttft=1.4s  end=length  hit=22.7%  pcie=0.0%  ssd=0.7%",
+  "[server] s4 done  pp=275/0c 3.2s  tg=1024 33.4t/s acc=86% dl=2.3  ttft=3.3s  end=length  hit=26.5%  pcie=0.0%  ssd=0.7%",
+  "[server] s5 done  pp=2771/0c 5.3s 520t/s  tg=733 31.3t/s acc=93% dl=1.9  ttft=5.4s  end=stop  hit=34.7%  pcie=0.0%  ssd=0.5%",
+  "[server] s5 done  pp=2809/0c 4.7s 598t/s  tg=258 3.3t/s acc=71% dl=2.9  ttft=25.0s  end=error  hit=3.9%  pcie=0.0%  ssd=0.6%",
+  "[server] s2 done  pp=130/0c 2.4s  tg=258 2.7t/s acc=76% dl=2.6  ttft=25.0s  end=error  hit=5.2%  pcie=0.0%  ssd=0.6%",
+  "[server] s6 done  pp=275/0c 3.0s  tg=258 2.4t/s acc=67% dl=2.4  ttft=3.1s  end=error  hit=5.5%  pcie=0.0%  ssd=0.6%",
+  "[server] s3 done  pp=275/0c 2.9s  tg=258 2.7t/s acc=71% dl=2.4  ttft=25.0s  end=error  hit=5.7%  pcie=0.0%  ssd=0.6%",
+  "[server] s8 done  pp=130/0c 2.5s  tg=258 2.4t/s acc=67% dl=2.2  ttft=25.0s  end=error  hit=6.5%  pcie=0.0%  ssd=0.6%",
+  "[server] s4 done  pp=2812/0c 4.9s 575t/s  tg=258 2.8t/s acc=69% dl=2.1  ttft=25.0s  end=error  hit=6.6%  pcie=0.0%  ssd=0.6%",
+  "[server] s7 done  pp=112/0c 2.1s  tg=258 2.4t/s acc=66% dl=2.0  ttft=25.0s  end=error  hit=6.9%  pcie=0.0%  ssd=0.6%",
+  "[server] s1 done  pp=112/0c 2.1s  tg=258 2.4t/s acc=60% dl=1.9  ttft=9.9s  end=error  hit=7.1%  pcie=0.0%  ssd=0.6%"
+ ]
+}

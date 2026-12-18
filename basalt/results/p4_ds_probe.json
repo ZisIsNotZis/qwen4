@@ -1,0 +1,176 @@
+{
+ "free_gb_before": 117.794326782227,
+ "boot_s": 151.5,
+ "props": {
+  "default_generation_settings": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "n_predict": -1
+  },
+  "chat_template_caps": {
+   "supports_tool_calls": true,
+   "supports_parallel_tool_calls": true,
+   "supports_reasoning_effort": true,
+   "supports_system_role": true,
+   "supports_preserve_reasoning": true
+  }
+ },
+ "rows": [
+  {
+   "prompt": "Compare Redis and SQ",
+   "mode": "off",
+   "ok": true,
+   "wall": 6.45,
+   "prompt_n": 26,
+   "gen_n": 161,
+   "reasoning_n": 0,
+   "reason_chars": 0,
+   "content_chars": 750,
+   "accept": 61,
+   "offered": 89
+  },
+  {
+   "prompt": "Compare Redis and SQ",
+   "mode": "none_eff",
+   "ok": true,
+   "wall": 5.89,
+   "prompt_n": 26,
+   "gen_n": 176,
+   "reasoning_n": 0,
+   "reason_chars": 0,
+   "content_chars": 848,
+   "accept": 60,
+   "offered": 75
+  },
+  {
+   "prompt": "Compare Redis and SQ",
+   "mode": "default",
+   "ok": true,
+   "wall": 19.8,
+   "prompt_n": 51,
+   "gen_n": 557,
+   "reasoning_n": 364,
+   "reason_chars": 1702,
+   "content_chars": 920,
+   "accept": 20,
+   "offered": 23
+  },
+  {
+   "prompt": "Compare Redis and SQ",
+   "mode": "low",
+   "ok": true,
+   "wall": 27.58,
+   "prompt_n": 51,
+   "gen_n": 814,
+   "reasoning_n": 498,
+   "reason_chars": 2334,
+   "content_chars": 1527,
+   "accept": 124,
+   "offered": 148
+  },
+  {
+   "prompt": "Compare Redis and SQ",
+   "mode": "high",
+   "ok": true,
+   "wall": 7.85,
+   "prompt_n": 51,
+   "gen_n": 212,
+   "reasoning_n": 53,
+   "reason_chars": 252,
+   "content_chars": 830,
+   "accept": 65,
+   "offered": 78
+  },
+  {
+   "prompt": "Compare Redis and SQ",
+   "mode": "max",
+   "ok": true,
+   "wall": 14.6,
+   "prompt_n": 51,
+   "gen_n": 462,
+   "reasoning_n": 276,
+   "reason_chars": 1241,
+   "content_chars": 915,
+   "accept": 169,
+   "offered": 194
+  },
+  {
+   "prompt": "Compute 17*23 and ex",
+   "mode": "off",
+   "ok": true,
+   "wall": 2.46,
+   "prompt_n": 21,
+   "gen_n": 37,
+   "reasoning_n": 0,
+   "reason_chars": 0,
+   "content_chars": 77,
+   "accept": 23,
+   "offered": 25
+  },
+  {
+   "prompt": "Compute 17*23 and ex",
+   "mode": "none_eff",
+   "ok": true,
+   "wall": 2.12,
+   "prompt_n": 21,
+   "gen_n": 42,
+   "reasoning_n": 0,
+   "reason_chars": 0,
+   "content_chars": 85,
+   "accept": 24,
+   "offered": 28
+  },
+  {
+   "prompt": "Compute 17*23 and ex",
+   "mode": "default",
+   "ok": true,
+   "wall": 3.41,
+   "prompt_n": 46,
+   "gen_n": 73,
+   "reasoning_n": 36,
+   "reason_chars": 106,
+   "content_chars": 66,
+   "accept": 44,
+   "offered": 46
+  },
+  {
+   "prompt": "Compute 17*23 and ex",
+   "mode": "low",
+   "ok": true,
+   "wall": 3.41,
+   "prompt_n": 46,
+   "gen_n": 71,
+   "reasoning_n": 21,
+   "reason_chars": 39,
+   "content_chars": 118,
+   "accept": 36,
+   "offered": 43
+  },
+  {
+   "prompt": "Compute 17*23 and ex",
+   "mode": "high",
+   "ok": true,
+   "wall": 3.4,
+   "prompt_n": 46,
+   "gen_n": 85,
+   "reasoning_n": 46,
+   "reason_chars": 85,
+   "content_chars": 77,
+   "accept": 52,
+   "offered": 61
+  },
+  {
+   "prompt": "Compute 17*23 and ex",
+   "mode": "max",
+   "ok": true,
+   "wall": 3.9,
+   "prompt_n": 46,
+   "gen_n": 99,
+   "reasoning_n": 58,
+   "reason_chars": 164,
+   "content_chars": 83,
+   "accept": 57,
+   "offered": 70
+  }
+ ]
+}

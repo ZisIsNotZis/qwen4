@@ -1,0 +1,333 @@
+{
+ "label": "p4_ds_longgen_max",
+ "pack": "..\\DeepSeek-V4.1-Flash-1214-UD-IQ1_M.basalt",
+ "flags": [
+  "--kv",
+  "fp8",
+  "--max-context",
+  "1048576",
+  "--max-running",
+  "8",
+  "--checkpoint-pool-mib",
+  "1024",
+  "--ram-reserve-mib",
+  "512",
+  "--resident-budget-gib",
+  "104",
+  "--vram-reserve-mib",
+  "512",
+  "--conversation-cache-mib",
+  "0",
+  "--conversation-cache-disk-mib",
+  "32768",
+  "--conversation-cache-disk-queue-mib",
+  "4096",
+  "--conversation-cache-min-free-mib",
+  "8192",
+  "--conversation-cache-slots",
+  "2147483647",
+  "--vision",
+  "dynamic",
+  "--spec",
+  "0",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8503"
+ ],
+ "workload": "D:\\basalt\\workloads\\reason_ds_compact.json",
+ "workload_sha256": "84ac888e5fd0a132237686d6cdfcc32983d6e72cd7d277640cf1204e05432abb",
+ "family": "reason",
+ "task_ids": [
+  "dsr_0_rl2_code_0"
+ ],
+ "rounds": 1,
+ "concurrencies": [
+  1
+ ],
+ "conc_counts": {},
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": null,
+  "seed": null,
+  "thinking": "on",
+  "reasoning_effort": "max",
+  "reasoning_budget": null
+ },
+ "waves": [
+  {
+   "ok": 1,
+   "errors": 0,
+   "wall": 63.99714920000406,
+   "agg_gen_tps": 32.00142546349346,
+   "gen_tokens": 2048,
+   "reasoning_tokens": 1538,
+   "answer_tokens": 510,
+   "prompt_tokens": 275,
+   "cached_tokens": 0,
+   "cache_hit_rate": 0.0,
+   "ttft_med_ms": 3185.9,
+   "decode_tps_med": 33.7,
+   "client_wall_med": 63.996299399994314,
+   "client_wall_p95": 63.996299399994314,
+   "queue_wait_med_ms": 0.09399939999430984,
+   "drafts_offered": 0,
+   "drafts_accepted": 0,
+   "accept_rate": null,
+   "tool_calls": 0,
+   "conversation": {
+    "parked": 0,
+    "bytes": 0,
+    "evictions": 0,
+    "refused": 0,
+    "disk_files": 0,
+    "disk_bytes": 0,
+    "disk_counted": 0,
+    "disk_budget": 34359738368,
+    "disk_written": 0,
+    "disk_written_bytes": 0,
+    "disk_whole_bytes": 0,
+    "disk_read_bytes": 0,
+    "disk_restored": 0,
+    "disk_evicted": 0,
+    "disk_dropped": 0,
+    "disk_streamed": 0,
+    "disk_streamed_bytes": 0,
+    "disk_kv_in_files": 0,
+    "disk_refused_budget": 0,
+    "disk_refused_volume": 0,
+    "disk_refused_queue": 0
+   },
+   "error_samples": [],
+   "rows": [
+    {
+     "ok": true,
+     "id": "dsr_0_rl2_code_0",
+     "family": "reason",
+     "wall": 63.996299399994314,
+     "prompt_n": 275,
+     "cached_n": 0,
+     "prompt_ms": 3185.9,
+     "decode_ms": 60716.4,
+     "decode_tps": 33.7,
+     "gen_n": 2048,
+     "reasoning_n": 1538,
+     "draft_n": 0,
+     "draft_accepted": 0,
+     "finish": "length",
+     "reasoning_chars": 7050,
+     "tool_calls": 0
+    }
+   ],
+   "round": 0,
+   "concurrency": 1,
+   "wave_index": 0,
+   "task_ids": [
+    "dsr_0_rl2_code_0"
+   ]
+  }
+ ],
+ "boot_s": 42.91208550000738,
+ "status_after_load": {
+  "service": "basalt",
+  "model": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+  "loaded": true,
+  "loading": false,
+  "load": null,
+  "asleep": false,
+  "auto_load": true,
+  "external_sleep": false,
+  "structured_output": {
+   "formats": [
+    "json_object",
+    "json_schema"
+   ],
+   "method": "grammar",
+   "constrained_decoding": true,
+   "stream_buffered": false
+  },
+  "engine": "0.8.0",
+  "started": 1797586837,
+  "uptime_s": 40,
+  "cache_max_tokens": 1048576,
+  "context": {
+   "native": 1048576,
+   "max_positions": 1048576,
+   "elastic_kv_ceiling": null
+  },
+  "concurrency": {
+   "serving": 8,
+   "requested": 8,
+   "running": 0,
+   "queued": 0,
+   "preempted": 0,
+   "preemptions": 0
+  },
+  "dialects": [
+   "/v1/chat/completions",
+   "/v1/messages",
+   "/v1/responses"
+  ],
+  "vision": {
+   "enabled": true,
+   "available": true,
+   "error": null
+  },
+  "activity": {
+   "requests": 0,
+   "in_flight": 0,
+   "last_request_at": 1797586877
+  },
+  "last_timings": null,
+  "vram": {
+   "elastic": false,
+   "pending": null,
+   "applied": null,
+   "error": null
+  },
+  "machine": {
+   "at": 1797586878,
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "used_mib": 13707.0,
+    "total_mib": 16303.0,
+    "util_pct": 0,
+    "temp_c": 37,
+    "power_w": 46.514
+   },
+   "ram": {
+    "used_gib": 115.5,
+    "total_gib": 125.3
+   }
+  },
+  "models": [
+   {
+    "id": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+    "object": "model",
+    "created": 1797586837,
+    "owned_by": "basalt",
+    "source": "preset",
+    "status": {
+     "value": "loaded"
+    },
+    "asleep": false,
+    "meta": {
+     "n_ctx": 1048576
+    },
+    "architecture": {
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    },
+    "reasoning": {
+     "supported_efforts": [
+      "max",
+      "high",
+      "low",
+      "none"
+     ],
+     "default_effort": "high"
+    },
+    "kv": {
+     "supported": [
+      "fp8",
+      "fp16"
+     ],
+     "default": "fp8",
+     "experimental": []
+    },
+    "basalt": {
+     "gpus": 1,
+     "gpu_ids": [
+      0
+     ],
+     "kv": "fp8",
+     "slots": 8
+    },
+    "context_length": 1048576
+   }
+  ],
+  "swap": null,
+  "startup": {
+   "state": "ready",
+   "total": 1,
+   "checked": 1,
+   "failed": []
+  }
+ },
+ "final_health": {
+  "status": "ok",
+  "max_context": 1048576,
+  "model": "DeepSeek-V4.1-Flash-1214 UD-IQ1_M",
+  "images": true,
+  "api_key": false,
+  "loaded": true,
+  "loading": false,
+  "service": "basalt",
+  "percent": null,
+  "swap": null
+ },
+ "final_metrics_conversation": {
+  "parked": 0,
+  "bytes": 0,
+  "evictions": 0,
+  "refused": 0,
+  "disk_files": 0,
+  "disk_bytes": 0,
+  "disk_counted": 0,
+  "disk_budget": 34359738368,
+  "disk_written": 0,
+  "disk_written_bytes": 0,
+  "disk_whole_bytes": 0,
+  "disk_read_bytes": 0,
+  "disk_restored": 0,
+  "disk_evicted": 0,
+  "disk_dropped": 0,
+  "disk_streamed": 0,
+  "disk_streamed_bytes": 0,
+  "disk_kv_in_files": 0,
+  "disk_refused_budget": 0,
+  "disk_refused_volume": 0,
+  "disk_refused_queue": 0
+ },
+ "startup_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] DeepSeek-V4.1-Flash-1214 UD-IQ1_M  kv=fp8 ctx=1048576 checkpoint-pool=1024MiB ram-reserve=512MiB resident-budget=104GiB reserve=512MiB ram-cache=0MiB disk-cache=32768MiB conversation-cache-disk-queue=4096MiB conversation-cache-min-free=8192MiB conversation-cache-slots=2147483647 max-running=8 spec=0 temp=1.0 top_p=1.0 vision=gpu0",
+  "[server] auto     ram-experts=111.6GB pool=15",
+  "[server] warning: 2400 experts on SSD (19.2 GiB) \u00b7 free 19.2 GiB RAM, or --gpu 0,1 --gpu-mode peer",
+  "[server] warning: RAM expert tier: 16 of 40 layers not pinned, locked: none (kept pageable)",
+  "[server] loaded   110.3GiB 20.4s  cuda0=6.4GiB ram=103.9GiB",
+  "[server] kv       0.0/1.0GiB cuda0 elastic ceiling=1048576",
+  "[server] slots    slots 8 \u00d7 up to 1048576 ctx, others queue",
+  "[server] weights  loaded, ctx=1048576 images=on",
+  "12-18 17:41:21 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 43 positions",
+  "12-18 17:41:21 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.07 GiB lent (561 MiB free)",
+  "12-18 17:41:22 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.07 GiB lent (561 MiB free)",
+  "12-18 17:41:23 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.07 GiB lent (515 MiB free)",
+  "12-18 17:41:25 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 276 positions",
+  "12-18 17:41:25 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (601 MiB free)",
+  "12-18 17:41:28 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (589 MiB free)",
+  "12-18 17:41:36 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (591 MiB free)",
+  "12-18 17:41:38 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (615 MiB free)",
+  "12-18 17:41:40 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (639 MiB free)",
+  "12-18 17:42:12 basalt deepseek41: warning: VRAM expert tier takes back 0.00 of its 0.19 GiB lent (639 MiB free)"
+ ],
+ "cache_lines": [
+  "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+  "[server] DeepSeek-V4.1-Flash-1214 UD-IQ1_M  kv=fp8 ctx=1048576 checkpoint-pool=1024MiB ram-reserve=512MiB resident-budget=104GiB reserve=512MiB ram-cache=0MiB disk-cache=32768MiB conversation-cache-disk-queue=4096MiB conversation-cache-min-free=8192MiB conversation-cache-slots=2147483647 max-running=8 spec=0 temp=1.0 top_p=1.0 vision=gpu0",
+  "[server] engine log: C:\\Users\\Administrator\\.cache\\basalt\\1e03dabdc1b526c5\\engine.log",
+  "12-18 17:41:21 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 43 positions",
+  "12-18 17:41:25 basalt deepseek41: warning: the compressed caches borrowed VRAM tier slots at 276 positions"
+ ],
+ "done_lines": [
+  "[server] s1 done  pp=42/0c 1.8s  tg=16 20.1t/s  ttft=2.0s  end=length  hit=12.0%  pcie=0.0%  ssd=2.6%",
+  "[server] s2 done  pp=42/0c 1.2s  tg=16 22.9t/s  ttft=1.3s  end=length  hit=25.2%  pcie=0.0%  ssd=0.9%",
+  "[server] s3 done  pp=42/0c 1.3s  tg=16 24.9t/s  ttft=1.4s  end=length  hit=34.4%  pcie=0.0%  ssd=0.9%",
+  "[server] s4 done  pp=275/0c 3.2s  tg=2048 33.7t/s  ttft=3.2s  end=length  hit=43.0%  pcie=0.0%  ssd=0.4%"
+ ]
+}
